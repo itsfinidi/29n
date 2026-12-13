@@ -62,6 +62,14 @@ body.light .badge.final { background: #0b1420; color: #f3f6f9; }
                 outline: none; backdrop-filter: blur(10px); font-size: 14px;
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2393a3b8' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E");
                 background-repeat: no-repeat; background-position: 14px center; }
+.search input { padding-right: 38px; }
+.search-geo { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; display: grid; place-items: center;
+              border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; padding: 0; }
+.search-geo:hover, .search-geo:focus-visible { color: var(--text, #eef2f7); background: rgba(255,255,255,.08); }
+.search-geo:disabled { opacity: .5; cursor: progress; }
+body.light .search-geo:hover { background: rgba(20,40,70,.08); }
+@media (max-width: 899px) { .search-geo { display: none; } } /* the phone has the home's own button (portada.js) */
+body.kiosk .search-geo, body.vertical .search-geo { display: none; }
 .search input:focus { border-color: rgba(200,220,245,.45); }
 .search-results { position: absolute; top: 46px; left: 0; right: 0; background: var(--glass-strong); border: 1px solid var(--line);
                   border-radius: 10px; overflow: hidden; backdrop-filter: blur(12px); }
@@ -331,7 +339,7 @@ body.sim .drawer { top: 27px; } /* below the SIMULACIÓN / PRUEBA stripe */
 .parties th { text-align: left; font-weight: 600; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em;
               padding: 0 4px 6px; border-bottom: 1px solid var(--line); }
 .parties td { padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,.05); }
-.parties .num { text-align: right; }
+.parties .num { text-align: right; white-space: nowrap; } /* «32,5 %» on one line, also on a phone */
 .parties td i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .parties td.s { font-weight: 800; font-size: 15px; }
 .flow { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
@@ -461,7 +469,12 @@ body.light .mesa-k button:not(:disabled):hover { background: #0b1420; color: #f3
 
 /* the count: sound and light-mode switches; a soft glow when new data arrive; a shimmer while the count goes on */
 .count { position: relative; }
-.count-tools { position: absolute; top: 7px; right: 8px; display: flex; gap: 2px; }
+/* outside the count (which gives way once the results are final): top right of the header */
+.count-tools { position: absolute; top: 7px; right: 8px; z-index: 1; display: flex; gap: 2px; }
+/* the count is over: no «100,0 % escrutado» (the badge says «Resultados»); «provisional» and the turnout sit in the seats panel */
+body.final:not(.vertical):not(.kiosk) .count { display: none; }
+.seats-head .count-meta { margin-left: auto; flex: none; gap: 14px; }
+.seats-fold { display: none; }
 .count-tools button { background: none; border: 0; border-radius: 6px; width: 26px; height: 24px; cursor: pointer; font-size: 13px;
                       color: var(--muted); opacity: .75; line-height: 1; }
 .count-tools button:hover, .count-tools button[aria-pressed="true"] { opacity: 1; background: rgba(255,255,255,.08); }
@@ -740,12 +753,19 @@ body.vertical .waiting strong { font-size: calc(17 * var(--u)); }
   body.preview:not(.vertical) .waiting { top: auto; bottom: calc(var(--legend-b, 200px) + 54px); width: calc(100vw - 24px); padding: 8px 14px; }
   body:has(#card:not([hidden])) .alerts, body:has(.drawer:not([hidden])) .alerts { display: none; }
   .alert { font-size: 11.5px; padding: 6px 12px; }
-  .count-tools { top: 0; right: 0; }
+  /* sound and theme: under the zoom buttons (main.js moves them there) */
+  .zoom-ctl .count-tools { position: static; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+  .zoom-ctl .count-tools button { width: 42px; height: 38px; font-size: 17px; opacity: .9; }
+  .zoom-ctl .count-tools button + button { border-top: 1px solid var(--line); border-radius: 0; }
   /* the legend: folded into one line above the bottom panel; a tap unfolds it */
   body:not(.vertical):not(.kiosk) .legend { left: 8px; right: 8px; width: auto; top: auto !important; bottom: var(--legend-b, 200px);
-    max-height: 42px !important; overflow: hidden; padding: 9px 12px; cursor: pointer; background: var(--glass-strong); }
+    max-height: 48px !important; overflow: hidden; padding: 6px 12px; cursor: pointer; background: var(--glass-strong); }
   body:not(.vertical):not(.kiosk) .legend.open { max-height: 46vh !important; overflow-y: auto; }
-  body:not(.vertical):not(.kiosk) .legend .title { margin-bottom: 9px; }
+  body:not(.vertical):not(.kiosk) .legend .title { margin-bottom: 4px; }
+  /* folded: the chips in one row that scrolls sideways, none half cut (unfolded they wrap again) */
+  body:not(.vertical):not(.kiosk) .legend:not(.open) .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  body:not(.vertical):not(.kiosk) .legend:not(.open) .chips::-webkit-scrollbar { display: none; }
+  body:not(.vertical):not(.kiosk) .legend:not(.open) .chip { flex: none; }
   body:not(.vertical):not(.kiosk) .legend .title .fold { display: inline; }
   body.vertical .legend { display: none; }
   /* the count, inside the seats panel */
@@ -755,6 +775,12 @@ body.vertical .waiting strong { font-size: calc(17 * var(--u)); }
   .seats .count-num span { font-size: 12px; }
   .seats .count .progress { margin: 4px 0 5px; height: 4px; }
   .seats .count-meta { font-size: 11px; justify-content: flex-start; gap: 14px; }
+  /* the head in lines: «provisional · participación», the chambers, the pact button (a line of its own, full width) and
+     the vs-2023 note; room under it for the 176 of the bar */
+  body:not(.vertical) .seats-head, body:not(.vertical) .seats-head:has(.chamber[hidden]) { flex-wrap: wrap; gap: 6px 12px; margin-bottom: 20px; }
+  .seats-head .count-meta { order: -1; flex: 1 0 100%; margin-left: 0; }
+  body:not(.vertical) .seats-note { flex: 1 0 100%; font-size: 10.5px; line-height: 1.5; }
+  .pact-cta { display: block; width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 7px 10px; font-size: 13px; }
   body:not(.vertical) .seats { margin: 0 8px 8px; padding: 10px 12px; }
   body:not(.vertical) .seats-bar { height: 12px; }
   body:not(.vertical) .seats-parties { gap: 3px 14px; margin-top: 8px; }
@@ -794,8 +820,13 @@ body.vertical .waiting strong { font-size: calc(17 * var(--u)); }
 }
 /* short phones: the bottom panel smaller, so the map keeps its room */
 @media (max-width: 899px) and (max-height: 720px) {
-  body:not(.vertical) .seats .count-meta { display: none; }
+  body:not(.vertical) .seats .count .count-meta { display: none; }
   body:not(.vertical) .seats .count { padding-bottom: 14px; }
+  /* the seats panel folded into one line with the first three; a tap opens it */
+  body:not(.vertical):not(.kiosk) .seats-fold { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0;
+                                     font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  body:not(.vertical):not(.kiosk) .seats:not(.open) { padding-top: 6px; padding-bottom: 6px; }
+  body:not(.vertical):not(.kiosk) .seats:not(.open) > :not(.seats-fold) { display: none; }
   body:not(.vertical) .sim-controls { padding: 3px 6px; }
   body:not(.vertical) .sim-controls button { padding: 3px 8px; }
 }
@@ -807,7 +838,7 @@ body.vertical .waiting strong { font-size: calc(17 * var(--u)); }
 .site-nav { grid-column: 2; grid-row: 1; justify-self: center; align-self: start; margin-top: 54px; display: flex; gap: 2px;
             font-size: 12px; pointer-events: auto; }
 .top > .search { grid-column: 2; grid-row: 1; z-index: 2; }
-.site-nav a { color: var(--muted); text-decoration: none; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+.site-nav a { color: var(--muted); text-decoration: none; padding: 3px 7px; border-radius: 999px; font-weight: 600;
               text-shadow: 0 1px 6px rgba(0,0,0,.9); }
 .site-nav a:hover { color: #fff; background: rgba(255,255,255,.07); }
 .site-nav a.on { color: var(--ink); }
@@ -882,3 +913,161 @@ body.light .card .nl-card b { color: #f3f6f9; background: #0b1420; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* «Mi pueblo», the phone's home (js/portada.js): over the map, only on phones and only when index.html's first script
+   says so (html[data-inicio=portada]). Neutral colours: those of the parties only in their chips and bars */
+.portada { display: none; }
+/* until index.html's first script knows whether it is the night (version.json), nothing: never the home for a frame
+   before the map of a count */
+@media (max-width: 899px) { html[data-inicio=portada]:not([data-noche]) body { visibility: hidden; } }
+/* behind the home, the pictures of «Descubre» wait (loading=lazy): they would share the line with portada.json */
+@media (max-width: 899px) { html[data-inicio=portada] .discover-btn .dmos img { display: none; } }
+@media (max-width: 899px) {
+  html[data-inicio=portada] .portada { display: block; position: fixed; inset: 0; z-index: 8; overflow-y: auto; overscroll-behavior: contain;
+    background: #0b1420; padding: 0 0 calc(24px + env(safe-area-inset-bottom)); font-size: 14px; line-height: 1.4; }
+}
+.portada a { color: inherit; }
+.portada [hidden] { display: none !important; }
+.p-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 4px; font: 800 17px var(--brand); letter-spacing: -.01em; }
+.p-head img { width: 22px; height: auto; }
+.p-hero { padding: 14px 16px 6px; }
+.p-hero h2 .nw { white-space: nowrap; }
+.p-hero h2 { margin: 0 0 6px; font: 800 26px/1.1 var(--brand); letter-spacing: -.015em; color: #fff; }
+.p-hero > p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.p-find { position: relative; }
+#p-search { width: 100%; padding: 13px 16px; border-radius: 12px; border: 0; background: #eef2f7; color: #0b1420; font-size: 16px; }
+#p-search::placeholder { color: #5d6e84; }
+#p-search:focus { outline: 3px solid rgba(238,242,247,.35); outline-offset: 2px; }
+.p-results { margin-top: 6px; border-radius: 12px; overflow: hidden; background: var(--glass-strong); border: 1px solid var(--line); }
+.p-results button { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line);
+  padding: 12px 14px; font-size: 15px; cursor: pointer; }
+.p-results button:first-child { border-top: 0; }
+.p-results button span { color: var(--muted); font-size: 13px; }
+.p-results button:active, .p-results button:focus-visible { background: rgba(255,255,255,.07); }
+.p-results .p-none { margin: 0; padding: 12px 14px; color: var(--muted); font-size: 13px; }
+.p-geo { margin-top: 10px; }
+.p-geo-btn, .p-other { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(160,185,215,.3); background: transparent;
+  font-size: 14px; cursor: pointer; }
+.p-other { margin-top: 10px; font-size: 13px; }
+.p-note { margin: 6px 2px 0; color: var(--faint); font-size: 11.5px; }
+.p-status { margin: 6px 2px 0; color: var(--ink); font-size: 13px; }
+.p-status:empty { display: none; }
+.p-here { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--line); }
+.p-ask { margin: 0 0 8px; font: 800 18px var(--brand); }
+.p-card { display: block; margin: 10px 12px; padding: 12px 14px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--line);
+          scroll-margin-top: 12px; /* a town chosen in the search scrolls its summary up: not flush with the screen's edge */ }
+.p-card h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700;
+  display: flex; justify-content: space-between; gap: 8px; }
+.p-card h3 span { font-weight: 600; }
+.portada .p-name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px; margin: 0 0 6px;
+  text-transform: none; letter-spacing: 0; color: var(--ink); font: 800 18px var(--brand); }
+.p-name span { font: 400 12.5px var(--sans); color: var(--muted); }
+.p-row { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; align-items: center; margin: 7px 0; font-size: 13.5px; }
+.p-row .n { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.p-row i, #p-near li i { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.p-row .pb { grid-column: 1 / 3; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+.p-row .pb i { display: block; width: auto; height: 100%; border-radius: 0; }
+.p-says { margin: 8px 0 0; color: #c7d2df; font-size: 13px; }
+.p-go { display: flex; gap: 8px; margin-top: 10px; }
+.p-go a { flex: 1; text-align: center; padding: 9px; border-radius: 18px; font-weight: 700; font-size: 13px; text-decoration: none;
+  border: 1px solid rgba(160,185,215,.3); }
+.p-go a:first-child { background: #eef2f7; color: #0b1420; border-color: #eef2f7; }
+#p-near ul { list-style: none; margin: 0; padding: 0; }
+#p-near li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(160,185,215,.1); font-size: 13.5px; }
+#p-near li a { flex: 1; padding: 9px 0; text-decoration: none; min-width: 0; overflow-wrap: anywhere; }
+#p-near li span { display: flex; align-items: center; gap: 5px; white-space: nowrap; color: #c7d2df; }
+.p-map { display: flex; gap: 12px; align-items: center; padding: 8px; text-decoration: none; }
+.p-map img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; flex: none; }
+.p-map b { display: block; font-size: 15px; }
+.p-map span span { color: var(--muted); font-size: 12px; }
+.p-posts { margin: 16px 12px 0; }
+.p-posts h3 { margin: 0 0 8px 2px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.p-post { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; padding: 8px; border-radius: 12px; text-decoration: none;
+  background: var(--glass-strong); border: 1px solid var(--line); }
+.p-post img { width: 84px; height: 63px; object-fit: cover; border-radius: 7px; flex: none; }
+.p-post b { display: block; font-size: 13px; line-height: 1.3; }
+.p-post span span { color: var(--muted); font-size: 11.5px; }
+.p-links { display: flex; flex-direction: column; gap: 8px; margin: 18px 16px 0; font-size: 13px; color: var(--muted); }
+.p-links a { color: #c7d2df; }
+
+/* ------------------------------------------------------------------------------------------------ the bar of tabs */
+/* phones: Mi pueblo · Mapa · Congreso · Descubre, fixed at the bottom in the place of the ticker and its row of links
+   (those close Descubre: .dc-links). Only with html[data-noche=no] (js/portada.js): never during a count, nor in ?sim,
+   ?kiosk and ?vertical. The bottom panel, the card and the side panels sit above it; main.js measures .bottom for the
+   legend (--legend-b) and the map's room */
+:root { --tab-h: calc(54px + env(safe-area-inset-bottom)); }
+.tabbar { display: none; }
+.dc-links { display: none; }
+/* the row of the kiosk's caption takes no room while it has nothing to show (its children are all hidden) */
+.kiosk-row:not(:has(> :not([hidden]))) { display: none; }
+@media (max-width: 899px) {
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .tabbar {
+    display: flex; position: fixed; z-index: 8; left: 0; right: 0; bottom: 0; height: var(--tab-h); padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(8,14,22,.97); border-top: 1px solid var(--line); }
+  .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0;
+    background: none; border: 0; padding: 0; color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; }
+  .tabbar button b { font-size: 17px; line-height: 1; font-weight: 400; }
+  .tabbar button[aria-current] { color: var(--ink); font-weight: 800; }
+  .tabbar button:focus-visible { outline: 2px solid rgba(238,242,247,.6); outline-offset: -4px; border-radius: 10px; }
+  body.light .tabbar { background: rgba(255,255,255,.97); border-top-color: rgba(20,40,70,.16); }
+  body.light .tabbar button { color: #4a5d75; }
+  body.light .tabbar button[aria-current] { color: #0b1420; }
+  /* the ticker and its links give way; what was at the very bottom goes above the bar */
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .ticker { display: none; }
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .bottom { bottom: var(--tab-h); }
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .seats { margin-bottom: 4px; }
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .card { bottom: var(--tab-h); padding-bottom: 12px; }
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .drawer { bottom: var(--tab-h); }
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .portada { padding-bottom: calc(24px + var(--tab-h)); }
+  /* the end of Descubre: the links of the ticker's row, with their words */
+  .dc-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 13px; }
+  .dc-links a { display: inline-flex; align-items: center; gap: 6px; color: #c7d2df; text-decoration: none; font-weight: 600; }
+  .dc-links a.next { flex: 1 0 100%; color: var(--ink); }
+  .dc-links a span { text-decoration: underline; text-decoration-color: rgba(199,210,223,.35); text-underline-offset: 3px; }
+  body.light .dc-links a { color: #24364b; }
+}
+/* short phones with the bar: the folded seats panel a little tighter and resting on the bar, so the map keeps its room */
+@media (max-width: 899px) and (max-height: 720px) {
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .seats:not(.open) { padding-top: 3px; padding-bottom: 3px; margin-bottom: 0;
+    border-bottom: 0; border-radius: 12px 12px 0 0; }
+  html[data-noche=no] body:not(.kiosk):not(.vertical) .seats-fold { padding: 3px 0; }
+}
+
+/* «Congreso» (the seats drawer): the pacts, the Bureau and the deputies; #c-ahora, the «Ahora» strip */
+.c-head { margin: 0 0 12px; }
+.c-head[hidden] { display: none; }
+.c-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.c-tools > * { flex: 1 1 auto; text-align: center; padding: 7px 10px; border-radius: 16px; border: 1px solid rgba(160,185,215,.3);
+  background: transparent; color: var(--ink); font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.c-tools > :hover { border-color: rgba(220,232,248,.6); background: rgba(255,255,255,.06); }
+.c-tools > [hidden] { display: none; }
+body.light .c-tools > * { color: #0b1420; border-color: rgba(20,40,70,.3); }
+
+/* «Ahora» (js/ahora.js): the next date and the last piece of news, each with its source. Desktop: the header's top right,
+   under the menu's row (which runs wide: never under the strip) once the results are final (a count in progress keeps its box); phone: a card of the home and
+   of the Congress screen. No party colours: only the interface's own. */
+#ahora[hidden], #p-ahora[hidden], #c-ahora[hidden] { display: none; }
+#ahora { display: none; position: absolute; top: 90px; right: 0; width: 250px; box-sizing: border-box; padding: 10px 14px; border-radius: 10px;
+  background: var(--glass-strong); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: 13px; line-height: 1.35; }
+body.final:not(.vertical):not(.kiosk) #ahora:not([hidden]) { display: block; overflow-y: auto; }
+@media (max-width: 899px) { #ahora { display: none !important; } } /* phones: #p-ahora and #c-ahora */
+#p-ahora { margin: 10px 12px; padding: 12px 14px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--line);
+  font-size: 13.5px; line-height: 1.35; }
+#c-ahora { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--glass); border: 1px solid var(--line);
+  font-size: 13px; line-height: 1.35; }
+.ahora .ah-k { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+.ahora .ah-next a, .ahora .ah-count { color: var(--ink); text-decoration: none; }
+.ahora .ah-next a:hover, .ahora .ah-count:hover { text-decoration: underline; }
+.ahora .ah-count { font-weight: 700; }
+.ahora .ah-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.ahora .ah-last { min-width: 0; }
+.ahora .ah-more { flex: none; white-space: nowrap; background: none; border: 0; padding: 2px 0 2px 6px; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.ahora .ah-more:hover { color: var(--ink); }
+.ahora .ah-list { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.ahora .ah-list[hidden] { display: none; }
+.ahora .ah-list li { margin: 0 0 6px; }
+.ahora .ah-list li > span { color: var(--ink); font-weight: 600; margin-right: 2px; }
+.ahora .ah-list em { font-style: normal; white-space: nowrap; }
+.ahora .ah-list a { color: var(--muted); text-decoration: underline; }

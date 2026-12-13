@@ -1,0 +1,49 @@
+{
+  "actualizado": "2026-12-13",
+  "items": [
+    {
+      "fecha": "2026-12-11",
+      "tipo": "hecho",
+      "texto": "La Junta Electoral Central rechaza una primera tanda de recursos de Vox sobre el voto exterior (CERA)",
+      "fuente": "Europa Press (20minutos), 11-12-2026",
+      "url": "https://www.20minutos.es/nacional/solo-cuatro-los-350-diputados-electos-se-han-acreditado-congreso-los-tres-primeros-dias-plazo_7072458_0.html"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "hecho",
+      "texto": "La Junta Electoral Central desestima los recursos de Vox sobre el voto exterior en 35 provincias y ordena proclamar a los electos",
+      "fuente": "Europa Press, 12-12-2026",
+      "url": "https://www.europapress.es/nacional/noticia-junta-electoral-central-desestima-recursos-vox-contra-escrutinio-voto-exterior-35-provincias-20261212144248.html"
+    },
+    {
+      "fecha": "2026-12-12",
+      "tipo": "hecho",
+      "texto": "Recurso contencioso-electoral: plazo de tres días desde la proclamación de electos",
+      "fuente": "LOREG, art. 112",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acientodoce"
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "cita",
+      "texto": "Último día para presentar las credenciales de diputado en el Congreso",
+      "fuente": "Europa Press (20minutos), 11-12-2026",
+      "url": "https://www.20minutos.es/nacional/solo-cuatro-los-350-diputados-electos-se-han-acreditado-congreso-los-tres-primeros-dias-plazo_7072458_0.html"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tipo": "cita",
+      "texto": "Sesiones constitutivas del Congreso y del Senado, a las 10:00",
+      "fuente": "BOE, Real Decreto 806/2026, art. 5",
+      "url": "https://boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf",
+      "enlace": "#panel=mesa"
+    },
+    {
+      "fecha": "2027-05-23",
+      "tipo": "cita",
+      "texto": "Elecciones municipales: la ley las fija el cuarto domingo de mayo (aún sin convocar)",
+      "fuente": "LOREG, art. 42.3",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acuarentaydos",
+      "enlace": "/elecciones-2027/"
+    }
+  ]
+}

@@ -1,10 +1,11 @@
-import { CAPITALS, MuniMap, THEME } from "./map.js?v=a941610299";
-import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=a941610299";
-import { makeSim } from "./sim.js?v=a941610299";
-import { BRAND_NAME, paintSignature } from "./brand.js?v=a941610299";
-import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=a941610299";
-import * as SX from "./sections.js?v=a941610299";
-import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=a941610299";
+import { CAPITALS, MuniMap, THEME } from "./map.js?v=bccbb5a26b";
+import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=bccbb5a26b";
+import { makeSim } from "./sim.js?v=bccbb5a26b";
+import { BRAND_NAME, paintSignature } from "./brand.js?v=bccbb5a26b";
+import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=bccbb5a26b";
+import * as SX from "./sections.js?v=bccbb5a26b";
+import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=bccbb5a26b";
+import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=bccbb5a26b";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("es-ES");
@@ -23,35 +24,36 @@ const TURNOUT_DARK = TURNOUT.ramp, TURNOUT_LIGHT = [...TURNOUT.ramp].reverse(); 
 const SIM = new URLSearchParams(location.search).has("sim");
 const params = new URLSearchParams(location.search);
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** localStorage, which a browser can block (it then throws): reading gives null and writing does nothing. */
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* blocked: nothing remembered */ } },
+};
 
-/** The link to the next election's page: the days left by Madrid's calendar, the same rules as countdown_text()
- *  (tools/elecciones2027.py) in a shorter form; never «Faltan 0» nor a negative count. */
-function nextElection(now = new Date()) {
-  const day = (d) => {
-    const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
-    const g = (t) => +p.find((x) => x.type === t).value;
-    return Date.UTC(g("year"), g("month") - 1, g("day"));
-  };
-  const n = Math.round((Date.UTC(2027, 4, 23) - day(now)) / 864e5);
-  return n > 1 ? `Faltan ${n} días para el 23-M` : n === 1 ? "Falta 1 día para el 23-M" : n === 0 ? "Hoy se vota" : "Elecciones del 23-M";
-}
 { // before the data: it does not wait for them. On a phone only the icon shows: its name is the whole text
   const a = $("next-election"), text = nextElection();
   a.querySelector("span").textContent = text;
   a.setAttribute("aria-label", text);
 }
+// the «Ahora» strip, in the header (shown with the final results) and in the slots the phone's home paints early (portada.js)
+if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(k))) {
+  loadAhora().then((d) => {
+    for (const id of ["ahora", "p-ahora", "c-ahora"]) if ($(id) && !$(id).firstChild) renderAhora($(id), d);
+    dispatchEvent(new Event("resize")); // the header's height changed: the layout (placed later, if this came first) follows
+  });
+}
 
-const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=a941610299").then((r) => r.json()), fetch("data/base2023.json?v=a941610299").then((r) => r.json()),
-  fetch("data/senado.json?v=a941610299").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
+const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=bccbb5a26b").then((r) => r.json()), fetch("data/base2023.json?v=bccbb5a26b").then((r) => r.json()),
+  fetch("data/senado.json?v=bccbb5a26b").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
   // 2023's Congress and Senate (tools/export_prev2023.py): what the live page shows before the first votes
   fetch("data/prev2023.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // the «espacios» that compare 2026 with 2023 (shared with the static pages): before any space() below
-  fetch("data/espacios.json?v=a941610299").then((r) => r.json()).then(setSpaces),
+  fetch("data/espacios.json?v=bccbb5a26b").then((r) => r.json()).then(setSpaces),
   // the provisional deputies by province (tools/electos.py: the Ministry's seats on the BOE's lists); only the real count
-  SIM ? null : fetch("data/electos.json?v=a941610299").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  SIM ? null : fetch("data/electos.json?v=bccbb5a26b").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // who has a profile (tools/parlamentarios.py): {congreso|senado: {constituency: {name: slug}}}; without it, no links.
   // Fetched with the rest, never after it: a slow or missing file does not hold the map back
-  SIM ? null : fetch("data/parlamentarios.json?v=a941610299").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  SIM ? null : fetch("data/parlamentarios.json?v=bccbb5a26b").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
 /** A deputy's or senator's name, a link to their profile when there is one (only the real count of the 29-N). */
 function profile(cam, terr, name) {
   const s = state.snap, slug = PARL?.[cam]?.[terr]?.[name];
@@ -124,6 +126,12 @@ const SITE_URL = /^https?:/.test(OG_URL) ? OG_URL : /^(127\.|localhost)/.test(lo
 const CONTACT = ["contacto", "quevotamipueblo.com"].join("@");
 $("contact").href = `mailto:${CONTACT}?subject=${encodeURIComponent("Mapa del 29-N")}`;
 $("contact-line").innerHTML = `¿Un error, una sugerencia o eres periodista? Escríbenos a <a href="${$("contact").href}">${CONTACT}</a>.`;
+// phones: the links of the ticker's row (which the bar of tabs replaces there) close Descubre; copies, without the ids
+document.querySelector("#discover .dc-links")?.append(...[...document.querySelectorAll(".social a")].map((a) => {
+  const b = a.cloneNode(true);
+  b.removeAttribute("id");
+  return b;
+}));
 const SITE = SITE_URL ? SITE_URL.replace(/^https?:\/\//, "").replace(/\/(index\.html)?$/, "") : null;
 /** Data that are not real results, named on a stripe, the map and every image: the simulation and the test snapshots. */
 const fakeLabel = (snap) => (snap.mode === "sim" ? "SIMULACIÓN" : snap.test ? "PRUEBA" : null);
@@ -178,6 +186,13 @@ let AVANCES = null;
  *  (every 30 s), so that a still map does not look stuck at the morning's empty file. */
 /** The count is over (the real one, not a simulation or a test): the page speaks of results, not of a live count. */
 const isFinal = (snap = state.snap) => !!snap && snap.mode === "live" && !snap.test && snap.progress >= 0.999;
+/** Once the results are final, «Escrutinio provisional · Participación» lives in the seats panel and the count (the
+ *  percentage and its bar) gives way; while the count goes on it stays in the count. */
+function placeMeta() {
+  const cl = document.body.classList, meta = document.querySelector(".count-meta");
+  const to = cl.contains("final") && !cl.contains("kiosk") && !cl.contains("vertical") ? document.querySelector(".seats-head") : $("count");
+  if (meta && to && meta.parentElement !== to) to.append(meta);
+}
 function showUpdated() {
   const el = $("updated"), lab = el.previousSibling;
   if (!state.snap) return;
@@ -281,6 +296,7 @@ function render(snap, animate = true) {
     $("badge").textContent = fin ? "Resultados" : "En directo"; $("badge").className = `badge ${fin ? "final" : "live"}`;
     document.querySelector(".ticker-label").textContent = fin ? "Grandes ciudades" : "Últimos escrutados";
     document.body.classList.toggle("final", fin);
+    placeMeta();
   }
   // the Senate's joint candidacies led by the PSOE: a short name and a red of the PSOE's family (Interior gives them
   // a green that reads as another party next to the PSOE's own 14)
@@ -424,7 +440,7 @@ const ICON = { soundOn: svg('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a
   soundOff: svg('<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/>'),
   theme: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>') };
 $("theme-toggle").innerHTML = ICON.theme;
-let audio = null, soundOn = localStorage.getItem("qvmp-sound") === "1";
+let audio = null, soundOn = store.get("qvmp-sound") === "1";
 function chime(kind) {
   if (!soundOn || KIOSK) return;
   try {
@@ -441,7 +457,7 @@ function chime(kind) {
 }
 function setSound(on, quiet = false) {
   soundOn = on;
-  if (!quiet) localStorage.setItem("qvmp-sound", on ? "1" : "0");
+  if (!quiet) store.set("qvmp-sound", on ? "1" : "0");
   $("sound-toggle").innerHTML = ICON[on ? "soundOn" : "soundOff"];
   $("sound-toggle").title = on ? "Sonido activado: suena cuando cambian los escaños" : "Sonido desactivado (actívalo para oír los cambios de escaños)";
   $("sound-toggle").setAttribute("aria-pressed", String(on));
@@ -551,6 +567,9 @@ function renderSeats() {
   $("seats-note").innerHTML = ch.y2023 ? (ch.senate ? `Senado de 2023: ${ch.counted} senadores elegidos · el 29-N, desde las 20:00` : "Congreso de 2023 (23-J) · el 29-N, desde las 20:00")
     : ch.senate ? `${ch.counted} de ${ch.size} senadores elegidos · provisional` + (ch.progress != null && ch.progress < 1 ? ` · Senado escrutado al ${scrPct(ch.progress)}` : "")
     : cmp ? `<span class="vs-key">▲▼ escaños vs 2023</span>${wholes ? ` · ${wholes}` : ""}` : "";
+  // the folded panel of short phones: the first three, in one line (style.css)
+  const top3 = [...ch.list].filter((p) => p.seats > 0).sort((a, b) => b.seats - a.seats).slice(0, 3);
+  if ($("seats-fold")) $("seats-fold").textContent = (top3.length ? top3.map((p) => `${p.n} ${p.seats}`).join(" · ") : ch.senate ? "Senado" : "Escaños") + " ›";
   // the investiture weeks: the pact calculator, right where the majority is
   if (!ch.senate && !ch.y2023 && isFinal() && !KIOSK) $("seats-note").insertAdjacentHTML("afterbegin", `<button class="pact-cta" data-pact title="Calculadora de pactos: suma los escaños de los partidos que elijas">Σ ¿Quién suma 176?</button>`);
   // every party with seats (11 in 2023); before the first seats, the leaders in votes
@@ -914,6 +933,7 @@ const pageOf = (i) => {
   return `resultados/${prov}/${PAGE_SLUG[i]}/`;
 };
 window.qvmp.pageOf = pageOf;
+window.qvmp.deselect = () => { if (state.selected >= 0) select(-1); }; // back to the phone's home (portada.js)
 
 const TITLE = document.title;
 function select(i, zoom = false) {
@@ -925,6 +945,7 @@ function select(i, zoom = false) {
   document.title = i < 0 ? TITLE : `${geo.munis[i].n}: resultados de las elecciones generales del 29-N · Qué vota mi pueblo`;
   if (i < 0) { $("card").hidden = true; $("card").classList.remove("full"); map.draw(); writeHash(); return; }
   renderCard(i);
+  if (!KIOSK) store.set("qvmp.pueblo", geo.munis[i].c); // the phone's home shows it next time (portada.js)
   // GoatCounter (public site only): which municipalities people open, as events «municipio/Nombre (Provincia)»
   if (!KIOSK) window.goatcounter?.count?.({ path: `municipio/${geo.munis[i].n} (${provName(geo.munis[i])})`, title: geo.munis[i].n, event: true });
   if (SX.has(i) && !KIOSK && !VERTICAL) openSections(i, zoom); // the street view: its sections, zoomed in
@@ -954,6 +975,10 @@ const seatLayout = (() => {
 
 function renderDrawer() {
   const ch = chamber(), L = seatLayout(ch.size);
+  // «Congreso»: the pacts, the Bureau (with the final results, as its other buttons) and the deputies' page
+  if ($("congreso-head")) $("congreso-head").hidden = ch.senate;
+  const mesaBtn = $("congreso-head")?.querySelector("[data-c=mesa]");
+  if (mesaBtn) mesaBtn.hidden = !isFinal() || KIOSK;
   const colors = [];
   for (const p of ch.list.filter((p) => p.seats > 0).sort((a, b) => ideology(a.n) - ideology(b.n))) for (let k = 0; k < p.seats; k++) colors.push(p.c);
   $("hemicycle").innerHTML = L.pts.map((p, k) => `<circle cx="${p.x.toFixed(4)}" cy="${p.y.toFixed(4)}" r="${L.dot.toFixed(4)}" fill="${colors[k] || "#26313f"}"/>`).join("") +
@@ -1155,6 +1180,14 @@ fetch("analisis/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json()
     if (d?.posts?.length) $("nav-analisis").hidden = false;
     if (d?.boletin) { $("nav-boletin").hidden = false; state.newsletter = true; if (state.selected >= 0 && !$("card").hidden) renderCard(state.selected); }
   }).catch(() => {});
+$("congreso-head")?.addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (b) togglePanel(b.dataset.c, true); });
+/** Close the side panel open, if any (portada.js: Back from «Congreso» or «Descubre», a tab of the phone's bar). The
+ *  address is left alone (on a popstate it is the new one, which the hashchange after it still has to read) unless
+ *  `write` (the «Mapa» tab: #pacto= and #mesa= go). */
+window.qvmp.closePanels = (write = false) => {
+  for (const k in PANELS) $(k).hidden = true;
+  if (write) writeHash();
+};
 $("pact-close").onclick = () => togglePanel("pact", false);
 $("mesa-close").onclick = () => togglePanel("mesa", false);
 
@@ -1163,8 +1196,15 @@ $("mesa-close").onclick = () => togglePanel("mesa", false);
 function placePanels() {
   const legend = $("legend"), card = $("card");
   if (KIOSK || VERTICAL || NARROW.matches) { legend.style.top = legend.style.maxHeight = card.style.top = card.style.maxHeight = ""; return; }
-  const top = $("count").getBoundingClientRect().bottom + 12;
   const limit = document.querySelector(".bottom").getBoundingClientRect().top - 12;
+  // the «Ahora» strip, unfolded, scrolls inside before it reaches the seats panel
+  const ah = $("ahora");
+  if (ah) ah.style.maxHeight = ah.offsetParent ? `${Math.max(120, limit - ah.getBoundingClientRect().top)}px` : "";
+  let top = Math.max($("count").getBoundingClientRect().bottom, ($("ahora")?.getBoundingClientRect().bottom ?? 0),
+    (document.querySelector(".count-tools")?.getBoundingClientRect().bottom ?? 0)) + 12;
+  // the site's menu, when its end reaches over them (narrower windows, a longer menu): under it
+  const nav = document.querySelector(".site-nav")?.getBoundingClientRect() ?? { width: 0 };
+  if (nav.width && nav.right > innerWidth - Math.max(legend.offsetWidth, card.offsetWidth) - 30) top = Math.max(top, nav.bottom + 10);
   for (const el of [legend, card]) { el.style.top = `${top}px`; el.style.maxHeight = `${Math.max(120, limit - top)}px`; }
 }
 addEventListener("resize", placePanels);
@@ -1613,9 +1653,10 @@ function hashOf(i = state.selected) {
   return h.join("&");
 }
 function writeHash() {
-  if (state.noHash) return;
+  // the phone's home on screen (portada.js): its entry of the history keeps its address
+  if (state.noHash || document.documentElement.dataset.inicio === "portada") return;
   const h = hashOf();
-  if (h !== location.hash.slice(1)) history.replaceState(null, "", h ? `#${h}` : location.pathname + location.search);
+  if (h !== location.hash.slice(1)) history.replaceState(history.state, "", h ? `#${h}` : location.pathname + location.search); // the home's mark stays (portada.js)
 }
 let hashTimer = 0;
 map.onview = () => { clearTimeout(hashTimer); hashTimer = setTimeout(writeHash, 400); };
@@ -1633,7 +1674,9 @@ function readHash() {
   if (h.has("pacto")) { state.pact = new Set(h.get("pacto").split(",").map(decodeURIComponent)); togglePanel("pact", true); }
   if (h.has("mesa")) { state.mesa = mesaParse(h.get("mesa")); togglePanel("mesa", true); }
   // a panel from a link (the articles of «Análisis»): #panel=descubre|destacados|pactos|mesa|campo|escanos
-  const PANEL_OF = { descubre: "discover", destacados: "rank", pactos: "pact", mesa: "mesa", campo: "size", escanos: "drawer", edad: "age" };
+  const PANEL_OF = { descubre: "discover", destacados: "rank", pactos: "pact", mesa: "mesa", campo: "size", escanos: "drawer", edad: "age",
+    congreso: "drawer" }; // «Congreso», the tab of the phone's bar and of the site's menu (portada.js)
+  if (h.get("panel") === "congreso" && state.chamber !== "congreso") setChamber("congreso"); // never the Senate
   if (PANEL_OF[h.get("panel")]) togglePanel(PANEL_OF[h.get("panel")], true);
 }
 addEventListener("hashchange", readHash);
@@ -1644,10 +1687,10 @@ function shareLink(i) {
   const search = SIM ? `?sim&seed=${state.seed}` : "";
   return `${base.replace(/\?.*$/, "")}${search}#${hashOf(i)}`;
 }
-function toast(text) {
+function toast(text, ms = 2600) {
   const t = $("toast");
   t.textContent = text; t.hidden = false;
-  clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.hidden = true), 2600);
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.hidden = true), ms);
 }
 /** What a municipality's link says when shared. */
 function shareText(i) {
@@ -1729,6 +1772,28 @@ function choose(h) {
   select(h.i, false);
   SX.goToStreet(h.i, h.j, h.num);
 }
+// «Mi ubicación» (desktop; the phone has the home's own button): asked only when pressed, never kept nor sent
+$("search-geo")?.addEventListener("click", async () => {
+  const btn = $("search-geo");
+  let MSG = { none: "Este navegador no da la ubicación." }; // cerca.js is loaded here, not at the top: the map does not depend on it
+  btn.disabled = true;
+  try {
+    const cerca = await import("./cerca.js?v=bccbb5a26b");
+    MSG = cerca.MSG;
+    if (!navigator.geolocation) return toast(MSG.none, 6000);
+    const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 15000, maximumAge: 10 * 60e3 }));
+    const r = await fetch("data/portada.json?v=bccbb5a26b"); // only now: the desktop does not need it otherwise
+    const D = await r.json();
+    const hit = cerca.nearest(D.m, pos.coords.latitude, pos.coords.longitude, 1)[0];
+    const i = hit ? byCode.get(hit.row[0]) : undefined;
+    if (i == null) return toast(MSG.abroad, 6000);
+    $("search").value = ""; $("search-results").hidden = true;
+    select(i, true);
+    toast(`¿Estás en ${geo.munis[i].n}? Si no, búscalo arriba`, 6000);
+  } catch (err) {
+    toast(err?.code === 1 ? MSG.denied : MSG.failed ?? "No se ha podido saber tu ubicación.", 6000); // 1: PERMISSION_DENIED
+  } finally { btn.disabled = false; }
+});
 $("search").addEventListener("keydown", (e) => {
   if ($("search-results").hidden || !hits.length) return;
   if (e.key === "ArrowDown") { hitAt = (hitAt + 1) % hits.length; showHits(); e.preventDefault(); }
@@ -2101,7 +2166,7 @@ function applyTheme(light, save = true) {
   document.querySelector('meta[name="theme-color"]').content = light ? "#f3f6f9" : "#08111c";
   $("theme-toggle").setAttribute("aria-pressed", String(light));
   $("theme-toggle").title = light ? "Volver al modo oscuro" : "Modo claro (prensa e impresión)";
-  if (save) localStorage.setItem("qvmp-theme", light ? "light" : "dark");
+  if (save) store.set("qvmp-theme", light ? "light" : "dark");
   if (state.agg) { map.setColors(colors(), 0); syncLayers(); renderLegend(); SX.recolor(); } else map.draw();
 }
 /** Run fn with the dark theme (the images), then back to the light one if it was on. */
@@ -2114,7 +2179,7 @@ function inDark(fn) {
   try { return fn(); } finally { themeValues(LIGHT); TURNOUT.ramp = TURNOUT_LIGHT; Object.assign(map, keep); }
 }
 $("theme-toggle").onclick = () => applyTheme(!lightOn);
-if (params.has("claro") || params.has("light") || (!params.has("oscuro") && localStorage.getItem("qvmp-theme") === "light")) applyTheme(true, false);
+if (params.has("claro") || params.has("light") || (!params.has("oscuro") && store.get("qvmp-theme") === "light")) applyTheme(true, false);
 
 // ------------------------------------------------------------------------------------------------- town and country
 //
@@ -2350,7 +2415,7 @@ if (VERTICAL) {
   // the map between the header and the seats
   map.padding = () => {
     const o = document.body.getBoundingClientRect(), u = map.ui;
-    const top = $("count").getBoundingClientRect().bottom - o.top, bottom = o.bottom - $("seats").getBoundingClientRect().top;
+    const top = Math.max($("count").getBoundingClientRect().bottom, ($("ahora")?.getBoundingClientRect().bottom ?? 0)) - o.top, bottom = o.bottom - $("seats").getBoundingClientRect().top;
     return { left: 8 * u, right: 8 * u, top: top + 8 * u, bottom: bottom + 44 * u };
   };
   map.resize(); map.fit(); map.draw();
@@ -2377,6 +2442,9 @@ function layoutNarrow() {
   const narrow = NARROW.matches, count = $("count"), top = document.querySelector(".top");
   if (narrow && count.parentElement !== $("seats")) $("seats").prepend(count);
   if (!narrow && count.parentElement !== top) top.append(count);
+  // sound and theme: top right of the page, or in the column of the zoom buttons on a phone
+  const tools = document.querySelector(".count-tools"), dest = narrow ? $("zoom-ctl") : top;
+  if (tools && tools.parentElement !== dest) dest.append(tools);
   $("views").style.top = narrow ? `${top.getBoundingClientRect().bottom + 8}px` : "";
   // a dark band behind the header, so it reads over a zoomed map (phones: down to the row of buttons)
   document.documentElement.style.setProperty("--top-h", `${(narrow ? $("views") : document.querySelector(".brand")).getBoundingClientRect().bottom + (narrow ? 14 : 30)}px`);
@@ -2393,8 +2461,9 @@ if (!VERTICAL && !KIOSK) {
         top: 96, bottom: Math.max(60, map.h - $("seats").getBoundingClientRect().top + 10) };
     }
     let bottom = Math.min(bottomTop, $("legend").getBoundingClientRect().top || bottomTop);
-    // the card is a sheet at the bottom: its height, not its box (which slides while it enters or is dragged)
-    if (!$("card").hidden) bottom = Math.min(bottom, map.h - $("card").offsetHeight);
+    // the card is a sheet at the bottom, over the bar of tabs: its height, not its box (which slides while it enters or
+    // is dragged); .bottom already sits above the bar
+    if (!$("card").hidden) bottom = Math.min(bottom, map.h - ($("tabbar")?.offsetHeight ?? 0) - $("card").offsetHeight);
     return { left: 8, right: 8, top: $("views").getBoundingClientRect().bottom + 6, bottom: Math.max(40, map.h - bottom + 6) };
   };
 }
@@ -2407,6 +2476,12 @@ const relayout = () => {
 $("zoom-in").onclick = () => map.zoomBy(2);
 $("zoom-out").onclick = () => map.zoomBy(0.5);
 $("zoom-reset").onclick = () => map.reset();
+// short phones fold the seats panel into one line (style.css); a tap opens it
+if ($("seats-fold")) $("seats-fold").onclick = () => {
+  const open = $("seats").classList.toggle("open");
+  $("seats-fold").setAttribute("aria-expanded", String(open));
+  requestAnimationFrame(relayout);
+};
 
 // phones: the card is a sheet. Swiped down it closes (from all open: it folds first); swiped up it opens all the way.
 // Inside, the content scrolls as usual: the sheet only follows the finger from the top of its content.
@@ -2454,7 +2529,8 @@ $("zoom-reset").onclick = () => map.reset();
 
 layoutNarrow();
 const panelsObserver = new ResizeObserver(relayout);
-for (const el of [$("sim-banner"), document.querySelector(".top"), document.querySelector(".bottom")]) panelsObserver.observe(el);
+// the bar of tabs too: it shows once portada.js knows it is not the night, and lifts the bottom panel
+for (const el of [$("sim-banner"), document.querySelector(".top"), document.querySelector(".bottom"), $("tabbar")]) if (el) panelsObserver.observe(el);
 NARROW.addEventListener("change", relayout);
 
 const communityBounds = (() => {
@@ -2634,3 +2710,7 @@ if (SIM) {
   const again = () => setTimeout(async () => { await poll(); again(); }, isFinal() ? 10 * 60e3 : POLL_MS);
   again();
 }
+
+// everything is in place (the search box included): the phone's home can hand over to the map (portada.js)
+window.qvmp.ready = true;
+document.dispatchEvent(new Event("qvmp:ready"));

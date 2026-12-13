@@ -87,7 +87,34 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=a941610299">
+  <link rel="stylesheet" href="style.css?v=bccbb5a26b">
+  <!-- on a phone, / opens «Mi pueblo» (js/portada.js) instead of the map; a shared link (#m=, #v=, #z=, #panel=,
+       #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
+       (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
+       asked from here so that it does not wait for any script -->
+  <script>{
+    const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+    const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
+    root.dataset.inicio = !link && matchMedia("(max-width: 899px)").matches ? "portada" : "mapa";
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=bccbb5a26b">'; // literal URLs: tools/publish.py puts ?v= on each
+    if (root.dataset.inicio === "mapa") {
+      document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
+    } else {
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=bccbb5a26b">' +
+        '<link rel="modulepreload" href="js/model.js?v=bccbb5a26b"><link rel="modulepreload" href="js/ahora.js?v=bccbb5a26b">'); // the home's code (portada.js imports it)
+      const answer = (night) => {
+        if (night) { // the map's code at once too (the same URL it imports, ?v= included)
+          root.dataset.inicio = "mapa";
+          document.head.insertAdjacentHTML("beforeend", MAIN);
+        }
+        root.dataset.noche ??= night ? "si" : "no";
+        return night;
+      };
+      window.qvmpNoche = fetch(`data/version.json?t=${Math.floor(Date.now() / 30e3)}`, { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null)).then((v) => !!v && (v.progress < 0.999 || !!v.test)).catch(() => false).then(answer);
+      setTimeout(() => (root.dataset.noche ??= "no"), 3000); // no answer yet: the home (it still gives way if it comes)
+    }
+  }</script>
   <!-- visitas: GoatCounter (sin cookies); solo en el dominio público, nunca en local -->
   <script>if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     const s = document.createElement("script"); s.async = true;
@@ -99,6 +126,37 @@
   }</script>
 </head>
 <body>
+  <!-- «Mi pueblo», the phone's home (js/portada.js, with data/portada.json): its fixed text is here, for search engines -->
+  <section id="portada" class="portada" aria-labelledby="p-title">
+    <div class="p-head"><img src="brand/symbol-negative.svg" alt="" width="22" height="29"><span>Qué vota mi pueblo</span></div>
+    <div class="p-hero">
+      <h2 id="p-title">¿Qué votó tu pueblo el <span class="nw">29-N?</span></h2>
+      <p>Los resultados de las elecciones generales del 29 de noviembre en los 8.132 municipios de España, y cómo votó cada uno en 2023.</p>
+      <div class="p-find">
+        <input id="p-search" type="search" placeholder="Tu pueblo, o «Mayor 12, Madrid»" autocomplete="off" spellcheck="false"
+          enterkeyhint="search" aria-label="Buscar municipio o calle" aria-controls="p-results">
+        <div id="p-results" class="p-results" hidden></div>
+      </div>
+      <div id="p-geo" class="p-geo">
+        <button type="button" class="p-geo-btn">📍 Usar mi ubicación</button>
+        <p class="p-note">Tu ubicación se usa solo en este navegador, para buscar el municipio más cercano: no se guarda ni se envía.</p>
+        <p class="p-status" role="status"></p>
+        <div class="p-here" hidden></div>
+      </div>
+    </div>
+    <div id="p-mine" class="p-card" hidden></div>
+    <div id="p-near" class="p-card" hidden></div>
+    <div id="p-ahora" hidden></div>
+    <a id="p-map" class="p-card p-map" href="#v=winner"><img src="brand/descubre/winner.jpg" alt="" width="96" height="72">
+      <span><b>El mapa de España</b><span>Ganador, cambios desde 2023, participación y escaños</span></span></a>
+    <div id="p-posts" class="p-posts" hidden></div>
+    <nav class="p-links" aria-label="Resultados por provincia">
+      <a href="resultados/">Resultados por provincia y municipio</a>
+      <span><a href="resultados/madrid/">Madrid</a> · <a href="resultados/barcelona/">Barcelona</a> · <a href="resultados/valencia/">Valencia</a> ·
+        <a href="resultados/sevilla/">Sevilla</a> · <a href="resultados/malaga/">Málaga</a> · <a href="resultados/a-coruna/">A Coruña</a></span>
+      <a href="como-funciona/">Cómo funciona y de dónde salen los datos</a>
+    </nav>
+  </section>
   <canvas id="map" aria-label="Mapa de resultados por municipio" aria-describedby="about-map"></canvas>
   <p id="about-map" class="sr-only">Mapa interactivo con los resultados de las elecciones generales del 29 de noviembre de 2026 en los
     8.132 municipios de España, actualizado durante el escrutinio con los datos provisionales del Ministerio del Interior:
@@ -128,18 +186,23 @@
       </div>
     </a>
     <nav class="site-nav" aria-label="Secciones de la web">
-      <a href="./" class="on" aria-current="page">Mapa</a><a href="resultados/">Resultados por municipio</a><a href="analisis/" id="nav-analisis" hidden>Análisis</a><a href="como-funciona/">Cómo funciona</a><a href="boletin/" id="nav-boletin" hidden>Boletín</a>
+      <!-- the four sections of the phone's bar (js/portada.js: «Mi pueblo» opens the town chosen last time), then the pages -->
+      <a href="./" class="on" aria-current="page">Mapa</a><a href="#" data-tab="pueblo">Mi pueblo</a><a href="resultados/">Resultados por municipio</a><a href="#panel=congreso" data-tab="congreso">Congreso</a><a href="#panel=descubre" data-tab="descubre">Descubre</a><a href="analisis/" id="nav-analisis" hidden>Análisis</a><a href="como-funciona/">Cómo funciona</a><a href="boletin/" id="nav-boletin" hidden>Boletín</a>
     </nav>
     <div class="search">
       <input id="search" type="search" placeholder="Tu municipio, o tu calle: Mayor 12, Madrid" autocomplete="off" spellcheck="false" aria-label="Buscar municipio o calle">
+      <button id="search-geo" class="search-geo" type="button" title="Mi ubicación" aria-label="Usar mi ubicación para encontrar mi municipio"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg></button>
       <div id="search-results" class="search-results" hidden></div>
     </div>
     <div class="count" id="count">
-      <div class="count-tools"><button id="sound-toggle" aria-pressed="false" title="Sonido">🔕</button><button id="theme-toggle" aria-pressed="false" title="Modo claro (prensa e impresión)">◐</button></div>
       <div class="count-num"><strong id="progress-num">0,0 %</strong><span>escrutado</span></div>
       <div class="progress"><div id="progress-bar"></div></div>
       <div class="count-meta"><span>Actualizado <b id="updated">–</b></span><span>Participación <b id="turnout">–</b></span></div>
     </div>
+    <!-- the «Ahora» strip (js/ahora.js): what the count box gives way to once the results are final -->
+    <div id="ahora" hidden></div>
+    <!-- outside the count, which gives way once the results are final (main.js: on phones they join the zoom buttons) -->
+    <div class="count-tools"><button id="sound-toggle" aria-pressed="false" title="Sonido">🔕</button><button id="theme-toggle" aria-pressed="false" title="Modo claro (prensa e impresión)">◐</button></div>
   </header>
 
   <nav class="hud views" id="views" aria-label="Qué muestra el mapa">
@@ -178,7 +241,7 @@
     </select>
     </div>
     <button id="discover-toggle" class="discover-btn" title="Todos los mapas, rankings y herramientas, con su imagen">
-      <span class="dmos" aria-hidden="true"><img src="brand/descubre/change.jpg" alt=""><img src="brand/descubre/bubbles.jpg" alt=""><img src="brand/descubre/margin.jpg" alt=""></span>
+      <span class="dmos" aria-hidden="true"><img src="brand/descubre/change.jpg" alt="" loading="lazy"><img src="brand/descubre/bubbles.jpg" alt="" loading="lazy"><img src="brand/descubre/margin.jpg" alt="" loading="lazy"></span>
       <span class="dtx"><b>✦ Descubre</b><span id="discover-sub">mapas, rankings y herramientas</span></span>
     </button>
     <div class="grp">Más datos</div>
@@ -216,6 +279,11 @@
     <button class="close" id="drawer-close" aria-label="Cerrar">✕</button>
     <div class="chamber" data-chamber-tabs hidden><button data-ch="congreso" class="on">Congreso</button><button data-ch="senado">Senado</button></div>
     <h2 id="drawer-title">Reparto de escaños</h2>
+    <!-- «Congreso» (the tab of the phone's bar, #panel=congreso): what else there is about the chamber -->
+    <div id="congreso-head" class="c-head">
+      <div id="c-ahora" hidden></div>
+      <div class="c-tools"><button type="button" data-c="pact">Σ ¿Quién suma 176?</button><button type="button" data-c="mesa" hidden>Mesa del Congreso</button><a href="diputados/">Los 350 diputados</a></div>
+    </div>
     <svg id="hemicycle" viewBox="-1.05 -1.05 2.1 1.12" role="img" aria-label="Hemiciclo"></svg>
     <p class="majority" id="majority-line"></p>
     <table class="parties"><thead id="party-head"></thead><tbody id="party-rows"></tbody></table>
@@ -267,6 +335,8 @@
     <h2 id="discover-title">Descubre</h2>
     <p class="rank-note">Todo lo que enseña el mapa. Pulsa una tarjeta para verla.</p>
     <div id="discover-body"></div>
+    <!-- phones: the links of the ticker's row, which the bar of tabs replaces (main.js copies them here) -->
+    <nav class="dc-links" aria-label="Más enlaces"></nav>
   </aside>
 
   <aside id="thread" class="hud drawer thread" hidden>
@@ -289,6 +359,7 @@
       <button id="sim-new">Nueva simulación</button>
     </div>
     <div class="seats" id="seats">
+      <button class="seats-fold" id="seats-fold" type="button" aria-controls="seats" aria-expanded="false"></button>
       <div class="seats-head"><div class="chamber" data-chamber-tabs hidden><button data-ch="congreso" class="on">Congreso</button><button data-ch="senado">Senado</button></div>
         <span id="seats-note" class="seats-note"></span></div>
       <div class="seats-bar" id="seats-bar"><div class="majority-mark"><span>176</span></div></div>
@@ -306,12 +377,21 @@
       </div></div>
   </footer>
 
+  <!-- phones, outside a count and the recordings (js/portada.js): the four sections, in the ticker's place -->
+  <nav id="tabbar" class="tabbar" aria-label="Apartados">
+    <button type="button" data-tab="pueblo"><b aria-hidden="true">⌂</b><span>Mi pueblo</span></button>
+    <button type="button" data-tab="mapa"><b aria-hidden="true">◉</b><span>Mapa</span></button>
+    <button type="button" data-tab="congreso"><b aria-hidden="true">◠</b><span>Congreso</span></button>
+    <button type="button" data-tab="descubre"><b aria-hidden="true">✦</b><span>Descubre</span></button>
+  </nav>
+
   <div id="tooltip" class="tooltip" hidden></div>
   <div id="toast" class="toast" hidden role="status"></div>
   <div id="waiting" class="waiting" hidden>
     <strong>A la espera de los primeros datos</strong>
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
-  <script type="module" src="js/main.js?v=a941610299"></script>
+  <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
+  <script type="module" src="js/portada.js?v=bccbb5a26b" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=bccbb5a26b"; document.body.append(s); }'></script>
 </body>
 </html>
