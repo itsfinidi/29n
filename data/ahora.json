@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-13",
+  "actualizado": "2026-12-15",
   "items": [
     {
       "fecha": "2026-12-11",
@@ -36,6 +36,13 @@
       "fuente": "BOE, Real Decreto 806/2026, art. 5",
       "url": "https://boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf",
       "enlace": "#panel=mesa"
+    },
+    {
+      "fecha": "2027-01-05",
+      "tipo": "cita",
+      "texto": "Fecha límite para notificar las sentencias de los recursos contencioso-electorales del 29-N (día 37 tras la elección)",
+      "fuente": "LOREG, art. 114.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acientocatorce"
     },
     {
       "fecha": "2027-05-23",
