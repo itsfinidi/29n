@@ -87,7 +87,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=ea727688b7">
+  <link rel="stylesheet" href="style.css?v=36e4b8e8e9">
   <!-- on a phone, / opens «Mi pueblo» (js/portada.js) instead of the map; a shared link (#m=, #v=, #z=, #panel=,
        #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
        (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
@@ -96,12 +96,12 @@
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
     root.dataset.inicio = !link && matchMedia("(max-width: 899px)").matches ? "portada" : "mapa";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=ea727688b7">'; // literal URLs: tools/publish.py puts ?v= on each
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=36e4b8e8e9">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=ea727688b7">' +
-        '<link rel="modulepreload" href="js/model.js?v=ea727688b7"><link rel="modulepreload" href="js/ahora.js?v=ea727688b7">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=36e4b8e8e9">' +
+        '<link rel="modulepreload" href="js/model.js?v=36e4b8e8e9"><link rel="modulepreload" href="js/ahora.js?v=36e4b8e8e9">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -155,6 +155,8 @@
       <span><a href="resultados/madrid/">Madrid</a> · <a href="resultados/barcelona/">Barcelona</a> · <a href="resultados/valencia/">Valencia</a> ·
         <a href="resultados/sevilla/">Sevilla</a> · <a href="resultados/malaga/">Málaga</a> · <a href="resultados/a-coruna/">A Coruña</a></span>
       <a href="como-funciona/">Cómo funciona y de dónde salen los datos</a>
+      <span><a href="analisis/">Análisis</a> · <a href="quienes-somos/">Quiénes somos</a> · <a href="contacto/">Contacto</a> ·
+        <a href="aviso-legal/">Aviso legal</a> · <a href="privacidad/">Privacidad</a></span>
     </nav>
   </section>
   <canvas id="map" aria-label="Mapa de resultados por municipio" aria-describedby="about-map"></canvas>
@@ -172,6 +174,8 @@
         por distrito en Madrid, Barcelona, València, Sevilla, Zaragoza, Málaga y Bilbao.</p>
       <p><a href="resultados/">Resultados por provincia y municipio</a></p>
       <p><a href="como-funciona/">Cómo funciona, de dónde salen los datos y preguntas frecuentes</a></p>
+      <p><a href="analisis/">Análisis</a> · <a href="quienes-somos/">Quiénes somos</a> · <a href="contacto/">Contacto</a> ·
+        <a href="aviso-legal/">Aviso legal</a> · <a href="privacidad/">Privacidad</a></p>
     </div>
   </noscript>
 
@@ -392,6 +396,6 @@
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=ea727688b7" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=ea727688b7"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=36e4b8e8e9" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=36e4b8e8e9"; document.body.append(s); }'></script>
 </body>
 </html>
