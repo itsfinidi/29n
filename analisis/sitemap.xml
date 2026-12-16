@@ -2,17 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://quevotamipueblo.com/analisis/</loc>
-    <lastmod>2026-12-14T09:30:00+01:00</lastmod>
+    <lastmod>2026-12-16T09:30:00+01:00</lastmod>
+  </url>
+  <url>
+    <loc>https://quevotamipueblo.com/analisis/senado-23d-elegidos-y-designados/</loc>
+    <lastmod>2026-12-16T09:30:00+01:00</lastmod>
+    <image:image><image:loc>https://quevotamipueblo.com/analisis/senado-23d-elegidos-y-designados/portada-16x9.jpg</image:loc></image:image>
+    <news:news>
+      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2026-12-16T09:30:00+01:00</news:publication_date>
+      <news:title>El Senado del 23-D: 209 elegidos el 29-N y los designados por los parlamentos autonómicos</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/mesa-del-congreso-23d/</loc>
     <lastmod>2026-12-14T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/mesa-del-congreso-23d/portada-16x9.jpg</image:loc></image:image>
-    <news:news>
-      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
-      <news:publication_date>2026-12-14T09:30:00+01:00</news:publication_date>
-      <news:title>La Mesa del Congreso del 23-D: 176 para presidir, y 71, 141 o 211 votos para uno, dos o tres puestos</news:title>
-    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/salf-votos-sin-escano/</loc>
