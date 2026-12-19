@@ -1,11 +1,11 @@
-import { CAPITALS, MuniMap, THEME } from "./map.js?v=be83ff1186";
-import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=be83ff1186";
-import { makeSim } from "./sim.js?v=be83ff1186";
-import { BRAND_NAME, paintSignature } from "./brand.js?v=be83ff1186";
-import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=be83ff1186";
-import * as SX from "./sections.js?v=be83ff1186";
-import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=be83ff1186";
-import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=be83ff1186";
+import { CAPITALS, MuniMap, THEME } from "./map.js?v=9b5595d8aa";
+import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=9b5595d8aa";
+import { makeSim } from "./sim.js?v=9b5595d8aa";
+import { BRAND_NAME, paintSignature } from "./brand.js?v=9b5595d8aa";
+import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=9b5595d8aa";
+import * as SX from "./sections.js?v=9b5595d8aa";
+import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=9b5595d8aa";
+import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=9b5595d8aa";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("es-ES");
@@ -43,17 +43,17 @@ if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(
   });
 }
 
-const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=be83ff1186").then((r) => r.json()), fetch("data/base2023.json?v=be83ff1186").then((r) => r.json()),
-  fetch("data/senado.json?v=be83ff1186").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
+const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=9b5595d8aa").then((r) => r.json()), fetch("data/base2023.json?v=9b5595d8aa").then((r) => r.json()),
+  fetch("data/senado.json?v=9b5595d8aa").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
   // 2023's Congress and Senate (tools/export_prev2023.py): what the live page shows before the first votes
   fetch("data/prev2023.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // the «espacios» that compare 2026 with 2023 (shared with the static pages): before any space() below
-  fetch("data/espacios.json?v=be83ff1186").then((r) => r.json()).then(setSpaces),
+  fetch("data/espacios.json?v=9b5595d8aa").then((r) => r.json()).then(setSpaces),
   // the provisional deputies by province (tools/electos.py: the Ministry's seats on the BOE's lists); only the real count
-  SIM ? null : fetch("data/electos.json?v=be83ff1186").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  SIM ? null : fetch("data/electos.json?v=9b5595d8aa").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // who has a profile (tools/parlamentarios.py): {congreso|senado: {constituency: {name: slug}}}; without it, no links.
   // Fetched with the rest, never after it: a slow or missing file does not hold the map back
-  SIM ? null : fetch("data/parlamentarios.json?v=be83ff1186").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  SIM ? null : fetch("data/parlamentarios.json?v=9b5595d8aa").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
 /** A deputy's or senator's name, a link to their profile when there is one (only the real count of the 29-N). */
 function profile(cam, terr, name) {
   const s = state.snap, slug = PARL?.[cam]?.[terr]?.[name];
@@ -1778,11 +1778,11 @@ $("search-geo")?.addEventListener("click", async () => {
   let MSG = { none: "Este navegador no da la ubicación." }; // cerca.js is loaded here, not at the top: the map does not depend on it
   btn.disabled = true;
   try {
-    const cerca = await import("./cerca.js?v=be83ff1186");
+    const cerca = await import("./cerca.js?v=9b5595d8aa");
     MSG = cerca.MSG;
     if (!navigator.geolocation) return toast(MSG.none, 6000);
     const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 15000, maximumAge: 10 * 60e3 }));
-    const r = await fetch("data/portada.json?v=be83ff1186"); // only now: the desktop does not need it otherwise
+    const r = await fetch("data/portada.json?v=9b5595d8aa"); // only now: the desktop does not need it otherwise
     const D = await r.json();
     const hit = cerca.nearest(D.m, pos.coords.latitude, pos.coords.longitude, 1)[0];
     const i = hit ? byCode.get(hit.row[0]) : undefined;
