@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-19",
   "items": [
     {
       "fecha": "2026-12-11",
@@ -21,6 +21,36 @@
       "texto": "Recurso contencioso-electoral: plazo de tres días desde la proclamación de electos",
       "fuente": "LOREG, art. 112",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acientodoce"
+    },
+    {
+      "fecha": "2026-12-15",
+      "tipo": "hecho",
+      "texto": "Vox presenta recurso contencioso-electoral contra el resultado del 29-N en Melilla y pide repetir la elección; lo resuelve el Supremo",
+      "fuente": "RTVE, 15-12-2026",
+      "url": "https://www.rtve.es/noticias/20261215/vox-recurrira-tribunal-supremo-resultados-29n-melilla/17358527.shtml"
+    },
+    {
+      "fecha": "2026-12-16",
+      "tipo": "hecho",
+      "texto": "Los tres diputados de Compromís-Front Valencià anuncian que irán al Grupo Mixto del Congreso",
+      "fuente": "Europa Press (Demócrata), 16-12-2026",
+      "url": "https://www.democrata.es/politica/congreso-y-senado/compromis-front-valencia-renuncia-a-formar-grupo-propio-en-el-congreso-y-se-integrara-en-el-mixto/"
+    },
+    {
+      "fecha": "2026-12-18",
+      "tipo": "hecho",
+      "texto": "Juan Francisco Serrano (PSOE, Jaén) anuncia que no recogerá el acta de diputado; el escaño pasa a la n.º 3 de la lista, Ainoa Caravaca",
+      "fuente": "20minutos, 18-12-2026",
+      "url": "https://www.20minutos.es/nacional/diputado-psoe-juanfran-serrano-que-fue-mano-derecha-santos-cerdan-anuncia-que-deja-politica_7075395_0.html",
+      "enlace": "/analisis/renuncias-diputados-acta/"
+    },
+    {
+      "fecha": "2026-12-18",
+      "tipo": "hecho",
+      "texto": "El Parlament de Catalunya designa senadores a Júlia Boada (Comuns) y Daniel Serrano (PP); la novena plaza sigue pendiente",
+      "fuente": "El Periódico, 18-12-2026",
+      "url": "https://www.elperiodico.com/es/politica/20261218/parlament-designa-daniel-serrano-pp-julia-boada-comuns-senado-137632967",
+      "enlace": "/analisis/senado-23d-elegidos-y-designados/"
     },
     {
       "fecha": "2026-12-22",
