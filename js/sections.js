@@ -8,9 +8,9 @@
 // tools/vigila_mesas.py checks for them every day), the same code shows sections: results in each file (`r`, by
 // party name), the place of a street is its section.
 
-import { THEME } from "./map.js?v=a24c1c84da";
-import { aggregate, hexToRgb, mix, prepare2023, spacesOf } from "./model.js?v=a24c1c84da";
-import { contextOf, extraOf, withContext } from "./views.js?v=a24c1c84da";
+import { THEME } from "./map.js?v=94265ff114";
+import { aggregate, hexToRgb, mix, prepare2023, spacesOf } from "./model.js?v=94265ff114";
+import { contextOf, extraOf, withContext } from "./views.js?v=94265ff114";
 
 const nf = new Intl.NumberFormat("es-ES");
 const pct = (x, d = 1) => (x == null || !isFinite(x) ? "–" : `${(x * 100).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d })} %`);
