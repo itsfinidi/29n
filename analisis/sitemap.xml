@@ -2,7 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://quevotamipueblo.com/analisis/</loc>
-    <lastmod>2026-12-19T09:30:00+01:00</lastmod>
+    <lastmod>2026-12-20T09:30:00+01:00</lastmod>
+  </url>
+  <url>
+    <loc>https://quevotamipueblo.com/analisis/cuanto-cobra-un-diputado-y-un-senador/</loc>
+    <lastmod>2026-12-20T09:30:00+01:00</lastmod>
+    <image:image><image:loc>https://quevotamipueblo.com/analisis/cuanto-cobra-un-diputado-y-un-senador/portada-16x9.jpg</image:loc></image:image>
+    <news:news>
+      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2026-12-20T09:30:00+01:00</news:publication_date>
+      <news:title>Cuánto cobra un diputado y un senador en 2026: sueldo, gastos y complementos en la XVI legislatura</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/capitales-de-provincia-29n/</loc>
@@ -18,11 +28,6 @@
     <loc>https://quevotamipueblo.com/analisis/mesa-del-senado-23d/</loc>
     <lastmod>2026-12-18T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/mesa-del-senado-23d/portada-16x9.jpg</image:loc></image:image>
-    <news:news>
-      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
-      <news:publication_date>2026-12-18T09:30:00+01:00</news:publication_date>
-      <news:title>La Mesa del Senado del 23-D: 135 para presidir, y 90, 108 o 162 votos para una, dos o tres secretarías</news:title>
-    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/voto-exterior-escanos-ajustados/</loc>
