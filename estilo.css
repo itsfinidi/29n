@@ -513,6 +513,7 @@ sup.resign { color: var(--faint); font-weight: 600; cursor: help; margin-left: 1
 .parl .cols-text > section { margin-top: 30px; }
 .parl section.intro { max-width: 740px; }
 .parl .search { width: 270px; }
+.parl .nota-p { margin: 14px 0 0; }
 .parl section.intro p { color: var(--text); }
 .parl section.intro b { color: var(--ink); }
 .sueldo td.n, .sueldo th.n { width: 1%; }

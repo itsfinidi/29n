@@ -29,6 +29,9 @@ mapa: © OpenStreetMap.
 - [Resultados por provincia y municipio](https://quevotamipueblo.com/resultados/): una página por provincia
   (`/resultados/madrid/`) y por municipio (`/resultados/madrid/alcala-de-henares/`), con los resultados de 2023 y los
   del 29-N, la participación y los municipios cercanos.
+- [Diputados](https://quevotamipueblo.com/diputados/) y [senadores](https://quevotamipueblo.com/senadores/): una ficha por
+  persona, con partido, provincia, votos y lo que cobra. [Por partido](https://quevotamipueblo.com/partidos/): una página
+  por partido o candidatura (`/partidos/psoe/`).
 
 ## Datos clave del 29-N
 

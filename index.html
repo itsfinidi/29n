@@ -87,7 +87,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4ff452f727">
+  <link rel="stylesheet" href="style.css?v=85498bb121">
   <!-- on a phone, / opens «Mi pueblo» (js/portada.js) instead of the map; a shared link (#m=, #v=, #z=, #panel=,
        #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
        (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
@@ -96,12 +96,12 @@
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
     root.dataset.inicio = !link && matchMedia("(max-width: 899px)").matches ? "portada" : "mapa";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=4ff452f727">'; // literal URLs: tools/publish.py puts ?v= on each
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=85498bb121">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=4ff452f727">' +
-        '<link rel="modulepreload" href="js/model.js?v=4ff452f727"><link rel="modulepreload" href="js/ahora.js?v=4ff452f727">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=85498bb121">' +
+        '<link rel="modulepreload" href="js/model.js?v=85498bb121"><link rel="modulepreload" href="js/ahora.js?v=85498bb121">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -151,7 +151,7 @@
       <span><b>El mapa de España</b><span>Ganador, cambios desde 2023, participación y escaños</span></span></a>
     <div id="p-posts" class="p-posts" hidden></div>
     <nav class="p-links" aria-label="Resultados por provincia">
-      <span><a href="diputados/">Los 350 diputados</a> · <a href="senadores/">Los senadores</a>, con su ficha</span>
+      <span><a href="diputados/">Los 350 diputados</a> · <a href="senadores/">Los senadores</a> · <a href="partidos/">Por partido</a></span>
       <a href="resultados/">Resultados por provincia y municipio</a>
       <span><a href="resultados/madrid/">Madrid</a> · <a href="resultados/barcelona/">Barcelona</a> · <a href="resultados/valencia/">Valencia</a> ·
         <a href="resultados/sevilla/">Sevilla</a> · <a href="resultados/malaga/">Málaga</a> · <a href="resultados/a-coruna/">A Coruña</a></span>
@@ -288,7 +288,7 @@
     <!-- «Congreso» (the tab of the phone's bar, #panel=congreso): what else there is about the chamber -->
     <div id="congreso-head" class="c-head">
       <div id="c-ahora" hidden></div>
-      <div class="c-tools"><button type="button" data-c="pact">Σ ¿Quién suma 176?</button><button type="button" data-c="mesa" hidden>Mesa del Congreso</button><a href="diputados/">Los 350 diputados</a><a href="senadores/">Los senadores</a></div>
+      <div class="c-tools"><button type="button" data-c="pact">Σ ¿Quién suma 176?</button><button type="button" data-c="mesa" hidden>Mesa del Congreso</button><a href="diputados/">Los 350 diputados</a><a href="senadores/">Los senadores</a><a href="partidos/">Por partido</a></div>
     </div>
     <svg id="hemicycle" viewBox="-1.05 -1.05 2.1 1.12" role="img" aria-label="Hemiciclo"></svg>
     <p class="majority" id="majority-line"></p>
@@ -398,6 +398,6 @@
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=4ff452f727" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=4ff452f727"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=85498bb121" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=85498bb121"; document.body.append(s); }'></script>
 </body>
 </html>

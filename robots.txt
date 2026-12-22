@@ -11,3 +11,5 @@ Sitemap: https://quevotamipueblo.com/analisis/sitemap.xml
 Sitemap: https://quevotamipueblo.com/diputados/sitemap.xml
 
 Sitemap: https://quevotamipueblo.com/senadores/sitemap.xml
+
+Sitemap: https://quevotamipueblo.com/partidos/sitemap.xml
