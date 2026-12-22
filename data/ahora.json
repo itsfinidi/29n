@@ -1,26 +1,12 @@
 {
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-22",
   "items": [
-    {
-      "fecha": "2026-12-11",
-      "tipo": "hecho",
-      "texto": "La Junta Electoral Central rechaza una primera tanda de recursos de Vox sobre el voto exterior (CERA)",
-      "fuente": "Europa Press (20minutos), 11-12-2026",
-      "url": "https://www.20minutos.es/nacional/solo-cuatro-los-350-diputados-electos-se-han-acreditado-congreso-los-tres-primeros-dias-plazo_7072458_0.html"
-    },
     {
       "fecha": "2026-12-12",
       "tipo": "hecho",
       "texto": "La Junta Electoral Central desestima los recursos de Vox sobre el voto exterior en 35 provincias y ordena proclamar a los electos",
       "fuente": "Europa Press, 12-12-2026",
       "url": "https://www.europapress.es/nacional/noticia-junta-electoral-central-desestima-recursos-vox-contra-escrutinio-voto-exterior-35-provincias-20261212144248.html"
-    },
-    {
-      "fecha": "2026-12-12",
-      "tipo": "hecho",
-      "texto": "Recurso contencioso-electoral: plazo de tres días desde la proclamación de electos",
-      "fuente": "LOREG, art. 112",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acientodoce"
     },
     {
       "fecha": "2026-12-15",
@@ -48,16 +34,39 @@
       "fecha": "2026-12-18",
       "tipo": "hecho",
       "texto": "El Parlament de Catalunya designa senadores a Júlia Boada (Comuns) y Daniel Serrano (PP); la novena plaza sigue pendiente",
-      "fuente": "El Periódico, 18-12-2026",
-      "url": "https://www.elperiodico.com/es/politica/20261218/parlament-designa-daniel-serrano-pp-julia-boada-comuns-senado-137632967",
+      "fuente": "Europa Press, 18-12-2026",
+      "url": "https://www.europapress.es/catalunya/noticia-parlament-designa-julia-boada-comuns-daniel-serrano-pp-senadores-autonomicos-20261218120838.html",
       "enlace": "/analisis/senado-23d-elegidos-y-designados/"
     },
     {
+      "fecha": "2026-12-21",
+      "tipo": "hecho",
+      "texto": "El Parlamento de Canarias designa senador a Ángel Víctor Torres (PSOE), en la plaza de José Antonio Valbuena, elegido diputado",
+      "fuente": "Europa Press, 21-12-2026",
+      "url": "https://www.europapress.es/islas-canarias/noticia-parlamento-canarias-designa-angel-victor-torres-nuevo-senador-autonomico-20261221120936.html"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tipo": "hecho",
+      "texto": "El PSOE acuerda ceder a ERC uno de los puestos a los que opta en la Mesa del Congreso y otro al Frente Amplio en la del Senado",
+      "fuente": "Europa Press, 21-12-2026",
+      "url": "https://www.europapress.es/nacional/noticia-psoe-cedera-puesto-erc-mesa-congreso-otro-frente-amplio-senado-20261221231017.html",
+      "enlace": "/analisis/mesa-del-senado-23d/"
+    },
+    {
       "fecha": "2026-12-22",
-      "tipo": "cita",
-      "texto": "Último día para presentar las credenciales de diputado en el Congreso",
-      "fuente": "Europa Press (20minutos), 11-12-2026",
-      "url": "https://www.20minutos.es/nacional/solo-cuatro-los-350-diputados-electos-se-han-acreditado-congreso-los-tres-primeros-dias-plazo_7072458_0.html"
+      "tipo": "hecho",
+      "texto": "PP y Vox pactan que el PP presida las dos Cámaras: Cayetana Álvarez de Toledo, el Congreso, y Pedro Rollán, el Senado",
+      "fuente": "La Vanguardia, 22-12-2026",
+      "url": "https://www.lavanguardia.com/politica/20261222/11714868/alvarez-toledo-presidira-congreso-rollan-senado.html",
+      "enlace": "/analisis/mesa-del-congreso-23d/"
+    },
+    {
+      "fecha": "2026-12-22",
+      "tipo": "hecho",
+      "texto": "Las Corts Valencianes eligen senador territorial a Alfred Boix (PSOE), en la plaza de Eva Redondo, elegida senadora",
+      "fuente": "Europa Press, 22-12-2026",
+      "url": "https://www.europapress.es/comunitat-valenciana/noticia-les-corts-eligen-socialista-alfred-boix-nuevo-senador-territorial-renuncia-eva-redondo-20261222111039.html"
     },
     {
       "fecha": "2026-12-23",

@@ -7,6 +7,15 @@
     <description>Los datos del día sobre las elecciones, municipio a municipio.</description>
     <language>es-ES</language>
     <item>
+      <title>Así votaron el 29-N los municipios del Gordo de 2026: Aranda de Duero, Plasencia, Cádiz y Málaga</title>
+      <link>https://quevotamipueblo.com/analisis/gordo-navidad-2026-como-votaron/</link>
+      <guid isPermaLink="true">https://quevotamipueblo.com/analisis/gordo-navidad-2026-como-votaron/</guid>
+      <pubDate>Tue, 22 Dec 2026 20:50:00 +0100</pubDate>
+      <description>El 11076 se ha vendido casi entero en Aranda de Duero, con décimos en Plasencia, Cádiz y Málaga. Qué votó cada uno en las elecciones del 29 de noviembre. En los cuatro ganó el PP, en Plasencia por 70 votos, y Cádiz cambió de ganador.</description>
+      <category>Municipios</category><category>Aranda de Duero</category><category>Lotería de Navidad</category>
+      <media:content url="https://quevotamipueblo.com/analisis/gordo-navidad-2026-como-votaron/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
+    </item>
+    <item>
       <title>Cuánto cobra un diputado y un senador en 2026: sueldo, gastos y complementos en la XVI legislatura</title>
       <link>https://quevotamipueblo.com/analisis/cuanto-cobra-un-diputado-y-un-senador/</link>
       <guid isPermaLink="true">https://quevotamipueblo.com/analisis/cuanto-cobra-un-diputado-y-un-senador/</guid>
@@ -25,7 +34,7 @@
       <media:content url="https://quevotamipueblo.com/analisis/capitales-de-provincia-29n/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
     </item>
     <item>
-      <title>La Mesa del Senado del 23-D: 135 para presidir, y 90, 108 o 162 votos para una, dos o tres secretarías</title>
+      <title>La Mesa del Senado del 23-D: 134 para presidir, y 90, 107 o 161 votos para una, dos o tres secretarías</title>
       <link>https://quevotamipueblo.com/analisis/mesa-del-senado-23d/</link>
       <guid isPermaLink="true">https://quevotamipueblo.com/analisis/mesa-del-senado-23d/</guid>
       <pubDate>Fri, 18 Dec 2026 09:30:00 +0100</pubDate>
@@ -79,15 +88,6 @@
       <media:content url="https://quevotamipueblo.com/analisis/adelante-andalucia-29n-municipios/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
     </item>
     <item>
-      <title>Sánchez, Marlaska y Urtasun no recogerán el acta: quién entra y por qué el escaño es de la lista</title>
-      <link>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</link>
-      <guid isPermaLink="true">https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</guid>
-      <pubDate>Fri, 11 Dec 2026 09:30:00 +0100</pubDate>
-      <description>Pedro Sánchez y Fernando Grande-Marlaska (PSOE, Madrid) y Ernest Urtasun (FA, Barcelona) han anunciado que no recogerán su acta de diputado. Sus escaños pasarán a los siguientes de cada lista: Vicente Montávez, Elena Arafat y Andrés García Berrio. Qué dice la ley y qué pasa si se acaba la lista.</description>
-      <category>Congreso</category><category>Diputados</category><category>Madrid</category><category>Barcelona</category>
-      <media:content url="https://quevotamipueblo.com/analisis/renuncias-diputados-acta/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
-    </item>
-    <item>
       <title>El PP queda por delante del PSOE en 4.718 municipios, 33 más que en 2023</title>
       <link>https://quevotamipueblo.com/analisis/pp-psoe-municipios-por-delante/</link>
       <guid isPermaLink="true">https://quevotamipueblo.com/analisis/pp-psoe-municipios-por-delante/</guid>
@@ -95,6 +95,15 @@
       <description>El 29-N el PP, con UPN-PP en Navarra, supera al PSOE en 4.718 municipios y el PSOE al PP en 3.317. Casi la misma foto que en 2023, con cambios por dentro: 463 municipios pasan a tener al PP por delante y 405 al PSOE. Por tamaño y por comunidad.</description>
       <category>PP</category><category>PSOE</category><category>Municipios</category><category>Cambios vs 2023</category>
       <media:content url="https://quevotamipueblo.com/analisis/pp-psoe-municipios-por-delante/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
+    </item>
+    <item>
+      <title>Cinco diputados electos no recogerán el acta: quién entra y por qué el escaño es de la lista</title>
+      <link>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</link>
+      <guid isPermaLink="true">https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:30:00 +0100</pubDate>
+      <description>Pedro Sánchez, Fernando Grande-Marlaska y Juan Francisco Serrano (PSOE), Ernest Urtasun (FA) y Carmen Rouco (VOX) han anunciado que no recogerán su acta. Quién entra por cada uno, por qué Óscar Puente es un caso distinto y qué dice la ley si se acaba la lista.</description>
+      <category>Congreso</category><category>Diputados</category><category>Madrid</category><category>Barcelona</category><category>Zaragoza</category><category>Jaén</category><category>Valladolid</category>
+      <media:content url="https://quevotamipueblo.com/analisis/renuncias-diputados-acta/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
     </item>
     <item>
       <title>¿Votan distinto los pueblos jóvenes y los envejecidos? Edad y voto el 29-N, con datos oficiales</title>

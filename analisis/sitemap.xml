@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://quevotamipueblo.com/analisis/</loc>
-    <lastmod>2026-12-20T09:30:00+01:00</lastmod>
+    <lastmod>2026-12-22T20:50:00+01:00</lastmod>
+  </url>
+  <url>
+    <loc>https://quevotamipueblo.com/analisis/gordo-navidad-2026-como-votaron/</loc>
+    <lastmod>2026-12-22T20:50:00+01:00</lastmod>
+    <image:image><image:loc>https://quevotamipueblo.com/analisis/gordo-navidad-2026-como-votaron/portada-16x9.jpg</image:loc></image:image>
+    <news:news>
+      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2026-12-22T20:50:00+01:00</news:publication_date>
+      <news:title>Así votaron el 29-N los municipios del Gordo de 2026: Aranda de Duero, Plasencia, Cádiz y Málaga</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/cuanto-cobra-un-diputado-y-un-senador/</loc>
     <lastmod>2026-12-20T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/cuanto-cobra-un-diputado-y-un-senador/portada-16x9.jpg</image:loc></image:image>
-    <news:news>
-      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
-      <news:publication_date>2026-12-20T09:30:00+01:00</news:publication_date>
-      <news:title>Cuánto cobra un diputado y un senador en 2026: sueldo, gastos y complementos en la XVI legislatura</news:title>
-    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/capitales-de-provincia-29n/</loc>
     <lastmod>2026-12-19T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/capitales-de-provincia-29n/portada-16x9.jpg</image:loc></image:image>
-    <news:news>
-      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
-      <news:publication_date>2026-12-19T09:30:00+01:00</news:publication_date>
-      <news:title>Resultados del 29-N en las 52 capitales de provincia: el PP gana en 43, el PSOE en 8 y EH Bildu en una</news:title>
-    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/mesa-del-senado-23d/</loc>
-    <lastmod>2026-12-18T09:30:00+01:00</lastmod>
+    <lastmod>2026-12-22T20:55:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/mesa-del-senado-23d/portada-16x9.jpg</image:loc></image:image>
   </url>
   <url>
@@ -36,12 +36,12 @@
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/senado-23d-elegidos-y-designados/</loc>
-    <lastmod>2026-12-16T09:30:00+01:00</lastmod>
+    <lastmod>2026-12-22T20:55:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/senado-23d-elegidos-y-designados/portada-16x9.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/mesa-del-congreso-23d/</loc>
-    <lastmod>2026-12-14T09:30:00+01:00</lastmod>
+    <lastmod>2026-12-22T20:55:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/mesa-del-congreso-23d/portada-16x9.jpg</image:loc></image:image>
   </url>
   <url>
@@ -55,14 +55,14 @@
     <image:image><image:loc>https://quevotamipueblo.com/analisis/adelante-andalucia-29n-municipios/portada-16x9.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</loc>
-    <lastmod>2026-12-11T09:30:00+01:00</lastmod>
-    <image:image><image:loc>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/portada-16x9.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://quevotamipueblo.com/analisis/pp-psoe-municipios-por-delante/</loc>
     <lastmod>2026-12-11T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/pp-psoe-municipios-por-delante/portada-16x9.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</loc>
+    <lastmod>2026-12-22T20:55:00+01:00</lastmod>
+    <image:image><image:loc>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/portada-16x9.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/edad-y-voto-municipios/</loc>
