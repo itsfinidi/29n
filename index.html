@@ -87,7 +87,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=aef7dd1cc4">
+  <link rel="stylesheet" href="style.css?v=4ff452f727">
   <!-- on a phone, / opens «Mi pueblo» (js/portada.js) instead of the map; a shared link (#m=, #v=, #z=, #panel=,
        #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
        (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
@@ -96,12 +96,12 @@
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
     root.dataset.inicio = !link && matchMedia("(max-width: 899px)").matches ? "portada" : "mapa";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=aef7dd1cc4">'; // literal URLs: tools/publish.py puts ?v= on each
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=4ff452f727">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=aef7dd1cc4">' +
-        '<link rel="modulepreload" href="js/model.js?v=aef7dd1cc4"><link rel="modulepreload" href="js/ahora.js?v=aef7dd1cc4">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=4ff452f727">' +
+        '<link rel="modulepreload" href="js/model.js?v=4ff452f727"><link rel="modulepreload" href="js/ahora.js?v=4ff452f727">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -151,6 +151,7 @@
       <span><b>El mapa de España</b><span>Ganador, cambios desde 2023, participación y escaños</span></span></a>
     <div id="p-posts" class="p-posts" hidden></div>
     <nav class="p-links" aria-label="Resultados por provincia">
+      <span><a href="diputados/">Los 350 diputados</a> · <a href="senadores/">Los senadores</a>, con su ficha</span>
       <a href="resultados/">Resultados por provincia y municipio</a>
       <span><a href="resultados/madrid/">Madrid</a> · <a href="resultados/barcelona/">Barcelona</a> · <a href="resultados/valencia/">Valencia</a> ·
         <a href="resultados/sevilla/">Sevilla</a> · <a href="resultados/malaga/">Málaga</a> · <a href="resultados/a-coruna/">A Coruña</a></span>
@@ -173,6 +174,7 @@
         2026 en los 8.132 municipios de España, con los escaños del Congreso y del Senado y la comparación con 2023, y
         por distrito en Madrid, Barcelona, València, Sevilla, Zaragoza, Málaga y Bilbao.</p>
       <p><a href="resultados/">Resultados por provincia y municipio</a></p>
+      <p><a href="diputados/">Diputados</a> · <a href="senadores/">Senadores</a></p>
       <p><a href="como-funciona/">Cómo funciona, de dónde salen los datos y preguntas frecuentes</a></p>
       <p><a href="analisis/">Análisis</a> · <a href="quienes-somos/">Quiénes somos</a> · <a href="contacto/">Contacto</a> ·
         <a href="aviso-legal/">Aviso legal</a> · <a href="privacidad/">Privacidad</a></p>
@@ -191,7 +193,7 @@
     </a>
     <nav class="site-nav" aria-label="Secciones de la web">
       <!-- the four sections of the phone's bar (js/portada.js: «Mi pueblo» opens the town chosen last time), then the pages -->
-      <a href="./" class="on" aria-current="page">Mapa</a><a href="#" data-tab="pueblo">Mi pueblo</a><a href="resultados/">Resultados por municipio</a><a href="#panel=congreso" data-tab="congreso">Congreso</a><a href="#panel=descubre" data-tab="descubre">Descubre</a><a href="analisis/" id="nav-analisis" hidden>Análisis</a><a href="como-funciona/">Cómo funciona</a><a href="boletin/" id="nav-boletin" hidden>Boletín</a>
+      <a href="./" class="on" aria-current="page">Mapa</a><a href="#" data-tab="pueblo">Mi pueblo</a><a href="resultados/">Resultados<span class="w"> por municipio</span></a><a href="#panel=congreso" data-tab="congreso">Congreso</a><a href="#panel=descubre" data-tab="descubre">Descubre</a><a href="diputados/">Diputados</a><a href="senadores/">Senadores</a><a href="analisis/" id="nav-analisis" hidden>Análisis</a><a href="como-funciona/">Cómo funciona</a><a href="boletin/" id="nav-boletin" hidden>Boletín</a>
     </nav>
     <div class="search">
       <input id="search" type="search" placeholder="Tu municipio, o tu calle: Mayor 12, Madrid" autocomplete="off" spellcheck="false" aria-label="Buscar municipio o calle">
@@ -286,7 +288,7 @@
     <!-- «Congreso» (the tab of the phone's bar, #panel=congreso): what else there is about the chamber -->
     <div id="congreso-head" class="c-head">
       <div id="c-ahora" hidden></div>
-      <div class="c-tools"><button type="button" data-c="pact">Σ ¿Quién suma 176?</button><button type="button" data-c="mesa" hidden>Mesa del Congreso</button><a href="diputados/">Los 350 diputados</a></div>
+      <div class="c-tools"><button type="button" data-c="pact">Σ ¿Quién suma 176?</button><button type="button" data-c="mesa" hidden>Mesa del Congreso</button><a href="diputados/">Los 350 diputados</a><a href="senadores/">Los senadores</a></div>
     </div>
     <svg id="hemicycle" viewBox="-1.05 -1.05 2.1 1.12" role="img" aria-label="Hemiciclo"></svg>
     <p class="majority" id="majority-line"></p>
@@ -396,6 +398,6 @@
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=aef7dd1cc4" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=aef7dd1cc4"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=4ff452f727" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=4ff452f727"; document.body.append(s); }'></script>
 </body>
 </html>
