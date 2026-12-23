@@ -102,6 +102,10 @@ header.site nav a[aria-current] { background: var(--ink); color: var(--dark); fo
 .btn:hover { background: #fff; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); font-weight: 700; }
 .btn.ghost:hover { background: rgba(255,255,255,.06); }
+button.btn { font-family: inherit; line-height: inherit; cursor: pointer; border: 1px solid transparent; }
+button.btn.ghost { border-color: var(--line); }
+.compartir { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } /* tools/tarjetas.py */
+.compartir [role=status] { color: var(--muted); font-size: 13.5px; }
 .more { display: block; width: 100%; text-align: center; margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px;
         background: transparent; color: var(--ink); font: 700 13.5px "Inter", "Inter Fallback", system-ui, sans-serif; cursor: pointer; text-decoration: none; }
 .more:hover { background: rgba(255,255,255,.04); }
