@@ -1,13 +1,6 @@
 {
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-24",
   "items": [
-    {
-      "fecha": "2026-12-12",
-      "tipo": "hecho",
-      "texto": "La Junta Electoral Central desestima los recursos de Vox sobre el voto exterior en 35 provincias y ordena proclamar a los electos",
-      "fuente": "Europa Press, 12-12-2026",
-      "url": "https://www.europapress.es/nacional/noticia-junta-electoral-central-desestima-recursos-vox-contra-escrutinio-voto-exterior-35-provincias-20261212144248.html"
-    },
     {
       "fecha": "2026-12-15",
       "tipo": "hecho",
@@ -25,14 +18,6 @@
     {
       "fecha": "2026-12-18",
       "tipo": "hecho",
-      "texto": "Juan Francisco Serrano (PSOE, Jaén) anuncia que no recogerá el acta de diputado; el escaño pasa a la n.º 3 de la lista, Ainoa Caravaca",
-      "fuente": "20minutos, 18-12-2026",
-      "url": "https://www.20minutos.es/nacional/diputado-psoe-juanfran-serrano-que-fue-mano-derecha-santos-cerdan-anuncia-que-deja-politica_7075395_0.html",
-      "enlace": "/analisis/renuncias-diputados-acta/"
-    },
-    {
-      "fecha": "2026-12-18",
-      "tipo": "hecho",
       "texto": "El Parlament de Catalunya designa senadores a Júlia Boada (Comuns) y Daniel Serrano (PP); la novena plaza sigue pendiente",
       "fuente": "Europa Press, 18-12-2026",
       "url": "https://www.europapress.es/catalunya/noticia-parlament-designa-julia-boada-comuns-daniel-serrano-pp-senadores-autonomicos-20261218120838.html",
@@ -46,22 +31,6 @@
       "url": "https://www.europapress.es/islas-canarias/noticia-parlamento-canarias-designa-angel-victor-torres-nuevo-senador-autonomico-20261221120936.html"
     },
     {
-      "fecha": "2026-12-21",
-      "tipo": "hecho",
-      "texto": "El PSOE acuerda ceder a ERC uno de los puestos a los que opta en la Mesa del Congreso y otro al Frente Amplio en la del Senado",
-      "fuente": "Europa Press, 21-12-2026",
-      "url": "https://www.europapress.es/nacional/noticia-psoe-cedera-puesto-erc-mesa-congreso-otro-frente-amplio-senado-20261221231017.html",
-      "enlace": "/analisis/mesa-del-senado-23d/"
-    },
-    {
-      "fecha": "2026-12-22",
-      "tipo": "hecho",
-      "texto": "PP y Vox pactan que el PP presida las dos Cámaras: Cayetana Álvarez de Toledo, el Congreso, y Pedro Rollán, el Senado",
-      "fuente": "La Vanguardia, 22-12-2026",
-      "url": "https://www.lavanguardia.com/politica/20261222/11714868/alvarez-toledo-presidira-congreso-rollan-senado.html",
-      "enlace": "/analisis/mesa-del-congreso-23d/"
-    },
-    {
       "fecha": "2026-12-22",
       "tipo": "hecho",
       "texto": "Las Corts Valencianes eligen senador territorial a Alfred Boix (PSOE), en la plaza de Eva Redondo, elegida senadora",
@@ -69,12 +38,42 @@
       "url": "https://www.europapress.es/comunitat-valenciana/noticia-les-corts-eligen-socialista-alfred-boix-nuevo-senador-territorial-renuncia-eva-redondo-20261222111039.html"
     },
     {
+      "fecha": "2026-12-22",
+      "tipo": "hecho",
+      "texto": "Adelante Andalucía y BNG, y PNV y Coalición Canaria, anuncian que compartirán grupo en el Congreso; falta que la Mesa los ratifique",
+      "fuente": "Europa Press, 22-12-2026",
+      "url": "https://www.europapress.es/nacional/noticia-nuevo-congreso-tendra-diez-grupos-parlamentarios-mas-legislatura-acaba-20261222123208.html"
+    },
+    {
       "fecha": "2026-12-23",
+      "tipo": "hecho",
+      "texto": "Cayetana Álvarez de Toledo (PP), presidenta del Congreso con 186 votos; en la Mesa, 3 del PP, 3 del PSOE, 2 de Vox y 1 de ERC",
+      "fuente": "RTVE, 23-12-2026",
+      "url": "https://rtve.es/noticias/20261223/mesa-congreso-alvarez-toledo-presidenta-millan-armengol-simancas-olano-vicepresidentes/17371857.shtml",
+      "enlace": "/analisis/asi-han-quedado-las-mesas-congreso-senado/"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tipo": "hecho",
+      "texto": "Pedro Rollán (PP), reelegido presidente del Senado con 156 votos; en la Mesa, 2 del PP, 2 de Vox, 2 del PSOE y 1 de IU",
+      "fuente": "EFE (Infobae), 23-12-2026",
+      "url": "https://infobae.com/espana/agencias/2026/12/23/el-pp-cede-a-vox-dos-de-sus-cuatro-puestos-en-la-mesa-del-senado",
+      "enlace": "/analisis/asi-han-quedado-las-mesas-congreso-senado/"
+    },
+    {
+      "fecha": "2026-12-28",
       "tipo": "cita",
-      "texto": "Sesiones constitutivas del Congreso y del Senado, a las 10:00",
-      "fuente": "BOE, Real Decreto 806/2026, art. 5",
-      "url": "https://boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf",
-      "enlace": "#panel=mesa"
+      "texto": "Ronda de consultas del Rey, lunes 28 y martes 29; no acuden ERC, EH Bildu, Junts, BNG ni Adelante Andalucía",
+      "fuente": "El Debate, 23-12-2026",
+      "url": "https://eldebate.com/espana/casa-real/20261223/rey-recibira-seis-partidos-lunes-vox-psoe-pp-martes_495013.html",
+      "enlace": "#panel=escanos"
+    },
+    {
+      "fecha": "2027-01-04",
+      "tipo": "cita",
+      "texto": "Fin del plazo para registrar los grupos parlamentarios del Congreso, a las 18:00",
+      "fuente": "EFE (Infobae), 23-12-2026",
+      "url": "https://infobae.com/espana/agencias/2026/12/23/la-mesa-del-congreso-cesa-a-fernando-galindo-como-letrado-mayor-del-congreso"
     },
     {
       "fecha": "2027-01-05",

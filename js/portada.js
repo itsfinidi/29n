@@ -26,7 +26,7 @@ let allowed = root.dataset.inicio === "portada"; // the home may show (a link op
 let gone = false; // the home gave way for good (a count, no data, no code)
 let mapLoading = false;
 function loadMap() {
-  if (!mapLoading) { mapLoading = true; import("./main.js?v=7c3e054d64"); }
+  if (!mapLoading) { mapLoading = true; import("./main.js?v=a6def7112b"); }
 }
 
 /** Show the home, or the map behind it (which then loads, if it had not yet). */
@@ -42,7 +42,7 @@ function giveWay() { allowed = false; gone = true; show("mapa"); }
 const stop = new AbortController(); // the night: the home's data would share the line with the map's
 const json = (url) => fetch(url, { signal: stop.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 let data = null;
-const homeData = () => (data ??= Promise.all([json("data/portada.json?v=7c3e054d64"), json("data/espacios.json?v=7c3e054d64")]));
+const homeData = () => (data ??= Promise.all([json("data/portada.json?v=a6def7112b"), json("data/espacios.json?v=a6def7112b")]));
 if (allowed) homeData();
 // the night: index.html asked it for the home; for a link that opened the map, asked here for the bar alone, so only
 // on a phone (or once the window narrows)
@@ -66,11 +66,11 @@ else if (!RECORDING) {
 let nearest, norm, search, space, MSG; // cerca.js and model.js, once imported
 // the «Ahora» strip of the home and of the Congress screen: on a phone, here, before the map's code arrives
 if (NARROW.matches && !RECORDING) {
-  import("./ahora.js?v=7c3e054d64").then(({ loadAhora, render }) => loadAhora().then((d) => {
+  import("./ahora.js?v=a6def7112b").then(({ loadAhora, render }) => loadAhora().then((d) => {
     for (const id of ["p-ahora", "c-ahora"]) render(document.getElementById(id), d);
   })).catch(() => {});
 }
-const code = Promise.all([import("./cerca.js?v=7c3e054d64"), import("./model.js?v=7c3e054d64")]).then(([c, m]) => {
+const code = Promise.all([import("./cerca.js?v=a6def7112b"), import("./model.js?v=a6def7112b")]).then(([c, m]) => {
   ({ nearest, norm, search, MSG } = c);
   space = m.space;
   return m;

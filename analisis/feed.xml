@@ -7,6 +7,15 @@
     <description>Los datos del día sobre las elecciones, municipio a municipio.</description>
     <language>es-ES</language>
     <item>
+      <title>Así han quedado las Mesas del Congreso y del Senado, con los votos de cada elegido</title>
+      <link>https://quevotamipueblo.com/analisis/asi-han-quedado-las-mesas-congreso-senado/</link>
+      <guid isPermaLink="true">https://quevotamipueblo.com/analisis/asi-han-quedado-las-mesas-congreso-senado/</guid>
+      <pubDate>Thu, 24 Dec 2026 10:49:00 +0100</pubDate>
+      <description>Cayetana Álvarez de Toledo preside el Congreso con 186 votos y Pedro Rollán, el Senado con 156. Los 16 elegidos, con sus votos y su partido, y cómo cuadran con los acuerdos anunciados.</description>
+      <category>Congreso</category><category>Senado</category><category>Mesa del Congreso</category><category>Mesa del Senado</category>
+      <media:content url="https://quevotamipueblo.com/analisis/asi-han-quedado-las-mesas-congreso-senado/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
+    </item>
+    <item>
       <title>Cuatro de los cinco diputados más jóvenes del Congreso entraron con el último escaño de su provincia</title>
       <link>https://quevotamipueblo.com/analisis/diputados-mas-jovenes-ultimo-escano/</link>
       <guid isPermaLink="true">https://quevotamipueblo.com/analisis/diputados-mas-jovenes-ultimo-escano/</guid>
@@ -106,12 +115,12 @@
       <media:content url="https://quevotamipueblo.com/analisis/pp-psoe-municipios-por-delante/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
     </item>
     <item>
-      <title>Cinco diputados electos no recogerán el acta: quién entra y por qué el escaño es de la lista</title>
+      <title>Seis diputados electos no recogieron el acta: quién ha entrado y por qué el escaño es de la lista</title>
       <link>https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</link>
       <guid isPermaLink="true">https://quevotamipueblo.com/analisis/renuncias-diputados-acta/</guid>
       <pubDate>Fri, 11 Dec 2026 09:30:00 +0100</pubDate>
-      <description>Pedro Sánchez, Fernando Grande-Marlaska y Juan Francisco Serrano (PSOE), Ernest Urtasun (FA) y Carmen Rouco (VOX) han anunciado que no recogerán su acta. Quién entra por cada uno, por qué Óscar Puente es un caso distinto y qué dice la ley si se acaba la lista.</description>
-      <category>Congreso</category><category>Diputados</category><category>Madrid</category><category>Barcelona</category><category>Zaragoza</category><category>Jaén</category><category>Valladolid</category>
+      <description>Pedro Sánchez, Fernando Grande-Marlaska, Ana López de Uralde y Juan Francisco Serrano (PSOE), Ernest Urtasun (FA) y Carmen Rouco (VOX) no recogieron su acta. Quién ha entrado por cada uno, por qué Óscar Puente es un caso distinto y qué dice la ley si se acaba la lista.</description>
+      <category>Congreso</category><category>Diputados</category><category>Madrid</category><category>Barcelona</category><category>Zaragoza</category><category>Jaén</category><category>Araba/Álava</category><category>Valladolid</category>
       <media:content url="https://quevotamipueblo.com/analisis/renuncias-diputados-acta/portada-16x9.jpg" medium="image" type="image/jpeg" width="1200" height="675"/>
     </item>
     <item>
