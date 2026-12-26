@@ -5,8 +5,8 @@
 // Everything comes from the snapshot already loaded (live.json or the simulation) and 2023 (base2023.json): no new
 // data. Comparisons with 2023 go by «espacios» (model.js), as «Cambios vs 2023». No view puts parties in blocks.
 
-import { THEME } from "./map.js?v=241f75b042";
-import { family, hexToRgb, ideology, mix, space } from "./model.js?v=241f75b042";
+import { THEME } from "./map.js?v=cf2267f145";
+import { family, hexToRgb, ideology, mix, space } from "./model.js?v=cf2267f145";
 
 const nf = new Intl.NumberFormat("es-ES");
 const num = (x, d = 1) => x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
