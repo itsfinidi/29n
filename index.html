@@ -87,21 +87,21 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=8b02324475">
-  <!-- on a phone, / opens «Mi pueblo» (js/portada.js) instead of the map; a shared link (#m=, #v=, #z=, #panel=,
+  <link rel="stylesheet" href="style.css?v=140e273fd6">
+  <!-- / opens «Mi pueblo» (js/portada.js); a shared link (#m=, #v=, #z=, #panel=,
        #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
        (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
        asked from here so that it does not wait for any script -->
   <script>{
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
-    root.dataset.inicio = !link && matchMedia("(max-width: 899px)").matches ? "portada" : "mapa";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=8b02324475">'; // literal URLs: tools/publish.py puts ?v= on each
+    root.dataset.inicio = link ? "mapa" : "portada";
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=140e273fd6">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=8b02324475">' +
-        '<link rel="modulepreload" href="js/model.js?v=8b02324475"><link rel="modulepreload" href="js/ahora.js?v=8b02324475">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=140e273fd6">' +
+        '<link rel="modulepreload" href="js/model.js?v=140e273fd6"><link rel="modulepreload" href="js/ahora.js?v=140e273fd6">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -126,30 +126,58 @@
   }</script>
 </head>
 <body>
-  <!-- «Mi pueblo», the phone's home (js/portada.js, with data/portada.json): its fixed text is here, for search engines -->
+  <!-- «Mi pueblo» (js/portada.js, with data/portada.json) -->
   <section id="portada" class="portada" aria-labelledby="p-title">
-    <div class="p-head"><img src="brand/symbol-negative.svg" alt="" width="22" height="29"><span>Qué vota mi pueblo</span></div>
+    <header class="p-head">
+      <button type="button" class="p-sections" data-menu="todo" aria-haspopup="dialog">☰ &nbsp;Secciones</button>
+      <a class="p-logo" href="./"><img src="brand/symbol.svg" alt="" width="32" height="42">Qué vota mi pueblo</a>
+      <a class="p-mail" href="boletin/" data-newsletter hidden>Boletín →</a>
+    </header>
+    <nav class="p-nav" aria-label="Secciones principales">
+      <a class="p-wide" href="./" data-tab="pueblo" aria-current="page">Mi pueblo</a>
+      <a class="p-wide" href="#v=winner" data-tab="mapa">Mapa</a>
+      <a href="resultados/">Resultados</a>
+      <button type="button" data-menu="cortes" aria-haspopup="dialog">Cortes <span aria-hidden="true">⌄</span></button>
+      <a class="p-wide" href="analisis/">Análisis</a>
+      <a href="#panel=descubre" data-tab="descubre">Descubre</a>
+      <a class="p-wide" href="elecciones-2027/">Elecciones 2027</a>
+    </nav>
+    <div class="p-wrap">
+    <div class="p-lead">
     <div class="p-hero">
-      <h2 id="p-title">¿Qué votó tu pueblo el <span class="nw">29-N?</span></h2>
-      <p>Los resultados de las elecciones generales del 29 de noviembre en los 8.132 municipios de España, y cómo votó cada uno en 2023.</p>
+      <span class="p-tag">Generales · 29 nov 2026</span>
+      <h2 id="p-title">¿Qué votó<br> tu pueblo?</h2>
       <div class="p-find">
-        <input id="p-search" type="search" placeholder="Tu pueblo, o «Mayor 12, Madrid»" autocomplete="off" spellcheck="false"
+        <input id="p-search" type="search" placeholder="Busca tu municipio o calle…" autocomplete="off" spellcheck="false"
           enterkeyhint="search" aria-label="Buscar municipio o calle" aria-controls="p-results">
+        <button id="p-submit" type="button" aria-label="Buscar">→</button>
         <div id="p-results" class="p-results" hidden></div>
       </div>
+      <a id="p-map" href="#v=winner" data-tab="mapa">Explorar el mapa de España →</a>
       <div id="p-geo" class="p-geo">
-        <button type="button" class="p-geo-btn">📍 Usar mi ubicación</button>
+        <button type="button" class="p-geo-btn">◎ Usar mi ubicación</button>
         <p class="p-note">Tu ubicación se usa solo en este navegador, para buscar el municipio más cercano: no se guarda ni se envía.</p>
         <p class="p-status" role="status"></p>
         <div class="p-here" hidden></div>
       </div>
     </div>
+    <section class="p-news">
+      <div class="p-row-title"><h3 class="p-tag">Actualidad</h3><a href="analisis/">Todos los análisis →</a></div>
+      <div id="p-posts" hidden></div>
+      <div id="p-ahora" hidden></div>
+    </section>
     <div id="p-mine" class="p-card" hidden></div>
     <div id="p-near" class="p-card" hidden></div>
-    <div id="p-ahora" hidden></div>
-    <a id="p-map" class="p-card p-map" href="#v=winner"><img src="brand/descubre/winner.jpg" alt="" width="96" height="72">
-      <span><b>El mapa de España</b><span>Ganador, cambios desde 2023, participación y escaños</span></span></a>
-    <div id="p-posts" class="p-posts" hidden></div>
+    </div>
+    <section class="p-explore">
+      <div class="p-row-title"><h3>Descubre en el mapa</h3><a href="#panel=descubre" data-tab="descubre">Ver todo →</a></div>
+      <div class="p-tiles">
+        <a href="#v=compare"><img src="brand/descubre/compare.jpg" loading="lazy" alt=""><span>2023 frente a 2026<small>Compara los dos mapas</small></span></a>
+        <a href="#panel=pactos"><img src="brand/descubre/pact.jpg" loading="lazy" alt=""><span>¿Quién suma 176?<small>Calculadora de pactos</small></span></a>
+        <a href="#panel=destacados"><img src="brand/descubre/rank.jpg" loading="lazy" alt=""><span>Los más reñidos<small>Rankings municipales</small></span></a>
+        <a href="#panel=descubre" data-tab="descubre"><img src="brand/descubre/bubbles.jpg" loading="lazy" alt=""><span>Mapas y herramientas<small>Explora el voto</small></span></a>
+      </div>
+    </section>
     <nav class="p-links" aria-label="Resultados por provincia">
       <span><a href="diputados/">Los 350 diputados</a> · <a href="senadores/">Los senadores</a> · <a href="partidos/">Por partido</a></span>
       <a href="resultados/">Resultados por provincia y municipio</a>
@@ -159,7 +187,35 @@
       <span><a href="analisis/">Análisis</a> · <a href="quienes-somos/">Quiénes somos</a> · <a href="contacto/">Contacto</a> ·
         <a href="aviso-legal/">Aviso legal</a> · <a href="privacidad/">Privacidad</a></span>
     </nav>
+    </div>
   </section>
+  <dialog id="sections" aria-labelledby="sections-title">
+    <div class="sections-in">
+      <header><h2 id="sections-title">Secciones</h2><button type="button" aria-label="Cerrar menú">✕</button></header>
+      <nav aria-label="Secciones de la web">
+        <section><h3>Explora</h3>
+          <a href="./" data-tab="pueblo">Mi pueblo</a><a href="#v=winner" data-tab="mapa">Mapa</a>
+          <a href="resultados/">Resultados por municipio</a><a href="#panel=descubre" data-tab="descubre">Descubre</a>
+        </section>
+        <section class="cortes"><h3>Congreso y Senado</h3>
+          <a href="#panel=congreso" data-tab="congreso">Congreso y reparto de escaños</a>
+          <a href="diputados/">Diputados</a><a href="senadores/">Senadores</a><a href="partidos/">Partidos</a>
+        </section>
+        <section class="cortes"><h3>Herramientas</h3>
+          <a href="#panel=pactos">Calculadora de pactos</a><a href="#panel=mesa">Mesa del Congreso</a>
+          <a href="#panel=destacados">Rankings municipales</a><a href="#v=compare">Comparar 2023 y 2026</a>
+        </section>
+        <section><h3>Actualidad</h3>
+          <a href="analisis/">Análisis</a><a href="elecciones-2027/">Elecciones 2027</a>
+          <a href="la-noche/">La noche en vídeo</a><a href="boletin/" id="nav-boletin" data-newsletter hidden>Boletín</a>
+        </section>
+        <section><h3>El proyecto</h3>
+          <a href="como-funciona/">Cómo funciona</a><a href="quienes-somos/">Quiénes somos</a><a href="contacto/">Contacto</a>
+        </section>
+      </nav>
+    </div>
+  </dialog>
+  <div id="map-surface">
   <canvas id="map" aria-label="Mapa de resultados por municipio" aria-describedby="about-map"></canvas>
   <p id="about-map" class="sr-only">Mapa interactivo con los resultados de las elecciones generales del 29 de noviembre de 2026 en los
     8.132 municipios de España, actualizado durante el escrutinio con los datos provisionales del Ministerio del Interior:
@@ -192,8 +248,14 @@
       </div>
     </a>
     <nav class="site-nav" aria-label="Secciones de la web">
-      <!-- the four sections of the phone's bar (js/portada.js: «Mi pueblo» opens the town chosen last time), then the pages -->
-      <a href="./" class="on" aria-current="page">Mapa</a><a href="#" data-tab="pueblo">Mi pueblo</a><a href="resultados/">Resultados<span class="w"> por municipio</span></a><a href="#panel=congreso" data-tab="congreso">Congreso</a><a href="#panel=descubre" data-tab="descubre">Descubre</a><a href="diputados/">Diputados</a><a href="senadores/">Senadores</a><a href="analisis/" id="nav-analisis" hidden>Análisis</a><a href="como-funciona/">Cómo funciona</a><a href="boletin/" id="nav-boletin" hidden>Boletín</a>
+      <a href="#v=winner" class="on" data-tab="mapa" aria-current="page">Mapa</a>
+      <a href="resultados/">Resultados</a>
+      <button type="button" data-menu="cortes" aria-haspopup="dialog">Cortes ⌄</button>
+      <a href="#panel=descubre" data-tab="descubre">Descubre</a>
+      <a href="analisis/" id="nav-analisis" hidden>Análisis</a>
+      <button type="button" data-menu="todo" aria-haspopup="dialog">Más ⌄</button>
+      <a href="./" data-tab="pueblo">Mi pueblo</a>
+      <a class="nav-next" href="elecciones-2027/">Elecciones 2027 ↗</a>
     </nav>
     <div class="search">
       <input id="search" type="search" placeholder="Tu municipio, o tu calle: Mayor 12, Madrid" autocomplete="off" spellcheck="false" aria-label="Buscar municipio o calle">
@@ -383,12 +445,16 @@
       </div></div>
   </footer>
 
-  <!-- phones, outside a count and the recordings (js/portada.js): the four sections, in the ticker's place -->
+  </div>
+  <!-- Phones, outside a count and the recordings (js/portada.js) -->
   <nav id="tabbar" class="tabbar" aria-label="Apartados">
-    <button type="button" data-tab="pueblo"><b aria-hidden="true">⌂</b><span>Mi pueblo</span></button>
-    <button type="button" data-tab="mapa"><b aria-hidden="true">◉</b><span>Mapa</span></button>
-    <button type="button" data-tab="congreso"><b aria-hidden="true">◠</b><span>Congreso</span></button>
-    <button type="button" data-tab="descubre"><b aria-hidden="true">✦</b><span>Descubre</span></button>
+    <button type="button" data-tab="pueblo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg><span>Mi pueblo</span></button>
+    <button type="button" data-tab="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3z M9 2v17 M15 5v17"/></svg><span>Mapa</span></button>
+    <a class="home-tab" href="analisis/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h16v16a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V8h3z M5 8v10m4-10h8m-8 4h8m-8 4h5"/></svg><span>Análisis</span></a>
+    <a class="home-tab" href="elecciones-2027/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z M7 3v4m10-4v4M3 10h18"/></svg><span>2027</span></a>
+    <a class="map-tab" href="resultados/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-6h3v6z M11 20V4h3v16z M18 20V9h3v11z"/></svg><span>Resultados</span></a>
+    <button type="button" class="map-tab" data-tab="descubre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c1 6 3 8 8 9-5 1-7 3-8 9-1-6-3-8-8-9 5-1 7-3 8-9z M19 2v6m-3-3h6"/></svg><span>Descubre</span></button>
+    <button type="button" data-menu="todo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menú</span></button>
   </nav>
 
   <div id="tooltip" class="tooltip" hidden></div>
@@ -398,6 +464,6 @@
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=8b02324475" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=8b02324475"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=140e273fd6" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=140e273fd6"; document.body.append(s); }'></script>
 </body>
 </html>

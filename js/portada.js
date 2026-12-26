@@ -1,6 +1,6 @@
-// «Mi pueblo», the phone's home: the search box, «Usar mi ubicación», the town chosen last time and the ones around,
+// «Mi pueblo»: the search box, «Usar mi ubicación», the town chosen last time and the ones around,
 // from data/portada.json (tools/portada.py) alone. index.html decides before the first paint whether it shows
-// (html[data-inicio=portada]: a phone, no shared link, no ?sim/?kiosk/?vertical) and asks version.json
+// (html[data-inicio=portada]: no shared link, no ?sim/?kiosk/?vertical) and asks version.json
 // (window.qvmpNoche); here it gives way to the map during a count (the night), without its data or its code, and when
 // a town, a street or the map is chosen.
 //
@@ -12,7 +12,7 @@
 // History: the home's entry carries the state {inicio: "portada"}; choosing a town sets #m=<code>, a new entry (state
 // null: the map) that main.js's readHash opens, so the phone's Back comes back here. main.js's writeHash keeps the state.
 //
-// The bar of tabs (phones: Mi pueblo · Mapa · Congreso · Descubre) and the «Mi pueblo» of the site's menu are here too.
+// The phone's tabs and both navigation menus are here too.
 // The bar shows with html[data-noche=no] (style.css), which only this sets when a link opened the map: never during a
 // count, nor in ?sim, ?kiosk and ?vertical (and on a wide screen version.json is not asked for it). «Mi pueblo» and
 // «Mapa» push an entry of their own; «Congreso» and «Descubre» an entry #panel=congreso|descubre with the state
@@ -20,29 +20,38 @@
 // Its ✕ is Back too, so that no entry is left behind that shows the same map as the one before it.
 
 const root = document.documentElement;
+const surface = document.getElementById("map-surface");
+if (surface) surface.inert = root.dataset.inicio === "portada";
 const NARROW = matchMedia("(max-width: 899px)");
 const RECORDING = ["sim", "kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(k));
 let allowed = root.dataset.inicio === "portada"; // the home may show (a link opened the map: once «Mi pueblo» is chosen)
 let gone = false; // the home gave way for good (a count, no data, no code)
 let mapLoading = false;
 function loadMap() {
-  if (!mapLoading) { mapLoading = true; import("./main.js?v=8b02324475"); }
+  if (!mapLoading) { mapLoading = true; import("./main.js?v=140e273fd6"); }
 }
 
 /** Show the home, or the map behind it (which then loads, if it had not yet). */
 export function show(view) {
   root.dataset.inicio = view === "portada" && allowed ? "portada" : "mapa";
+  if (surface) surface.inert = root.dataset.inicio === "portada";
   if (root.dataset.inicio === "mapa") loadMap();
 }
 if (!allowed) loadMap(); // before anything else: the map does not wait for the home's code
 /** The home gives way for good: the map (a count, no data, no code). */
 function giveWay() { allowed = false; gone = true; show("mapa"); }
+// A real snapshot overrides a missing or stale version.json. The offline placeholder never emits this event.
+document.addEventListener("qvmp:count", () => {
+  root.dataset.noche = "si";
+  stop.abort();
+  giveWay();
+}, { once: true });
 
 // the home's data and the night, asked at once; its code (cerca.js, model.js: index.html preloads them) alongside
 const stop = new AbortController(); // the night: the home's data would share the line with the map's
 const json = (url) => fetch(url, { signal: stop.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 let data = null;
-const homeData = () => (data ??= Promise.all([json("data/portada.json?v=8b02324475"), json("data/espacios.json?v=8b02324475")]));
+const homeData = () => (data ??= Promise.all([json("data/portada.json?v=140e273fd6"), json("data/espacios.json?v=140e273fd6")]));
 if (allowed) homeData();
 // the night: index.html asked it for the home; for a link that opened the map, asked here for the bar alone, so only
 // on a phone (or once the window narrows)
@@ -65,12 +74,12 @@ else if (!RECORDING) {
 }
 let nearest, norm, search, space, MSG; // cerca.js and model.js, once imported
 // the «Ahora» strip of the home and of the Congress screen: on a phone, here, before the map's code arrives
-if (NARROW.matches && !RECORDING) {
-  import("./ahora.js?v=8b02324475").then(({ loadAhora, render }) => loadAhora().then((d) => {
+if (allowed || (NARROW.matches && !RECORDING)) {
+  import("./ahora.js?v=140e273fd6").then(({ loadAhora, render }) => loadAhora().then((d) => {
     for (const id of ["p-ahora", "c-ahora"]) render(document.getElementById(id), d);
   })).catch(() => {});
 }
-const code = Promise.all([import("./cerca.js?v=8b02324475"), import("./model.js?v=8b02324475")]).then(([c, m]) => {
+const code = Promise.all([import("./cerca.js?v=140e273fd6"), import("./model.js?v=140e273fd6")]).then(([c, m]) => {
   ({ nearest, norm, search, MSG } = c);
   space = m.space;
   return m;
@@ -164,12 +173,15 @@ function pick(row) {
 
 /** The map, on its own entry of the history ({inicio: "mapa"}): Back comes back to the home. */
 function toMap() {
-  history.pushState({ inicio: "mapa" }, "", location.pathname + location.search);
+  history.pushState({ inicio: "mapa" }, "", "#v=winner");
   show("mapa");
+  window.qvmp?.map.reset();
+  dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
 /** A street («Mayor 12, Zaragoza»): the map's search box, which knows the streets (main.js, sections.js). */
 function street(q) {
+  $("p-results").hidden = true;
   toMap();
   const go = () => {
     const box = $("search");
@@ -180,9 +192,10 @@ function street(q) {
   if (window.qvmp?.ready) go(); else document.addEventListener("qvmp:ready", go, { once: true });
 }
 
-let hits = [];
+let hits = [], hitAt = 0;
 function find() {
   const q = $("p-search").value.trim(), box = $("p-results");
+  hitAt = 0;
   if (norm(q).length < 2 || !D) { box.hidden = true; hits = []; return; }
   if (q.includes(",")) {
     hits = [];
@@ -195,11 +208,28 @@ function find() {
   box.hidden = false;
 }
 $("p-search").addEventListener("input", find);
-$("p-search").addEventListener("keydown", (e) => {
-  if (e.key !== "Enter") return;
+function submitSearch() {
   const q = $("p-search").value.trim();
   if (q.includes(",")) street(q);
-  else if (hits.length) pick(hits[0]);
+  else if (hits.length) pick(hits[hitAt]);
+  else $("p-search").focus();
+}
+$("p-submit")?.addEventListener("click", submitSearch);
+$("p-search").addEventListener("keydown", (e) => {
+  if (hits.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+    e.preventDefault();
+    hitAt = (hitAt + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length;
+    const box = $("p-results");
+    box.hidden = false;
+    const buttons = box.querySelectorAll("button");
+    buttons.forEach((b, i) => b.classList.toggle("on", i === hitAt));
+    buttons[hitAt].scrollIntoView({ block: "nearest" });
+  }
+  if (e.key === "Enter") submitSearch();
+  if (e.key === "Escape") $("p-results").hidden = true;
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".p-find")) $("p-results").hidden = true;
 });
 $("p-results").addEventListener("click", (e) => {
   const b = e.target.closest("button");
@@ -245,10 +275,11 @@ geo.querySelector(".p-geo-btn").addEventListener("click", () => {
 
 async function posts() {
   try {
-    const r = await fetch("analisis/index.json", { cache: "no-cache" }), d = r.ok ? await r.json() : null;
+    const d = await import("./analisis.js?v=140e273fd6").then((m) => m.loadAnalysis());
+    if (d?.boletin) document.querySelectorAll("[data-newsletter]").forEach((el) => el.hidden = false);
     const list = (d?.posts || []).slice(0, 2);
     if (!list.length) return;
-    $("p-posts").innerHTML = `<h3>Análisis</h3>` + list.map((p) => `<a class="p-post" href="analisis/${esc(p.slug)}/">` +
+    $("p-posts").innerHTML = list.map((p) => `<a class="p-post" href="analisis/${esc(p.slug)}/">` +
       `<img src="${esc(p.thumb)}" alt="" loading="lazy" onerror="this.remove()"><span><b>${esc(p.title)}</b><span>${esc(p.date_text)}</span></span></a>`).join("");
     $("p-posts").hidden = false;
   } catch { /* no articles: the block stays hidden */ }
@@ -263,6 +294,13 @@ function home() {
   if (D && here.hidden) showMine();
 }
 addEventListener("popstate", (e) => {
+  if (e.state?.sections) return openSections(e.state.sections);
+  if (sections?.open || afterMenu) {
+    sections.close();
+    const go = afterMenu;
+    afterMenu = null;
+    return go?.();
+  }
   show(e.state?.inicio === "portada" ? "portada" : "mapa");
   if (root.dataset.inicio === "portada") return home(); // back from a town
   // back from «Congreso» or «Descubre» (or any entry without a panel of its own): the panel closes
@@ -304,14 +342,18 @@ function currentTab() {
   return Object.keys(PANELS).find((t) => PANELS[t].some(isOpen)) || "mapa";
 }
 
-/** «Mi pueblo»: the home on a phone; a wide screen (or a phone without it) opens the town chosen last time on the map,
- *  or the search box. */
+/** «Mi pueblo»: return to the editorial home, except during a count or recording. */
 function mine() {
-  if (NARROW.matches && !gone) {
+  if (!RECORDING && !gone && root.dataset.noche !== "si" &&
+      (allowed || root.dataset.noche === "no" || document.body.classList.contains("final"))) {
     if (root.dataset.inicio !== "portada") history.pushState({ inicio: "portada" }, "", location.pathname + location.search);
     allowed = true;
+    // On a direct desktop link the map itself already checked the count.
+    if (document.body.classList.contains("final")) root.dataset.noche ??= "no";
     start();
     show("portada");
+    $("portada").scrollTop = 0;
+    $("p-search").focus({ preventScroll: true });
     return home();
   }
   let code = null;
@@ -343,6 +385,7 @@ function goTab(t) {
   const home = onTab() ? history.state.home : root.dataset.inicio === "portada";
   const entry = [{ tab: t, load: LOAD, home }, "", `#panel=${t}`];
   if (onTab()) history.replaceState(...entry); else history.pushState(...entry);
+  show("mapa");
   dispatchEvent(new HashChangeEvent("hashchange")); // main.js's readHash: the drawer, or Descubre (and here: the map)
 }
 // ✕ on a panel a tab opened: Back, to the entry before it (the panel's own handler would leave the tab's entry behind)
@@ -351,13 +394,42 @@ document.addEventListener("click", (e) => {
   e.stopPropagation();
   history.back();
 }, true);
-$("tabbar").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-tab]");
-  if (b) goTab(b.dataset.tab);
+// The menu has its own entry. Back closes it without leaving a town or panel.
+const sections = $("sections");
+let afterMenu = null;
+function openSections(name) {
+  const courts = name === "cortes";
+  $("sections-title").textContent = courts ? "Cortes" : "Todas las secciones";
+  sections.querySelectorAll("section").forEach((s) => s.hidden = courts && !s.classList.contains("cortes"));
+  sections.showModal();
+  sections.scrollTop = 0;
+}
+function closeSections(link) {
+  // Remove the menu entry before following a link, so Back returns to the view underneath.
+  afterMenu = () => {
+    if (link?.dataset.tab) goTab(link.dataset.tab);
+    else if (link) location.assign(link.href);
+  };
+  sections.close();
+  history.back();
+}
+sections?.addEventListener("keydown", (e) => e.stopPropagation());
+sections?.addEventListener("cancel", (e) => { e.preventDefault(); closeSections(); });
+sections?.addEventListener("click", (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  const link = e.target.closest("a");
+  if (!link && e.target !== sections && !e.target.closest("button")) return;
+  e.preventDefault();
+  closeSections(link);
 });
-// the site's menu: the same (its links keep their href for a new tab)
-document.querySelector(".site-nav").addEventListener("click", (e) => {
-  const a = e.target.closest("[data-tab]");
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-menu]");
+  if (trigger && sections) {
+    history.pushState({ ...history.state, sections: trigger.dataset.menu }, "");
+    openSections(trigger.dataset.menu);
+    return;
+  }
+  const a = e.target.closest(":is(#tabbar, .site-nav, #portada) [data-tab]");
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   e.preventDefault();
   goTab(a.dataset.tab);
@@ -366,7 +438,7 @@ document.querySelector(".site-nav").addEventListener("click", (e) => {
 const tabs = [...$("tabbar").querySelectorAll("[data-tab]")];
 function mark() {
   const t = currentTab();
-  for (const b of tabs) if (b.dataset.tab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  for (const b of tabs) if (b.dataset.tab === (t === "congreso" ? "mapa" : t)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
 }
 const watch = new MutationObserver(mark);
 watch.observe(root, { attributes: true, attributeFilter: ["data-inicio"] });

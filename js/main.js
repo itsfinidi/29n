@@ -1,11 +1,11 @@
-import { CAPITALS, MuniMap, THEME } from "./map.js?v=8b02324475";
-import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=8b02324475";
-import { makeSim } from "./sim.js?v=8b02324475";
-import { BRAND_NAME, paintSignature } from "./brand.js?v=8b02324475";
-import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=8b02324475";
-import * as SX from "./sections.js?v=8b02324475";
-import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=8b02324475";
-import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=8b02324475";
+import { CAPITALS, MuniMap, THEME } from "./map.js?v=140e273fd6";
+import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=140e273fd6";
+import { makeSim } from "./sim.js?v=140e273fd6";
+import { BRAND_NAME, paintSignature } from "./brand.js?v=140e273fd6";
+import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=140e273fd6";
+import * as SX from "./sections.js?v=140e273fd6";
+import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=140e273fd6";
+import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=140e273fd6";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("es-ES");
@@ -43,17 +43,17 @@ if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(
   });
 }
 
-const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=8b02324475").then((r) => r.json()), fetch("data/base2023.json?v=8b02324475").then((r) => r.json()),
-  fetch("data/senado.json?v=8b02324475").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
+const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=140e273fd6").then((r) => r.json()), fetch("data/base2023.json?v=140e273fd6").then((r) => r.json()),
+  fetch("data/senado.json?v=140e273fd6").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
   // 2023's Congress and Senate (tools/export_prev2023.py): what the live page shows before the first votes
   fetch("data/prev2023.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // the «espacios» that compare 2026 with 2023 (shared with the static pages): before any space() below
-  fetch("data/espacios.json?v=8b02324475").then((r) => r.json()).then(setSpaces),
+  fetch("data/espacios.json?v=140e273fd6").then((r) => r.json()).then(setSpaces),
   // the provisional deputies by province (tools/electos.py: the Ministry's seats on the BOE's lists); only the real count
-  SIM ? null : fetch("data/electos.json?v=8b02324475").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  SIM ? null : fetch("data/electos.json?v=140e273fd6").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // who has a profile (tools/parlamentarios.py): {congreso|senado: {constituency: {name: slug}}}; without it, no links.
   // Fetched with the rest, never after it: a slow or missing file does not hold the map back
-  SIM ? null : fetch("data/parlamentarios.json?v=8b02324475").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  SIM ? null : fetch("data/parlamentarios.json?v=140e273fd6").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
 /** A deputy's or senator's name, a link to their profile when there is one (only the real count of the 29-N). */
 function profile(cam, terr, name) {
   const s = state.snap, slug = PARL?.[cam]?.[terr]?.[name];
@@ -677,7 +677,10 @@ function setChamber(ch) {
   renderSeats();
   if (!$("drawer").hidden) renderDrawer();
 }
-document.querySelectorAll("[data-chamber-tabs] button").forEach((b) => (b.onclick = () => setChamber(b.dataset.ch)));
+document.querySelectorAll("[data-chamber-tabs] button").forEach((b) => (b.onclick = () => {
+  setChamber(b.dataset.ch);
+  if (!$("drawer").hidden) writeHash();
+}));
 
 /** Municipalities whose winning space changes from 2023, and the flows between spaces. A new space winning is
  *  tagged «nuevo»; a 2023 winner whose space does not run in 2026, «no se presenta». */
@@ -1054,7 +1057,7 @@ function renderDrawer() {
   if ($("more-parties")) $("more-parties").onclick = () => { state.moreParties = !all; renderDrawer(); };
   if ($("more-flows")) $("more-flows").onclick = () => { state.moreFlows = !allFlows; renderDrawer(); };
 }
-$("drawer-close").onclick = () => ($("drawer").hidden = true);
+$("drawer-close").onclick = () => togglePanel("drawer", false);
 
 // ------------------------------------------------------------------------------------------------- rankings
 //
@@ -1182,9 +1185,20 @@ function discoverGo(kind, id) {
 }
 $("discover-sub").textContent = `${DISCOVER_COUNT} mapas, rankings y herramientas`;
 // «Análisis» in the site's menu once there is an article (tools/blog.py writes analisis/index.json)
-fetch("analisis/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null))
+import("./analisis.js?v=140e273fd6").then((m) => m.loadAnalysis())
   .then((d) => {
-    if (d?.posts?.length) $("nav-analisis").hidden = false;
+    if (d?.posts?.length) {
+      $("nav-analisis").hidden = false;
+      const post = d.posts[0];
+      if ($("ahora") && !KIOSK && !VERTICAL) loadAhora().then(() => {
+        const link = document.createElement("a");
+        link.className = "map-story";
+        link.href = `analisis/${encodeURIComponent(post.slug)}/`;
+        link.textContent = post.title;
+        $("ahora").append(link);
+        placePanels();
+      });
+    }
     if (d?.boletin) { $("nav-boletin").hidden = false; state.newsletter = true; if (state.selected >= 0 && !$("card").hidden) renderCard(state.selected); }
   }).catch(() => {});
 $("congreso-head")?.addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (b) togglePanel(b.dataset.c, true); });
@@ -1637,6 +1651,8 @@ window.qvmp.setMode = setMode; // for the tests and the console
 // (the view; p: a party by its acronym) and z=zoom/x/y (the zoom and the centre, when no municipality is open).
 
 const VIEWS = ["winner", "change", "turnout", "senate", "compare", "bubbles"];
+const PANEL_OF = { descubre: "discover", destacados: "rank", pactos: "pact", mesa: "mesa", campo: "size",
+  edad: "age", congreso: "drawer", escanos: "drawer" };
 let pendingMode = null; // a party from a link that has no votes yet
 const modeKey = (mode) => (typeof mode === "number" ? `p:${state.snap.parties[mode].n}` : mode);
 function applyMode(key) {
@@ -1657,17 +1673,24 @@ function hashOf(i = state.selected) {
   if (i < 0 && pl.zoom > 1.15) h.push(`z=${pl.zoom.toFixed(2)}/${Math.round(pl.cx)}/${Math.round(pl.cy)}`);
   if (!$("pact").hidden && state.pact.size) h.push(`pacto=${[...state.pact].map(encodeURIComponent).join(",")}`);
   if (!$("mesa").hidden) h.push(mesaHash());
+  if (!h.length && isFinal()) h.push("v=winner"); // the bare URL opens the editorial home
   return h.join("&");
 }
 function writeHash() {
   // the phone's home on screen (portada.js): its entry of the history keeps its address
-  if (state.noHash || document.documentElement.dataset.inicio === "portada") return;
-  const h = hashOf();
+  if (!state.snap || state.noHash || document.documentElement.dataset.inicio === "portada") return;
+  let h = hashOf();
+  // Keep the open tool on reload and Forward. A configured calculator already has its own link.
+  const panel = Object.keys(PANEL_OF).find((key) => !$(PANEL_OF[key]).hidden && (key !== "congreso" || state.chamber === "congreso"));
+  if (panel && !/(^|&)(pacto|mesa|panel)=/.test(h)) {
+    h = h && h !== "v=winner" ? `${h}&panel=${panel}` : `panel=${panel}`;
+  }
   if (h !== location.hash.slice(1)) history.replaceState(history.state, "", h ? `#${h}` : location.pathname + location.search); // the home's mark stays (portada.js)
 }
 let hashTimer = 0;
 map.onview = () => { clearTimeout(hashTimer); hashTimer = setTimeout(writeHash, 400); };
 function readHash() {
+  if (!state.snap) return; // startup reads the current address again after the first render
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.has("v")) applyMode(h.get("v"));
   const i = byCode.get(h.get("m") || "");
@@ -1680,11 +1703,8 @@ function readHash() {
   if (state.snap) { map.setColors(colors(), 0); syncLayers(true); renderLegend(); fillPartySelect(); SX.recolor(); }
   if (h.has("pacto")) { state.pact = new Set(h.get("pacto").split(",").map(decodeURIComponent)); togglePanel("pact", true); }
   if (h.has("mesa")) { state.mesa = mesaParse(h.get("mesa")); togglePanel("mesa", true); }
-  // a panel from a link (the articles of «Análisis»): #panel=descubre|destacados|pactos|mesa|campo|escanos
-  const PANEL_OF = { descubre: "discover", destacados: "rank", pactos: "pact", mesa: "mesa", campo: "size", escanos: "drawer", edad: "age",
-    congreso: "drawer" }; // «Congreso», the tab of the phone's bar and of the site's menu (portada.js)
   if (h.get("panel") === "congreso" && state.chamber !== "congreso") setChamber("congreso"); // never the Senate
-  if (PANEL_OF[h.get("panel")]) togglePanel(PANEL_OF[h.get("panel")], true);
+  if (Object.hasOwn(PANEL_OF, h.get("panel"))) togglePanel(PANEL_OF[h.get("panel")], true);
 }
 addEventListener("hashchange", readHash);
 
@@ -1785,11 +1805,11 @@ $("search-geo")?.addEventListener("click", async () => {
   let MSG = { none: "Este navegador no da la ubicación." }; // cerca.js is loaded here, not at the top: the map does not depend on it
   btn.disabled = true;
   try {
-    const cerca = await import("./cerca.js?v=8b02324475");
+    const cerca = await import("./cerca.js?v=140e273fd6");
     MSG = cerca.MSG;
     if (!navigator.geolocation) return toast(MSG.none, 6000);
     const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 15000, maximumAge: 10 * 60e3 }));
-    const r = await fetch("data/portada.json?v=8b02324475"); // only now: the desktop does not need it otherwise
+    const r = await fetch("data/portada.json?v=140e273fd6"); // only now: the desktop does not need it otherwise
     const D = await r.json();
     const hit = cerca.nearest(D.m, pos.coords.latitude, pos.coords.longitude, 1)[0];
     const i = hit ? byCode.get(hit.row[0]) : undefined;
@@ -1809,6 +1829,10 @@ $("search").addEventListener("keydown", (e) => {
   if (e.key === "Escape") $("search-results").hidden = true;
 });
 document.addEventListener("keydown", (e) => {
+  if (document.documentElement.dataset.inicio === "portada") {
+    if (e.key === "/" && document.activeElement !== $("p-search")) { e.preventDefault(); $("p-search").focus(); }
+    return;
+  }
   if (e.key === "/" && document.activeElement !== $("search")) { e.preventDefault(); $("search").focus(); }
   if (e.key === "Escape") { select(-1); map.reset(); }
 });
@@ -2119,6 +2143,7 @@ document.addEventListener("click", (e) => { if (!$("img-pop").hidden && !e.targe
 $("thread-toggle").onclick = () => { closeMenu(); togglePanel("thread", true); };
 // the logo: back to the start (Spain, no card, no panel, the winner's view), without reloading the page
 $("home").onclick = (e) => {
+  if (document.body.classList.contains("final") && !KIOSK && !VERTICAL) return;
   e.preventDefault();
   closeMenu();
   for (const k in PANELS) $(k).hidden = true;
@@ -2465,7 +2490,7 @@ if (!VERTICAL && !KIOSK) {
       // wide: the views on the left, the legend (or the card) on the right, the seats below
       const side = [$("card"), $("legend")].map((e) => e.getBoundingClientRect()).find((r) => r.width > 0);
       return { left: $("views").getBoundingClientRect().right + 16, right: side ? innerWidth - side.left + 16 : 30,
-        top: 96, bottom: Math.max(60, map.h - $("seats").getBoundingClientRect().top + 10) };
+        top: document.body.classList.contains("final") ? 123 : 96, bottom: Math.max(60, map.h - $("seats").getBoundingClientRect().top + 10) };
     }
     let bottom = Math.min(bottomTop, $("legend").getBoundingClientRect().top || bottomTop);
     // the card is a sheet at the bottom, over the bar of tabs: its height, not its box (which slides while it enters or
@@ -2704,6 +2729,7 @@ if (SIM) {
       const r = await fetch(`data/live.json?v=${key}`);
       if (r.ok) {
         const snap = await r.json();
+        if (!isFinal(snap)) document.dispatchEvent(new Event("qvmp:count"));
         if (snap.time !== last) { render(snap, last !== null); last = snap.time; $("source").textContent = liveSource(snap); }
       }
     } catch (err) { console.warn("live.json", err); }
