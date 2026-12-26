@@ -1,11 +1,11 @@
-import { CAPITALS, MuniMap, THEME } from "./map.js?v=90861e34d2";
-import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=90861e34d2";
-import { makeSim } from "./sim.js?v=90861e34d2";
-import { BRAND_NAME, paintSignature } from "./brand.js?v=90861e34d2";
-import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=90861e34d2";
-import * as SX from "./sections.js?v=90861e34d2";
-import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=90861e34d2";
-import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=90861e34d2";
+import { CAPITALS, MuniMap, THEME } from "./map.js?v=8b02324475";
+import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=8b02324475";
+import { makeSim } from "./sim.js?v=8b02324475";
+import { BRAND_NAME, paintSignature } from "./brand.js?v=8b02324475";
+import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=8b02324475";
+import * as SX from "./sections.js?v=8b02324475";
+import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=8b02324475";
+import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=8b02324475";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("es-ES");
@@ -43,23 +43,25 @@ if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(
   });
 }
 
-const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=90861e34d2").then((r) => r.json()), fetch("data/base2023.json?v=90861e34d2").then((r) => r.json()),
-  fetch("data/senado.json?v=90861e34d2").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
+const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=8b02324475").then((r) => r.json()), fetch("data/base2023.json?v=8b02324475").then((r) => r.json()),
+  fetch("data/senado.json?v=8b02324475").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
   // 2023's Congress and Senate (tools/export_prev2023.py): what the live page shows before the first votes
   fetch("data/prev2023.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // the «espacios» that compare 2026 with 2023 (shared with the static pages): before any space() below
-  fetch("data/espacios.json?v=90861e34d2").then((r) => r.json()).then(setSpaces),
+  fetch("data/espacios.json?v=8b02324475").then((r) => r.json()).then(setSpaces),
   // the provisional deputies by province (tools/electos.py: the Ministry's seats on the BOE's lists); only the real count
-  SIM ? null : fetch("data/electos.json?v=90861e34d2").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  SIM ? null : fetch("data/electos.json?v=8b02324475").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // who has a profile (tools/parlamentarios.py): {congreso|senado: {constituency: {name: slug}}}; without it, no links.
   // Fetched with the rest, never after it: a slow or missing file does not hold the map back
-  SIM ? null : fetch("data/parlamentarios.json?v=90861e34d2").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  SIM ? null : fetch("data/parlamentarios.json?v=8b02324475").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
 /** A deputy's or senator's name, a link to their profile when there is one (only the real count of the 29-N). */
 function profile(cam, terr, name) {
   const s = state.snap, slug = PARL?.[cam]?.[terr]?.[name];
   if (!slug || !s || s.mode !== "live" || s.test || state.preview) return name;
   return `<a href="${cam === "congreso" ? "diputados" : "senadores"}/${slug}/">${name}</a>`;
 }
+/** Every deputy is in the Congress's own list (electos.json, tools/electos.py): no longer «provisional». */
+const OFICIAL = ELECTOS?.provisional === false;
 /** The deputies of a province, grouped by party in the order of the seats: [{p, l, c, names: [..]}], or null. */
 function deputiesOf(prov) {
   const s = state.snap, x = ELECTOS?.congreso?.[prov];
@@ -667,7 +669,7 @@ function deputiesCard(i) {
     ? `<br><span class="f">Último escaño: ${x.last.n} (${x.last.p}). A ${x.close.p} le faltaron ${nf.format(x.close.faltan)} votos para ${x.close.n}${x.corr ? ", con el voto exterior (CERA)" : ", sin el voto exterior (CERA), que el Ministerio aún no ha publicado"}.</span>` : "";
   return `<div class="senate deputies"><span class="t">Congreso · ${provName(geo.munis[i])}: ${n} ${n === 1 ? "diputado" : "diputados"}</span>` +
     (n > 6 ? `<details><summary>${counts}</summary>${lines}</details>` : lines) + air + (resign ? `<br>${resign}` : "") +
-    `<br><span class="f">Provisional: los primeros de cada lista del BOE según los escaños del Ministerio.</span></div>`;
+    `<br><span class="f">${OFICIAL ? "Son los de la lista oficial del Congreso." : "Provisional: los primeros de cada lista del BOE según los escaños del Ministerio."}</span></div>`;
 }
 function setChamber(ch) {
   state.chamber = ch;
@@ -1032,9 +1034,9 @@ function renderDrawer() {
       .sort((a, b) => a[1].close.faltan - b[1].close.faltan).slice(0, 8);
     // the Ministry's figures leave out the vote from abroad (CERA), but where the Juntas' general count brought it in
     const withCera = Object.entries(ELECTOS.congreso).filter(([, x]) => x.corr).map(([code]) => geo.provinces[code].n.split("/")[0]);
-    $("flows").insertAdjacentHTML("beforeend", `<h4>Diputados por provincia · provisional</h4>
-      <p class="rank-note">Un cuadrado por diputado: los primeros de cada lista del BOE según los escaños del Ministerio. Toca una
-      provincia para ver los nombres. La lista oficial llega con la proclamación de las Juntas Electorales.</p><div class="circ-grid deps">` +
+    $("flows").insertAdjacentHTML("beforeend", `<h4>Diputados por provincia${OFICIAL ? "" : " · provisional"}</h4>
+      <p class="rank-note">${OFICIAL ? "Un cuadrado por diputado: los 350 de la lista oficial del Congreso. Toca una provincia para ver los nombres."
+        : "Un cuadrado por diputado: los primeros de cada lista del BOE según los escaños del Ministerio. Toca una provincia para ver los nombres. La lista oficial llega con la proclamación de las Juntas Electorales."}</p><div class="circ-grid deps">` +
       provs.map(([code, p]) => {
         const g = deputiesOf(code) || [];
         const squares = g.flatMap((x) => x.names.map(() => `<i style="background:${x.c}"></i>`)).join("");
@@ -1424,7 +1426,7 @@ function renderMesa() {
       ${[1, 2, 3, 4].map((k) => `<div class="majority-mark" style="left:${k * 20}%"><span>${fmtRef(ref(k))}</span></div>`).join("")}</div>
     <h4>Presidencia</h4>
     <p class="sub rank-note">Es otra votación, también con un solo nombre: hace falta mayoría absoluta (${MAJ}) en la primera; si nadie la tiene, se repite entre los dos más votados y gana quien tenga más votos (art. 37.1).</p>
-    <p class="source">Solo aritmética: los escaños son provisionales hasta la proclamación; cada diputado vota a una sola persona en cada votación (art. 37 del Reglamento del Congreso).</p>`;
+    <p class="source">Solo aritmética${OFICIAL ? "" : ": los escaños son provisionales hasta la proclamación"}; cada diputado vota a una sola persona en cada votación (art. 37 del Reglamento del Congreso).</p>`;
   const plan = (n) => { const p = list.find((x) => x.n === n); return { p, ...mesaPlan(p) }; };
   const save = (n, v, to) => { state.mesa[n] = { v, to }; renderMesa(); writeHash(); };
   body.querySelectorAll(".mesa-p").forEach((el) => {
@@ -1508,7 +1510,7 @@ function exportMesa() {
   const T = r.total;
   ctx.fillText(`Referencia: más de ${fmtRef(T / 5)} votos aseguran un puesto; más de ${fmtRef((2 * T) / 5)}, dos; más de ${fmtRef((3 * T) / 5)}, tres.`, 56, ny, W - 112);
   ctx.fillStyle = "#5d6e84"; ctx.font = `400 19px ${sans}`;
-  ctx.fillText("Solo aritmética: escaños provisionales hasta la proclamación; un voto por diputado (art. 37 del Reglamento del Congreso).", 56, H - 66, W - 112);
+  ctx.fillText(`Solo aritmética${OFICIAL ? "" : ": escaños provisionales hasta la proclamación"}; un voto por diputado (art. 37 del Reglamento del Congreso).`, 56, H - 66, W - 112);
   paintFooter(ctx, W, H, snap);
   download(cv, `${fileStem(snap)}-mesa-congreso.png`);
 }
@@ -1783,11 +1785,11 @@ $("search-geo")?.addEventListener("click", async () => {
   let MSG = { none: "Este navegador no da la ubicación." }; // cerca.js is loaded here, not at the top: the map does not depend on it
   btn.disabled = true;
   try {
-    const cerca = await import("./cerca.js?v=90861e34d2");
+    const cerca = await import("./cerca.js?v=8b02324475");
     MSG = cerca.MSG;
     if (!navigator.geolocation) return toast(MSG.none, 6000);
     const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 15000, maximumAge: 10 * 60e3 }));
-    const r = await fetch("data/portada.json?v=90861e34d2"); // only now: the desktop does not need it otherwise
+    const r = await fetch("data/portada.json?v=8b02324475"); // only now: the desktop does not need it otherwise
     const D = await r.json();
     const hit = cerca.nearest(D.m, pos.coords.latitude, pos.coords.longitude, 1)[0];
     const i = hit ? byCode.get(hit.row[0]) : undefined;

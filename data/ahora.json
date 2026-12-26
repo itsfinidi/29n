@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24",
+  "actualizado": "2026-12-26",
   "items": [
     {
       "fecha": "2026-12-15",
@@ -9,33 +9,12 @@
       "url": "https://www.rtve.es/noticias/20261215/vox-recurrira-tribunal-supremo-resultados-29n-melilla/17358527.shtml"
     },
     {
-      "fecha": "2026-12-16",
-      "tipo": "hecho",
-      "texto": "Los tres diputados de Compromís-Front Valencià anuncian que irán al Grupo Mixto del Congreso",
-      "fuente": "Europa Press (Demócrata), 16-12-2026",
-      "url": "https://www.democrata.es/politica/congreso-y-senado/compromis-front-valencia-renuncia-a-formar-grupo-propio-en-el-congreso-y-se-integrara-en-el-mixto/"
-    },
-    {
       "fecha": "2026-12-18",
       "tipo": "hecho",
       "texto": "El Parlament de Catalunya designa senadores a Júlia Boada (Comuns) y Daniel Serrano (PP); la novena plaza sigue pendiente",
       "fuente": "Europa Press, 18-12-2026",
       "url": "https://www.europapress.es/catalunya/noticia-parlament-designa-julia-boada-comuns-daniel-serrano-pp-senadores-autonomicos-20261218120838.html",
       "enlace": "/analisis/senado-23d-elegidos-y-designados/"
-    },
-    {
-      "fecha": "2026-12-21",
-      "tipo": "hecho",
-      "texto": "El Parlamento de Canarias designa senador a Ángel Víctor Torres (PSOE), en la plaza de José Antonio Valbuena, elegido diputado",
-      "fuente": "Europa Press, 21-12-2026",
-      "url": "https://www.europapress.es/islas-canarias/noticia-parlamento-canarias-designa-angel-victor-torres-nuevo-senador-autonomico-20261221120936.html"
-    },
-    {
-      "fecha": "2026-12-22",
-      "tipo": "hecho",
-      "texto": "Las Corts Valencianes eligen senador territorial a Alfred Boix (PSOE), en la plaza de Eva Redondo, elegida senadora",
-      "fuente": "Europa Press, 22-12-2026",
-      "url": "https://www.europapress.es/comunitat-valenciana/noticia-les-corts-eligen-socialista-alfred-boix-nuevo-senador-territorial-renuncia-eva-redondo-20261222111039.html"
     },
     {
       "fecha": "2026-12-22",
@@ -69,6 +48,21 @@
       "enlace": "#panel=escanos"
     },
     {
+      "fecha": "2026-12-30",
+      "tipo": "cita",
+      "texto": "Fin del plazo para formar los grupos parlamentarios del Senado",
+      "fuente": "EFE (Infobae), 23-12-2026",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/23/comienza-el-plazo-de-cinco-dias-para-registrar-grupos-en-el-congreso/"
+    },
+    {
+      "fecha": "2026-12-30",
+      "tipo": "cita",
+      "texto": "Último día para que los ciudadanos de la UE pidan votar en las municipales de 2027; los de 13 países con acuerdo, hasta el 15 de enero",
+      "fuente": "INE, Oficina del Censo Electoral",
+      "url": "https://www.ine.es/dyngs/CEL/index.htm?cid=383",
+      "enlace": "/elecciones-2027/"
+    },
+    {
       "fecha": "2027-01-04",
       "tipo": "cita",
       "texto": "Fin del plazo para registrar los grupos parlamentarios del Congreso, a las 18:00",
@@ -81,6 +75,13 @@
       "texto": "Fecha límite para notificar las sentencias de los recursos contencioso-electorales del 29-N (día 37 tras la elección)",
       "fuente": "LOREG, art. 114.1",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acientocatorce"
+    },
+    {
+      "fecha": "2027-01-07",
+      "tipo": "cita",
+      "texto": "Próxima reunión de la Mesa del Congreso; la investidura aún no tiene fecha oficial",
+      "fuente": "Cadena SER, 24-12-2026",
+      "url": "https://cadenaser.com/nacional/2026/12/24/el-pp-situa-la-investidura-de-feijoo-en-la-segunda-semana-de-enero-cadena-ser/"
     },
     {
       "fecha": "2027-05-23",

@@ -5,7 +5,7 @@ const bar = document.querySelector(".compartir"), say = bar.querySelector("[role
 const url = document.querySelector("link[rel=canonical]").href, made = {};
 
 /** The image of a size as a file; made once. */
-const file = (size) => (made[size] ||= import("./tarjeta.js?v=90861e34d2").then((m) => m.draw(data, size))
+const file = (size) => (made[size] ||= import("./tarjeta.js?v=8b02324475").then((m) => m.draw(data, size))
   .then((cv) => new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error("canvas"))), "image/png")))
   .then((b) => new File([b], `${data.fichero}${size === "story" ? "-stories" : ""}.png`, { type: "image/png" }))
   .catch((e) => { delete made[size]; throw e; }));
