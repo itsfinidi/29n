@@ -3,7 +3,7 @@
 // whole and with its credit; without one, the initials. What they earn always with its year, its split and its source.
 // The data comes from tools/tarjetas.py, in the page (compartir.js draws it when asked) and for the shared link's picture
 // (painted there with this same code).
-import { BRAND_FONT, brandReady, paintSignature } from "./brand.js?v=cf2267f145";
+import { BRAND_FONT, brandReady, paintSignature } from "./brand.js?v=90861e34d2";
 
 const SANS = '"Inter","Segoe UI",system-ui,sans-serif';
 const INK = "#eef2f7", MUTED = "#93a3b8", FAINT = "#76879d", LINE = "rgba(160,185,215,.18)", PANEL = "#0f1c2c";
