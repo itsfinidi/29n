@@ -62,7 +62,7 @@ let newsletter = false; // the weekly newsletter is open (tools/boletin.py, bole
 async function latestPosts() {
   if (posts) return posts;
   try {
-    const d = await import("./analisis.js?v=140e273fd6").then((m) => m.loadAnalysis());
+    const d = await import("./analisis.js?v=9d2850a904").then((m) => m.loadAnalysis());
     posts = d ? d.posts.slice(0, 3) : [];
     newsletter = !!d?.boletin;
   } catch { posts = []; }
