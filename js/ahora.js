@@ -95,6 +95,20 @@ export function openAgenda(data, now = new Date()) {
 /** Fill `el` with the strip (or the countdown) and show it. */
 export function render(el, data, now = new Date()) {
   const today = madridDay(now), { next, last, stale } = pick(data, today);
+  if (el.id === "p-ahora" && document.querySelector(".atlasHero, #atlasLocal")) {
+    const week = stale ? [] : split(data.items, today).next.filter(i => days(i.fecha) - days(today) < 7).slice(0, 3);
+    el.className = "weekA";
+    el.innerHTML = `<div class="atlasTitle"><h2>${week.length ? "Esta semana" : "Próxima cita"}</h2>` +
+      `<button id="weekAgenda" class="ah-more" aria-haspopup="dialog">Agenda →</button></div>` +
+      (week.map(i => {
+        const href = safe(i.enlace, OWN) || safe(i.url, /^https:\/\//);
+        const weekday = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"][new Date(i.fecha + "T12:00Z").getUTCDay()];
+        return `<a ${href ? `href="${esc(href)}"` : ""}><time datetime="${esc(i.fecha)}">${weekday}<b>${esc(i.fecha.slice(-2))}</b></time><span>${esc(i.texto)}</span></a>`;
+      }).join("") || `<a class="ah-count" href="elecciones-2027/">23 de mayo de 2027 · ${esc(nextElection(now))}</a>`);
+    el.querySelector("button").onclick = () => openAgenda(data || {items: []});
+    el.hidden = false;
+    return;
+  }
   el.classList.add("ahora");
   if (stale) {
     el.innerHTML = `<div class="ah-k">Próxima cita</div><a class="ah-count" href="elecciones-2027/">${esc(nextElection(now))}</a>`;

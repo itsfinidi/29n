@@ -1,11 +1,11 @@
-import { CAPITALS, MuniMap, THEME } from "./map.js?v=9d2850a904";
-import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=9d2850a904";
-import { makeSim } from "./sim.js?v=9d2850a904";
-import { BRAND_NAME, paintSignature } from "./brand.js?v=9d2850a904";
-import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=9d2850a904";
-import * as SX from "./sections.js?v=9d2850a904";
-import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=9d2850a904";
-import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=9d2850a904";
+import { CAPITALS, MuniMap, THEME } from "./map.js?v=305ebed24e";
+import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=305ebed24e";
+import { makeSim } from "./sim.js?v=305ebed24e";
+import { BRAND_NAME, paintSignature } from "./brand.js?v=305ebed24e";
+import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=305ebed24e";
+import * as SX from "./sections.js?v=305ebed24e";
+import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=305ebed24e";
+import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=305ebed24e";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("es-ES");
@@ -34,6 +34,8 @@ const store = {
   const a = $("next-election"), text = nextElection();
   a.querySelector("span").textContent = text;
   a.setAttribute("aria-label", text);
+  const calendar = document.querySelector('#sections nav a[href="/elecciones-2027/"]');
+  if (calendar) calendar.textContent += ` · ${text}`;
 }
 // the «Ahora» strip, in the header (shown with the final results) and in the slots the phone's home paints early (portada.js)
 if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(k))) {
@@ -43,17 +45,17 @@ if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(
   });
 }
 
-const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=9d2850a904").then((r) => r.json()), fetch("data/base2023.json?v=9d2850a904").then((r) => r.json()),
-  fetch("data/senado.json?v=9d2850a904").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
+const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=305ebed24e").then((r) => r.json()), fetch("data/base2023.json?v=305ebed24e").then((r) => r.json()),
+  fetch("data/senado.json?v=305ebed24e").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
   // 2023's Congress and Senate (tools/export_prev2023.py): what the live page shows before the first votes
   fetch("data/prev2023.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // the «espacios» that compare 2026 with 2023 (shared with the static pages): before any space() below
-  fetch("data/espacios.json?v=9d2850a904").then((r) => r.json()).then(setSpaces),
+  fetch("data/espacios.json?v=305ebed24e").then((r) => r.json()).then(setSpaces),
   // the provisional deputies by province (tools/electos.py: the Ministry's seats on the BOE's lists); only the real count
-  SIM ? null : fetch("data/electos.json?v=9d2850a904").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  SIM ? null : fetch("data/electos.json?v=305ebed24e").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // who has a profile (tools/parlamentarios.py): {congreso|senado: {constituency: {name: slug}}}; without it, no links.
   // Fetched with the rest, never after it: a slow or missing file does not hold the map back
-  SIM ? null : fetch("data/parlamentarios.json?v=9d2850a904").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  SIM ? null : fetch("data/parlamentarios.json?v=305ebed24e").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
 /** A deputy's or senator's name, a link to their profile when there is one (only the real count of the 29-N). */
 function profile(cam, terr, name) {
   const s = state.snap, slug = PARL?.[cam]?.[terr]?.[name];
@@ -1185,7 +1187,7 @@ function discoverGo(kind, id) {
 }
 $("discover-sub").textContent = `${DISCOVER_COUNT} mapas, rankings y herramientas`;
 // «Análisis» in the site's menu once there is an article (tools/blog.py writes analisis/index.json)
-import("./analisis.js?v=9d2850a904").then((m) => m.loadAnalysis())
+import("./analisis.js?v=305ebed24e").then((m) => m.loadAnalysis())
   .then((d) => {
     if (d?.posts?.length) {
       $("nav-analisis").hidden = false;
@@ -1199,7 +1201,7 @@ import("./analisis.js?v=9d2850a904").then((m) => m.loadAnalysis())
         placePanels();
       });
     }
-    if (d?.boletin) { $("nav-boletin").hidden = false; state.newsletter = true; if (state.selected >= 0 && !$("card").hidden) renderCard(state.selected); }
+    if (d?.boletin) { if ($("nav-boletin")) $("nav-boletin").hidden = false; state.newsletter = true; if (state.selected >= 0 && !$("card").hidden) renderCard(state.selected); }
   }).catch(() => {});
 $("congreso-head")?.addEventListener("click", (e) => { const b = e.target.closest("button[data-c]"); if (b) togglePanel(b.dataset.c, true); });
 /** Close the side panel open, if any (portada.js: Back from «Congreso» or «Descubre», a tab of the phone's bar). The
@@ -1805,11 +1807,11 @@ $("search-geo")?.addEventListener("click", async () => {
   let MSG = { none: "Este navegador no da la ubicación." }; // cerca.js is loaded here, not at the top: the map does not depend on it
   btn.disabled = true;
   try {
-    const cerca = await import("./cerca.js?v=9d2850a904");
+    const cerca = await import("./cerca.js?v=305ebed24e");
     MSG = cerca.MSG;
     if (!navigator.geolocation) return toast(MSG.none, 6000);
     const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 15000, maximumAge: 10 * 60e3 }));
-    const r = await fetch("data/portada.json?v=9d2850a904"); // only now: the desktop does not need it otherwise
+    const r = await fetch("data/portada.json?v=305ebed24e"); // only now: the desktop does not need it otherwise
     const D = await r.json();
     const hit = cerca.nearest(D.m, pos.coords.latitude, pos.coords.longitude, 1)[0];
     const i = hit ? byCode.get(hit.row[0]) : undefined;
@@ -2490,7 +2492,8 @@ if (!VERTICAL && !KIOSK) {
       // wide: the views on the left, the legend (or the card) on the right, the seats below
       const side = [$("card"), $("legend")].map((e) => e.getBoundingClientRect()).find((r) => r.width > 0);
       return { left: $("views").getBoundingClientRect().right + 16, right: side ? innerWidth - side.left + 16 : 30,
-        top: document.body.classList.contains("final") ? 123 : 96, bottom: Math.max(60, map.h - $("seats").getBoundingClientRect().top + 10) };
+        top: document.body.classList.contains("final") ? document.querySelector(".hud.top").getBoundingClientRect().bottom + 18 : 96,
+        bottom: Math.max(60, map.h - $("seats").getBoundingClientRect().top + 10) };
     }
     let bottom = Math.min(bottomTop, $("legend").getBoundingClientRect().top || bottomTop);
     // the card is a sheet at the bottom, over the bar of tabs: its height, not its box (which slides while it enters or
@@ -2512,6 +2515,7 @@ $("zoom-reset").onclick = () => map.reset();
 if ($("seats-fold")) $("seats-fold").onclick = () => {
   const open = $("seats").classList.toggle("open");
   $("seats-fold").setAttribute("aria-expanded", String(open));
+  document.documentElement.style.setProperty("--seatsA", `${$("seats").offsetHeight}px`);
   requestAnimationFrame(relayout);
 };
 

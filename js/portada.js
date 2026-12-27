@@ -28,7 +28,7 @@ let allowed = root.dataset.inicio === "portada"; // the home may show (a link op
 let gone = false; // the home gave way for good (a count, no data, no code)
 let mapLoading = false;
 function loadMap() {
-  if (!mapLoading) { mapLoading = true; import("./main.js?v=9d2850a904"); }
+  if (!mapLoading) { mapLoading = true; import("./main.js?v=305ebed24e"); }
 }
 
 /** Show the home, or the map behind it (which then loads, if it had not yet). */
@@ -51,7 +51,7 @@ document.addEventListener("qvmp:count", () => {
 const stop = new AbortController(); // the night: the home's data would share the line with the map's
 const json = (url) => fetch(url, { signal: stop.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 let data = null;
-const homeData = () => (data ??= Promise.all([json("data/portada.json?v=9d2850a904"), json("data/espacios.json?v=9d2850a904")]));
+const homeData = () => (data ??= Promise.all([json("data/portada.json?v=305ebed24e"), json("data/espacios.json?v=305ebed24e")]));
 if (allowed) homeData();
 // the night: index.html asked it for the home; for a link that opened the map, asked here for the bar alone, so only
 // on a phone (or once the window narrows)
@@ -75,11 +75,11 @@ else if (!RECORDING) {
 let nearest, norm, search, space, MSG; // cerca.js and model.js, once imported
 // the «Ahora» strip of the home and of the Congress screen: on a phone, here, before the map's code arrives
 if (allowed || (NARROW.matches && !RECORDING)) {
-  import("./ahora.js?v=9d2850a904").then(({ loadAhora, render }) => loadAhora().then((d) => {
+  import("./ahora.js?v=305ebed24e").then(({ loadAhora, render }) => loadAhora().then((d) => {
     for (const id of ["p-ahora", "c-ahora"]) render(document.getElementById(id), d);
   })).catch(() => {});
 }
-const code = Promise.all([import("./cerca.js?v=9d2850a904"), import("./model.js?v=9d2850a904")]).then(([c, m]) => {
+const code = Promise.all([import("./cerca.js?v=305ebed24e"), import("./model.js?v=305ebed24e")]).then(([c, m]) => {
   ({ nearest, norm, search, MSG } = c);
   space = m.space;
   return m;
@@ -144,6 +144,7 @@ const neighbours = (row) => nearest(D.m, row[3], row[4], 7).filter((x) => x.row 
 /** «Tu pueblo»: the town given (just chosen in the search), or the one remembered from last time. */
 function showMine(row = null) {
   if (!row) {
+    if (!new URLSearchParams(location.search).has("pueblo")) return;
     let code = null;
     try { code = localStorage.getItem(KEY); } catch { /* blocked: no town remembered */ }
     row = code && D.m.find((r) => r[0] === code);
@@ -274,8 +275,9 @@ geo.querySelector(".p-geo-btn").addEventListener("click", () => {
 // ------------------------------------------------------------------------------------------------- the latest articles
 
 async function posts() {
+  if ($("storiesA")) return; // the blog generator already included the cover
   try {
-    const d = await import("./analisis.js?v=9d2850a904").then((m) => m.loadAnalysis());
+    const d = await import("./analisis.js?v=305ebed24e").then((m) => m.loadAnalysis());
     if (d?.boletin) document.querySelectorAll("[data-newsletter]").forEach((el) => el.hidden = false);
     const list = (d?.posts || []).slice(0, 2);
     if (!list.length) return;
@@ -344,6 +346,10 @@ function currentTab() {
 
 /** «Mi pueblo»: return to the editorial home, except during a count or recording. */
 function mine() {
+  if (new URLSearchParams(location.search).has("pueblo")) {
+    location.assign("/");
+    return;
+  }
   if (!RECORDING && !gone && root.dataset.noche !== "si" &&
       (allowed || root.dataset.noche === "no" || document.body.classList.contains("final"))) {
     if (root.dataset.inicio !== "portada") history.pushState({ inicio: "portada" }, "", location.pathname + location.search);
@@ -353,7 +359,7 @@ function mine() {
     start();
     show("portada");
     $("portada").scrollTop = 0;
-    $("p-search").focus({ preventScroll: true });
+    document.querySelector("#portada .atlasLogo, #p-search")?.focus({ preventScroll: true });
     return home();
   }
   let code = null;
@@ -438,7 +444,7 @@ document.addEventListener("click", (e) => {
 const tabs = [...$("tabbar").querySelectorAll("[data-tab]")];
 function mark() {
   const t = currentTab();
-  for (const b of tabs) if (b.dataset.tab === (t === "congreso" ? "mapa" : t)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  for (const b of tabs) if (b.dataset.tab === (t === "pueblo" ? "pueblo" : "mapa")) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
 }
 const watch = new MutationObserver(mark);
 watch.observe(root, { attributes: true, attributeFilter: ["data-inicio"] });

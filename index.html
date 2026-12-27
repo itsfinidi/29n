@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111c">
+  <meta name="theme-color" content="#0b1821">
   <meta name="google-adsense-account" content="ca-pub-1509501058167542">
   <title>Resultados elecciones generales 29-N 2026 por municipio y por distrito · Qué vota mi pueblo</title>
   <meta name="description" content="Resultados de las elecciones generales del 29-N de 2026 municipio a municipio, y por distrito en Madrid, Barcelona, València, Sevilla, Zaragoza, Málaga y Bilbao (busca tu calle). Escaños del Congreso y del Senado y comparación con 2023. Datos del Ministerio del Interior.">
@@ -19,14 +19,14 @@
   <meta property="og:title" content="Qué vota mi pueblo · 29-N: así vota España, municipio a municipio">
   <meta property="og:description" content="Mapa de resultados de las elecciones generales del 29-N en los 8.132 municipios. Busca tu pueblo, o tu calle en las grandes ciudades.">
   <meta property="og:url" content="https://quevotamipueblo.com/">
-  <meta property="og:image" content="https://quevotamipueblo.com/og.png?v=fea0f8d8dc">
+  <meta property="og:image" content="https://quevotamipueblo.com/og.png?v=b19b04c0fb">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mapa de España con el partido más votado en cada uno de sus 8.132 municipios en las elecciones del 29 de noviembre.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Resultados del 29-N, municipio a municipio · Qué vota mi pueblo">
   <meta name="twitter:description" content="Mapa de resultados de las elecciones generales del 29-N en los 8.132 municipios. Busca tu pueblo, o tu calle en las grandes ciudades.">
-  <meta name="twitter:image" content="https://quevotamipueblo.com/og.png?v=fea0f8d8dc">
+  <meta name="twitter:image" content="https://quevotamipueblo.com/og.png?v=b19b04c0fb">
   <!-- datos estructurados para buscadores y asistentes de IA (schema.org) -->
   <script type="application/ld+json">
   {
@@ -87,7 +87,9 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=9d2850a904">
+  <link rel="stylesheet" href="style.css?v=305ebed24e">
+  <link rel="stylesheet" href="atlas.css?v=acd74207cf">
+  <script defer src="atlas.js?v=3571a3dc9b"></script>
   <!-- / opens «Mi pueblo» (js/portada.js); a shared link (#m=, #v=, #z=, #panel=,
        #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
        (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
@@ -96,12 +98,12 @@
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
     root.dataset.inicio = link ? "mapa" : "portada";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=9d2850a904">'; // literal URLs: tools/publish.py puts ?v= on each
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=305ebed24e">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=9d2850a904">' +
-        '<link rel="modulepreload" href="js/model.js?v=9d2850a904"><link rel="modulepreload" href="js/ahora.js?v=9d2850a904">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=305ebed24e">' +
+        '<link rel="modulepreload" href="js/model.js?v=305ebed24e"><link rel="modulepreload" href="js/ahora.js?v=305ebed24e">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -143,6 +145,28 @@
       <a class="p-wide" href="elecciones-2027/">Elecciones 2027</a>
     </nav>
     <div class="p-wrap">
+    <!-- atlas:blog -->
+<script type="application/json" id="storiesA">{"boletin": true, "posts": [{"slug": "ronda-consultas-rey-28-29-diciembre", "title": "Ronda de consultas del Rey: horario, quién va y los cinco partidos que no acuden", "date_text": "27 de diciembre de 2026", "thumb": "analisis/ronda-consultas-rey-28-29-diciembre/portada-4x3.jpg", "tags": ["Investidura", "Congreso", "Ronda de consultas"], "desc": "Felipe VI recibe a nueve representantes el lunes 28 y el martes 29 de diciembre. No van ERC, EH Bildu, Junts, Adelante Andalucía ni BNG, que suman 29 escaños y el 9,3 % del voto válido. El horario, los votos de cada uno y qué pasa después.", "minutes": 4, "alt": "Hemiciclo de los 350 escaños del Congreso; los 29 de los cinco partidos que no acuden a la ronda del Rey aparecen huecos"}, {"slug": "177-diputados-nuevos", "title": "177 diputados se estrenan en el Congreso: cuántos son en cada partido y quiénes son los 11 que vuelven", "date_text": "26 de diciembre de 2026", "thumb": "analisis/177-diputados-nuevos/portada-4x3.jpg", "tags": ["Congreso", "Diputados", "Escaños"], "desc": "De los 350 diputados, 177 no habían tenido nunca escaño en el Congreso, 162 estaban en la legislatura anterior y 11 vuelven de otras. El reparto partido a partido, las provincias con más caras nuevas y los más veteranos.", "minutes": 4, "alt": "350 puntos, uno por diputado; los 177 que se estrenan en el Congreso, en amarillo"}, {"slug": "asi-han-quedado-las-mesas-congreso-senado", "title": "Así han quedado las Mesas del Congreso y del Senado, con los votos de cada elegido", "date_text": "24 de diciembre de 2026", "thumb": "analisis/asi-han-quedado-las-mesas-congreso-senado/portada-4x3.jpg", "tags": ["Congreso", "Senado", "Mesa del Congreso", "Mesa del Senado"], "desc": "Cayetana Álvarez de Toledo preside el Congreso con 186 votos y Pedro Rollán, el Senado con 156. Los 16 elegidos, con sus votos y su partido, y cómo cuadran con los acuerdos anunciados.", "minutes": 4, "alt": "Mapa de España con el partido más votado en cada municipio el 29-N"}, {"slug": "diputados-mas-jovenes-ultimo-escano", "title": "Cuatro de los cinco diputados más jóvenes del Congreso entraron con el último escaño de su provincia", "date_text": "23 de diciembre de 2026", "thumb": "analisis/diputados-mas-jovenes-ultimo-escano/portada-4x3.jpg", "tags": ["Congreso", "Diputados", "Escaños", "Mesa de Edad"], "desc": "Elisa Gómez-Caminero (VOX, 21 años), Àlex Ramon (ERC, 24), María Álvarez Collada y Ana Alvite (PSOE, 25) tienen el último escaño que se repartió en Granada, Barcelona, Asturias y A Coruña. Con cuántos votos de margen entró cada uno.", "minutes": 3, "alt": "Mapa de España con los votos que le faltaron al siguiente partido para el último escaño de cada provincia"}, {"slug": "gordo-navidad-2026-como-votaron", "title": "Así votaron el 29-N los municipios del Gordo de 2026: Aranda de Duero, Plasencia, Cádiz y Málaga", "date_text": "22 de diciembre de 2026", "thumb": "analisis/gordo-navidad-2026-como-votaron/portada-4x3.jpg", "tags": ["Municipios", "Aranda de Duero", "Lotería de Navidad"], "desc": "El 11076 se ha vendido casi entero en Aranda de Duero, con décimos en Plasencia, Cádiz y Málaga. Qué votó cada uno en las elecciones del 29 de noviembre. En los cuatro ganó el PP, en Plasencia por 70 votos, y Cádiz cambió de ganador.", "minutes": 3, "alt": "Aranda de Duero en el mapa de resultados del 29-N"}, {"slug": "cuanto-cobra-un-diputado-y-un-senador", "title": "Cuánto cobra un diputado y un senador en 2026: sueldo, gastos y complementos en la XVI legislatura", "date_text": "20 de diciembre de 2026", "thumb": "analisis/cuanto-cobra-un-diputado-y-un-senador/portada-4x3.jpg", "tags": ["Congreso", "Senado", "Sueldos"], "desc": "Un diputado cobra 3.366,99 euros brutos al mes y un senador, 3.417,54, más una indemnización para gastos que no paga IRPF: 2.162,85 y 2.193,50 euros, menos para los elegidos por Madrid. Las cifras oficiales de 2026, los complementos por cargo y desde cuándo cobran los elegidos el 29-N.", "minutes": 10, "alt": "Mapa de España con el partido más votado en cada municipio el 29-N"}]}</script><section class="nl" id="boletin">
+  <div class="nl-t"><small>Boletín semanal</small><b>Lo que dicen los datos, cada viernes en tu correo</b>
+    <span>Los análisis de la semana, un dato del mapa y lo que viene. Gratis, sin publicidad; te das de baja con un clic.</span></div>
+  <form class="nl-f" action="https://5d4b817a.sibforms.com/serve/MUIFAFsTzfLCKOFnlGBnAcHG7UBiqpAARkJeOe6-isMCVkaOaGkpqVetGODIcM4tQeCvSYIKOIAZdcqkqrM0jZnIZYuS77fntnQwykHDzClANCJyZ-B5sNbPdeWafPmSIJa6boaPRGrtzrM1pGj-ZlnEU5N_ehHSEH9CKUitl5SflcREAG7ztxaC1LSbRRASC8hBXCe-Fvev2aaYEA==" method="post" data-ok="boletin/revisa-tu-correo/">
+    <input type="email" name="EMAIL" required placeholder="tu@correo.es" autocomplete="email" aria-label="Tu correo">
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <input type="hidden" name="locale" value="es">
+    <input type="hidden" name="html_type" value="simple">
+    <button type="submit">Apuntarme</button>
+    <label><input type="checkbox" name="OPT_IN" value="1" required> Acepto la <a href="privacidad/">política de privacidad</a>.
+      Te enviaremos un correo para confirmar.</label>
+  </form>
+</section><script>
+document.querySelectorAll(".nl-f").forEach((f) => f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = f.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
+  try { await fetch(f.action, { method: "POST", mode: "no-cors", body: new FormData(f) }); location.href = f.dataset.ok; }
+  catch { b.disabled = false; b.textContent = "Apuntarme"; alert("No se ha podido enviar. Inténtalo de nuevo en un momento."); }
+}));
+</script>
+    <!-- /atlas:blog -->
     <div class="p-lead">
     <div class="p-hero">
       <span class="p-tag">Generales · 29 nov 2026</span>
@@ -230,7 +254,7 @@
         2026 en los 8.132 municipios de España, con los escaños del Congreso y del Senado y la comparación con 2023, y
         por distrito en Madrid, Barcelona, València, Sevilla, Zaragoza, Málaga y Bilbao.</p>
       <p><a href="resultados/">Resultados por provincia y municipio</a></p>
-      <p><a href="diputados/">Diputados</a> · <a href="senadores/">Senadores</a></p>
+      <p><a href="cortes/">Diputados</a> · <a href="senadores/">Senadores</a> · <a href="partidos/">Partidos</a></p>
       <p><a href="como-funciona/">Cómo funciona, de dónde salen los datos y preguntas frecuentes</a></p>
       <p><a href="analisis/">Análisis</a> · <a href="quienes-somos/">Quiénes somos</a> · <a href="contacto/">Contacto</a> ·
         <a href="aviso-legal/">Aviso legal</a> · <a href="privacidad/">Privacidad</a></p>
@@ -464,6 +488,6 @@
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=9d2850a904" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=9d2850a904"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=305ebed24e" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=305ebed24e"; document.body.append(s); }'></script>
 </body>
 </html>
