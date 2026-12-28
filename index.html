@@ -87,7 +87,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=b60b535c12">
+  <link rel="stylesheet" href="style.css?v=39349c1c27">
   <link rel="stylesheet" href="atlas.css?v=acd74207cf">
   <script defer src="atlas.js?v=3571a3dc9b"></script>
   <!-- / opens «Mi pueblo» (js/portada.js); a shared link (#m=, #v=, #z=, #panel=,
@@ -98,12 +98,12 @@
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
     const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
     root.dataset.inicio = link ? "mapa" : "portada";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=b60b535c12">'; // literal URLs: tools/publish.py puts ?v= on each
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=39349c1c27">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=b60b535c12">' +
-        '<link rel="modulepreload" href="js/model.js?v=b60b535c12"><link rel="modulepreload" href="js/ahora.js?v=b60b535c12">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=39349c1c27">' +
+        '<link rel="modulepreload" href="js/model.js?v=39349c1c27"><link rel="modulepreload" href="js/ahora.js?v=39349c1c27">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -488,6 +488,6 @@ document.querySelectorAll(".nl-f").forEach((f) => f.addEventListener("submit", a
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=b60b535c12" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=b60b535c12"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=39349c1c27" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=39349c1c27"; document.body.append(s); }'></script>
 </body>
 </html>
