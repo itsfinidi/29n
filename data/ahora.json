@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28",
+  "actualizado": "2026-12-29",
   "items": [
     {
       "fecha": "2026-12-15",
@@ -7,14 +7,6 @@
       "texto": "Vox presenta recurso contencioso-electoral contra el resultado del 29-N en Melilla y pide repetir la elección; lo resuelve el Supremo",
       "fuente": "RTVE, 15-12-2026",
       "url": "https://www.rtve.es/noticias/20261215/vox-recurrira-tribunal-supremo-resultados-29n-melilla/17358527.shtml"
-    },
-    {
-      "fecha": "2026-12-18",
-      "tipo": "hecho",
-      "texto": "El Parlament de Catalunya designa senadores a Júlia Boada (Comuns) y Daniel Serrano (PP); la novena plaza sigue pendiente",
-      "fuente": "Europa Press, 18-12-2026",
-      "url": "https://www.europapress.es/catalunya/noticia-parlament-designa-julia-boada-comuns-daniel-serrano-pp-senadores-autonomicos-20261218120838.html",
-      "enlace": "/analisis/senado-23d-elegidos-y-designados/"
     },
     {
       "fecha": "2026-12-22",
@@ -40,12 +32,19 @@
       "enlace": "/analisis/asi-han-quedado-las-mesas-congreso-senado/"
     },
     {
-      "fecha": "2026-12-28",
-      "tipo": "cita",
-      "texto": "Ronda de consultas del Rey, lunes 28 y martes 29; no acuden ERC, EH Bildu, Junts, BNG ni Adelante Andalucía",
-      "fuente": "El Debate, 23-12-2026",
-      "url": "https://eldebate.com/espana/casa-real/20261223/rey-recibira-seis-partidos-lunes-vox-psoe-pp-martes_495013.html",
-      "enlace": "/analisis/ronda-consultas-rey-28-29-diciembre/"
+      "fecha": "2026-12-27",
+      "tipo": "hecho",
+      "texto": "ERC, EH Bildu y BNG anuncian un grupo conjunto en el Senado, Naciones por la Soberanía, con 12 senadores",
+      "fuente": "EFE, 27-12-2026",
+      "url": "https://efe.com/espana/2026-12-27/grupo-conjunto-senado-naciones-por-la-soberania"
+    },
+    {
+      "fecha": "2026-12-29",
+      "tipo": "hecho",
+      "texto": "El Rey propone a Alberto Núñez Feijóo (PP) como candidato a la investidura; la presidenta del Congreso aún no ha fijado la fecha",
+      "fuente": "EFE, 29-12-2026",
+      "url": "https://efe.com/espana/2026-12-29/presidenta-congreso-feijoo-abascal-fijar-legislatura/",
+      "enlace": "/analisis/feijoo-investidura-172-a-186/"
     },
     {
       "fecha": "2026-12-30",
@@ -79,9 +78,9 @@
     {
       "fecha": "2027-01-07",
       "tipo": "cita",
-      "texto": "Próxima reunión de la Mesa del Congreso; la investidura aún no tiene fecha oficial",
-      "fuente": "Cadena SER, 24-12-2026",
-      "url": "https://cadenaser.com/nacional/2026/12/24/el-pp-situa-la-investidura-de-feijoo-en-la-segunda-semana-de-enero-cadena-ser/"
+      "texto": "La Mesa del Congreso se reúne para calificar los grupos parlamentarios; la investidura aún no tiene fecha oficial",
+      "fuente": "EFE, 27-12-2026",
+      "url": "https://efe.com/espana/2026-12-27/nuevo-congreso-cambios-grupos-parlamentarios/"
     },
     {
       "fecha": "2027-05-23",
