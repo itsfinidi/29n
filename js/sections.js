@@ -8,9 +8,9 @@
 // tools/vigila_mesas.py checks for them every day), the same code shows sections: results in each file (`r`, by
 // party name), the place of a street is its section.
 
-import { THEME } from "./map.js?v=3953704272";
-import { aggregate, hexToRgb, mix, prepare2023, spacesOf } from "./model.js?v=3953704272";
-import { contextOf, extraOf, withContext } from "./views.js?v=3953704272";
+import { THEME } from "./map.js?v=a002d50073";
+import { aggregate, hexToRgb, mix, prepare2023, spacesOf } from "./model.js?v=a002d50073";
+import { contextOf, extraOf, withContext } from "./views.js?v=a002d50073";
 
 const nf = new Intl.NumberFormat("es-ES");
 const pct = (x, d = 1) => (x == null || !isFinite(x) ? "–" : `${(x * 100).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d })} %`);
@@ -109,7 +109,8 @@ function plan() {
   if (mode === "turnout") return { kind: "turnout" };
   if (typeof mode === "number") return { kind: "party", k: mode };
   if (mode === "change") return { kind: "change" };
-  const x = extraOf(mode, snap);
+  // inside a city its places are compared with the whole city: there is no «province» of a district
+  const x = extraOf(mode === "mirror:prov" ? "mirror" : mode, snap);
   if (x && !NOT_HERE.has(x.id)) return { kind: "view", x };
   return { kind: "winner" };
 }

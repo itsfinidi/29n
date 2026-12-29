@@ -119,6 +119,12 @@ body.light .mode-params option { background: #ffffff; color: #0b1420; }
 .mode-params span { color: var(--muted); font-size: 11px; flex: none; }
 .mode-params[hidden], body:not(:has(#legend .mode-params)) #mode-params { display: none; }
 body.preview #more-mode, body.preview #mode-params { display: none; }
+/* «Pueblo espejo»: compared with Spain or with its province */
+.lg-tabs { display: flex; gap: 5px; margin: 0 0 8px; }
+.lg-tabs button { flex: 1 1 0; padding: 5px 8px; font-size: 12px; border-radius: 7px; cursor: pointer; color: inherit;
+                  background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.lg-tabs button[aria-pressed="true"] { background: #eef2f7; color: #0b1420; border-color: #eef2f7; }
+body.light .lg-tabs button[aria-pressed="true"] { background: #0b1420; color: #fff; border-color: #0b1420; }
 /* rows of a legend that take you to a municipality or a province */
 .legend .lg-h { margin-top: 8px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .legend .lg-row { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 3px 0; background: none; border: 0;

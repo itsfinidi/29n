@@ -1,12 +1,13 @@
 // «Más mapas»: what the municipalities say beyond who won. Each view gives the colours of the 8,132 municipalities,
 // its legend (a title with the key figure, and a body) and its tooltip line. Views about one party or a pair carry
-// them in their key, by name (as «p:PP»): «swing:PP», «strong:VOX», «sorpasso:VOX|PP», «giro:PSOE|PP».
+// them in their key, by name (as «p:PP»): «swing:PP», «strong:VOX», «sorpasso:VOX|PP», «giro:PSOE|PP». «mirror:prov»
+// is «mirror» against each municipality's province.
 //
 // Everything comes from the snapshot already loaded (live.json or the simulation) and 2023 (base2023.json): no new
 // data. Comparisons with 2023 go by «espacios» (model.js), as «Cambios vs 2023». No view puts parties in blocks.
 
-import { THEME } from "./map.js?v=3953704272";
-import { family, hexToRgb, ideology, mix, space } from "./model.js?v=3953704272";
+import { THEME } from "./map.js?v=a002d50073";
+import { family, hexToRgb, ideology, mix, space } from "./model.js?v=a002d50073";
 
 const nf = new Intl.NumberFormat("es-ES");
 const num = (x, d = 1) => x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -134,8 +135,8 @@ function natNow(agg, ps) {
 
 const V = {};
 
-// The «pueblo espejo»: how far each municipality's vote is from Spain's (half the sum of the differences of every
-// party's share: the % of votes that would have to change party for it to vote exactly like Spain).
+// The «pueblo espejo»: how far each municipality's vote is from Spain's, or from the rest of its province's (half the
+// sum of the differences of every party's share: the % of votes that would have to change party to vote exactly like it).
 const MIRROR_DARK = ["#fff4cf", "#a9ded3", "#4f9db0", "#2b5a74", "#1f2b3b"].map(hexToRgb);
 const MIRROR_LIGHT = ["#0b3a52", "#2a7c92", "#86bcc6", "#c9d9dd", "#e4e8eb"].map(hexToRgb);
 function mirror(st) {
@@ -153,27 +154,77 @@ function mirror(st) {
   }
   return (d.mirror = out);
 }
+/** The same against the rest of its province: without the municipality's own votes, or a big capital would look like
+ *  itself. NaN for Ceuta and Melilla, a province each. The same figures as tools/pages.py's espejos(). */
+function mirrorProv(st) {
+  const d = D(st);
+  if (d.mirrorProv) return d.mirrorProv;
+  const { agg } = st, P = agg.P, M = agg.mValid.length, out = new Float64Array(M).fill(NaN);
+  const cand = {};
+  for (const [c, pv] of Object.entries(agg.prov)) cand[c] = pv.votes.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < M; i++) {
+    const code = E.geo.munis[i].p, pv = agg.prov[code];
+    if (!counted(agg, i) || !pv) continue;
+    const V = agg.mValid[i], R = pv.valid - V;
+    if (!(R > 0)) continue;
+    let s = Math.abs((V - d.cand[i]) / V - (R - (cand[code] - d.cand[i])) / R);
+    for (let p = 0; p < P; p++) { const v = agg.mv[i * P + p]; s += Math.abs(v / V - (pv.votes[p] - v) / R); }
+    out[i] = s / 2;
+  }
+  return (d.mirrorProv = out);
+}
+/** The municipality closest to each province ({code: index}), of those with more than 500 votes. */
+function provMirrors(st) {
+  const d = D(st);
+  if (d.provMirrors) return d.provMirrors;
+  const dist = mirrorProv(st), out = {};
+  for (const i of rankable(st.agg, 501)) {
+    const c = E.geo.munis[i].p;
+    if (!isNaN(dist[i]) && (out[c] == null || dist[i] < dist[out[c]])) out[c] = i;
+  }
+  return (d.provMirrors = out);
+}
+const byProv = (x) => x?.a === "prov";
+const mirrorTabs = (x) => `<div class="lg-tabs" role="group" aria-label="Comparar con">${[["mirror", "España"], ["mirror:prov", "Su provincia"]]
+  .map(([k, t]) => `<button data-mode="${k}" aria-pressed="${byProv(x) === (k !== "mirror")}">${t}</button>`).join("")}</div>`;
 V.mirror = {
-  label: "El pueblo espejo de España",
-  title: () => "Cuánto se parece cada municipio al voto de toda España",
-  colors(st) {
-    const dist = mirror(st), stops = light() ? MIRROR_LIGHT : MIRROR_DARK;
-    return E.geo.munis.map((_, i) => (isNaN(dist[i]) ? null : ramp(stops, (dist[i] - 0.1) / 0.3)));
+  label: "El pueblo espejo",
+  title: (st, x) => (byProv(x) ? "Cuánto se parece cada municipio al resto de su provincia" : "Cuánto se parece cada municipio al voto de toda España"),
+  colors(st, x) {
+    const prov = byProv(x), dist = prov ? mirrorProv(st) : mirror(st), stops = light() ? MIRROR_LIGHT : MIRROR_DARK;
+    // no two municipalities share all their ballots with Spain (the minimum is about 12 %); with their province, they do
+    const lo = prov ? 0.02 : 0.1;
+    return E.geo.munis.map((_, i) => (isNaN(dist[i]) ? null : ramp(stops, (dist[i] - lo) / 0.3)));
   },
-  legend(st) {
-    const dist = mirror(st), list = rankable(st.agg, 500).sort((a, b) => dist[a] - dist[b]).slice(0, 6);
+  legend(st, x) {
+    const stops = light() ? MIRROR_LIGHT : MIRROR_DARK;
+    if (byProv(x)) {
+      const dist = mirrorProv(st), list = Object.values(provMirrors(st)).sort((a, b) => dist[a] - dist[b]);
+      return {
+        title: "El pueblo espejo de cada provincia",
+        body: mirrorTabs(x) + gradient(stops, "igual que su provincia", "muy distinto") +
+          (list.length ? head("Los que más se parecen a la suya") + list.slice(0, 6).map((i) => row(i, pct(dist[i]))).join("") : "") +
+          note("La cifra: el % de votos que tendría que cambiar de partido para que el municipio votara como el resto de su " +
+            "provincia. Más claro, más parecido. En la lista, municipios con más de 500 votos."),
+      };
+    }
+    const dist = mirror(st), list = rankable(st.agg, 501).sort((a, b) => dist[a] - dist[b]).slice(0, 6);
     const top = list[0];
     return {
       title: top != null ? `Pueblo espejo: ${esc(E.geo.munis[top].n)}` : "El pueblo espejo de España",
-      body: gradient(light() ? MIRROR_LIGHT : MIRROR_DARK, "igual que España", "muy distinto") +
+      body: mirrorTabs(x) + gradient(stops, "igual que España", "muy distinto") +
         (list.length ? head("Los que más se parecen") + list.map((i) => row(i, pct(dist[i]))).join("") : "") +
         note("La cifra: el % de votos que tendría que cambiar de partido para que el municipio votara exactamente como " +
           "toda España. Más claro, más parecido. Municipios con más de 500 votos."),
     };
   },
   tip(st, x, i) {
-    const dist = mirror(st), w = st.snap.parties[st.agg.mWin[i]];
-    return `Diferencia con España: <b>${pct(dist[i])}</b> <span class="m">· gana ${dot(w.c)} ${esc(w.n)}</span>`;
+    const w = st.snap.parties[st.agg.mWin[i]], who = ` <span class="m">· gana ${dot(w.c)} ${esc(w.n)}</span>`;
+    if (!byProv(x)) return `Diferencia con España: <b>${pct(mirror(st)[i])}</b>${who}`;
+    const v = mirrorProv(st)[i], m = E.geo.munis[i];
+    if (isNaN(v)) return `<span class="m">Es el único municipio de su provincia</span>`;
+    return `Diferencia con el resto de ${esc(provName(m))}: <b>${pct(v)}</b>${who}` +
+      (provMirrors(st)[m.p] === i ? `<br><span class="was-hl">El más parecido de su provincia</span>` : "");
   },
 };
 
