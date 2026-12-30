@@ -1,13 +1,6 @@
 {
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-30",
   "items": [
-    {
-      "fecha": "2026-12-15",
-      "tipo": "hecho",
-      "texto": "Vox presenta recurso contencioso-electoral contra el resultado del 29-N en Melilla y pide repetir la elección; lo resuelve el Supremo",
-      "fuente": "RTVE, 15-12-2026",
-      "url": "https://www.rtve.es/noticias/20261215/vox-recurrira-tribunal-supremo-resultados-29n-melilla/17358527.shtml"
-    },
     {
       "fecha": "2026-12-22",
       "tipo": "hecho",
@@ -26,7 +19,7 @@
     {
       "fecha": "2026-12-23",
       "tipo": "hecho",
-      "texto": "Pedro Rollán (PP), reelegido presidente del Senado con 156 votos; en la Mesa, 2 del PP, 2 de Vox, 2 del PSOE y 1 de IU",
+      "texto": "Pedro Rollán, reelegido con 156 votos. Mesa del Senado: 2 del PP, 2 del PSOE, 1 de IU, 1 de Vox y 1 independiente propuesto por Vox",
       "fuente": "EFE (Infobae), 23-12-2026",
       "url": "https://infobae.com/espana/agencias/2026/12/23/el-pp-cede-a-vox-dos-de-sus-cuatro-puestos-en-la-mesa-del-senado",
       "enlace": "/analisis/asi-han-quedado-las-mesas-congreso-senado/"
@@ -41,10 +34,18 @@
     {
       "fecha": "2026-12-29",
       "tipo": "hecho",
-      "texto": "El Rey propone a Alberto Núñez Feijóo (PP) como candidato a la investidura; la presidenta del Congreso aún no ha fijado la fecha",
-      "fuente": "EFE, 29-12-2026",
-      "url": "https://efe.com/espana/2026-12-29/presidenta-congreso-feijoo-abascal-fijar-legislatura/",
+      "texto": "El Rey propone a Alberto Núñez Feijóo y el Congreso fija el debate de investidura para el 12 y 13 de enero",
+      "fuente": "Europa Press, 29-12-2026",
+      "url": "https://www.europapress.es/nacional/noticia-alvarez-toledo-fija-debate-investidura-feijoo-dias-12-13-enero-20261229170431.html",
       "enlace": "/analisis/feijoo-investidura-172-a-186/"
+    },
+    {
+      "fecha": "2026-12-29",
+      "tipo": "hecho",
+      "texto": "El Supremo desestima el recurso de Vox y confirma la proclamación del diputado y los dos senadores de Melilla",
+      "fuente": "Poder Judicial, 29-12-2026",
+      "url": "https://www.poderjudicial.es/portal/site/cgpj/menuitem.65d2c4456b6ddb628e635fc1dc432ea0/?vgnextoid=312ac9f9731c2a10VgnVCM1000004648ac0aRCRD&vgnextchannel=ea1732cd1ddaa210VgnVCM100000cb34e20aRCRD&vgnextfmt=default&vgnextlocale=es_ES",
+      "enlace": "/analisis/voto-exterior-escanos-ajustados/"
     },
     {
       "fecha": "2026-12-30",
@@ -69,18 +70,19 @@
       "url": "https://infobae.com/espana/agencias/2026/12/23/la-mesa-del-congreso-cesa-a-fernando-galindo-como-letrado-mayor-del-congreso"
     },
     {
-      "fecha": "2027-01-05",
-      "tipo": "cita",
-      "texto": "Fecha límite para notificar las sentencias de los recursos contencioso-electorales del 29-N (día 37 tras la elección)",
-      "fuente": "LOREG, art. 114.1",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672#acientocatorce"
-    },
-    {
       "fecha": "2027-01-07",
       "tipo": "cita",
-      "texto": "La Mesa del Congreso se reúne para calificar los grupos parlamentarios; la investidura aún no tiene fecha oficial",
+      "texto": "La Mesa del Congreso se reúne para calificar los grupos parlamentarios",
       "fuente": "EFE, 27-12-2026",
       "url": "https://efe.com/espana/2026-12-27/nuevo-congreso-cambios-grupos-parlamentarios/"
+    },
+    {
+      "fecha": "2027-01-12",
+      "tipo": "cita",
+      "texto": "Debate de investidura de Alberto Núñez Feijóo, el 12 y 13 de enero. Necesita 176 síes en primera votación",
+      "fuente": "Europa Press, 29-12-2026",
+      "url": "https://www.europapress.es/nacional/noticia-alvarez-toledo-fija-debate-investidura-feijoo-dias-12-13-enero-20261229170431.html",
+      "enlace": "/analisis/feijoo-investidura-172-a-186/"
     },
     {
       "fecha": "2027-05-23",
