@@ -2,7 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://quevotamipueblo.com/analisis/</loc>
-    <lastmod>2026-12-29T15:10:00+01:00</lastmod>
+    <lastmod>2026-12-30T09:30:00+01:00</lastmod>
+  </url>
+  <url>
+    <loc>https://quevotamipueblo.com/analisis/dias-hasta-la-investidura-presidentes/</loc>
+    <lastmod>2026-12-30T09:30:00+01:00</lastmod>
+    <image:image><image:loc>https://quevotamipueblo.com/analisis/dias-hasta-la-investidura-presidentes/portada-16x9.jpg</image:loc></image:image>
+    <news:news>
+      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2026-12-30T09:30:00+01:00</news:publication_date>
+      <news:title>De las urnas a la investidura: cuántos días pasaron y con cuántos votos salió cada presidente desde 1979</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/feijoo-investidura-172-a-186/</loc>
@@ -28,11 +38,6 @@
     <loc>https://quevotamipueblo.com/analisis/lo-que-cuesta-un-escano/</loc>
     <lastmod>2026-12-28T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/lo-que-cuesta-un-escano/portada-16x9.jpg</image:loc></image:image>
-    <news:news>
-      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
-      <news:publication_date>2026-12-28T09:30:00+01:00</news:publication_date>
-      <news:title>Lo que costó un escaño el 29-N: de 59.270 votos para UPN-PP a 150.959 para el Frente Amplio</news:title>
-    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/ronda-consultas-rey-28-29-diciembre/</loc>
