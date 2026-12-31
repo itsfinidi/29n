@@ -2,7 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://quevotamipueblo.com/analisis/</loc>
-    <lastmod>2026-12-30T10:27:00+01:00</lastmod>
+    <lastmod>2026-12-31T09:30:00+01:00</lastmod>
+  </url>
+  <url>
+    <loc>https://quevotamipueblo.com/analisis/uvas-nochevieja-vinalopo-como-votaron/</loc>
+    <lastmod>2026-12-31T09:30:00+01:00</lastmod>
+    <image:image><image:loc>https://quevotamipueblo.com/analisis/uvas-nochevieja-vinalopo-como-votaron/portada-16x9.jpg</image:loc></image:image>
+    <news:news>
+      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2026-12-31T09:30:00+01:00</news:publication_date>
+      <news:title>Los pueblos de las uvas de Nochevieja: cómo votaron el 29-N los siete municipios del Vinalopó</news:title>
+    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/dias-hasta-la-investidura-presidentes/</loc>
@@ -28,11 +38,6 @@
     <loc>https://quevotamipueblo.com/analisis/extranjeros-y-voto-municipios/</loc>
     <lastmod>2026-12-29T09:30:00+01:00</lastmod>
     <image:image><image:loc>https://quevotamipueblo.com/analisis/extranjeros-y-voto-municipios/portada-16x9.jpg</image:loc></image:image>
-    <news:news>
-      <news:publication><news:name>Qué vota mi pueblo</news:name><news:language>es</news:language></news:publication>
-      <news:publication_date>2026-12-29T09:30:00+01:00</news:publication_date>
-      <news:title>Población extranjera y voto: cómo votaron el 29-N los municipios con más y con menos extranjeros</news:title>
-    </news:news>
   </url>
   <url>
     <loc>https://quevotamipueblo.com/analisis/lo-que-cuesta-un-escano/</loc>
