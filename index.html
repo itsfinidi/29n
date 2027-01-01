@@ -87,7 +87,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=df54521de9">
+  <link rel="stylesheet" href="style.css?v=1701d387b5">
   <link rel="stylesheet" href="atlas.css?v=9b1623de8f">
   <script defer src="atlas.js?v=f84f4d672d"></script>
   <!-- / opens «Mi pueblo» (js/portada.js); a shared link (#m=, #v=, #z=, #panel=,
@@ -102,12 +102,12 @@
       root.classList.add("embed");
       document.head.insertAdjacentHTML("beforeend", '<base target="_blank">');
     }
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=df54521de9">'; // literal URLs: tools/publish.py puts ?v= on each
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=1701d387b5">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=df54521de9">' +
-        '<link rel="modulepreload" href="js/model.js?v=df54521de9"><link rel="modulepreload" href="js/ahora.js?v=df54521de9">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=1701d387b5">' +
+        '<link rel="modulepreload" href="js/model.js?v=1701d387b5"><link rel="modulepreload" href="js/ahora.js?v=1701d387b5">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -125,10 +125,6 @@
   <script>if (!/^(localhost|127\.|\[::1\])/.test(location.hostname) && !document.documentElement.classList.contains("embed")) {
     const s = document.createElement("script"); s.async = true;
     s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = "https://quevotamipueblo.goatcounter.com/count"; document.head.append(s);
-    // Plausible (sin cookies): sus visitantes en tiempo real alimentan el contador de la esquina
-    window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); };
-    plausible.init = plausible.init || function (i) { plausible.o = i || {}; }; plausible.init();
-    const p = document.createElement("script"); p.async = true; p.src = "https://plausible.io/js/pa-aMO5EAvkNz7R-TuhrK6BX.js"; document.head.append(p);
   }</script>
 </head>
 <body>
@@ -458,7 +454,6 @@ document.querySelectorAll(".nl-f").forEach((f) => f.addEventListener("submit", a
     </div>
     <div class="ticker"><span class="ticker-label">Últimos escrutados</span><div class="ticker-track"><div id="ticker-items"></div></div>
       <div class="social">
-        <span id="visitors" class="visitors" hidden title="Personas en la web en los últimos 5 minutos"><i></i><b></b> <span>visitantes</span></span>
         <a id="next-election" class="info next" href="elecciones-2027/" aria-label="Elecciones del 23-M" title="Elecciones municipales y autonómicas del 23 de mayo de 2027: qué se vota y dónde"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V3h10v9"/><path d="M9.5 7.5l2 2 3-3.5"/><path d="M3 12h18v9H3z"/></svg><span>Elecciones del 23-M</span></a>
         <a class="info" href="como-funciona/" aria-label="Cómo funciona" title="De dónde salen los datos, cómo se reparten los escaños y preguntas frecuentes">ⓘ<span>Cómo funciona</span></a>
         <a class="info" href="la-noche/" aria-label="La noche en vídeo" title="El escrutinio del 29-N en vídeo, municipio a municipio">▶<span>La noche en vídeo</span></a>
@@ -487,6 +482,6 @@ document.querySelectorAll(".nl-f").forEach((f) => f.addEventListener("submit", a
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=df54521de9" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=df54521de9"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=1701d387b5" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=1701d387b5"; document.body.append(s); }'></script>
 </body>
 </html>
