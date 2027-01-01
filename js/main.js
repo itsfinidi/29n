@@ -1,11 +1,11 @@
-import { CAPITALS, MuniMap, THEME } from "./map.js?v=b758dec869";
-import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=b758dec869";
-import { makeSim } from "./sim.js?v=b758dec869";
-import { BRAND_NAME, paintSignature } from "./brand.js?v=b758dec869";
-import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=b758dec869";
-import * as SX from "./sections.js?v=b758dec869";
-import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=b758dec869";
-import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=b758dec869";
+import { CAPITALS, MuniMap, THEME } from "./map.js?v=df54521de9";
+import { aggregate, hexToRgb, ideology, mix, prepare2023, setSpaces, space, SPACE_LABEL, spacesOf } from "./model.js?v=df54521de9";
+import { makeSim } from "./sim.js?v=df54521de9";
+import { BRAND_NAME, paintSignature } from "./brand.js?v=df54521de9";
+import { arrowsOf, extraOf, initViews, keyOf, paramsOf } from "./views.js?v=df54521de9";
+import * as SX from "./sections.js?v=df54521de9";
+import { loadAhora, nextElection, render as renderAhora } from "./ahora.js?v=df54521de9";
+import { COUNT as DISCOVER_COUNT, labelOf, renderDiscover } from "./discover.js?v=df54521de9";
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("es-ES");
@@ -45,17 +45,17 @@ if (!["kiosk", "vertical"].some((k) => new URLSearchParams(location.search).has(
   });
 }
 
-const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=b758dec869").then((r) => r.json()), fetch("data/base2023.json?v=b758dec869").then((r) => r.json()),
-  fetch("data/senado.json?v=b758dec869").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
+const [geo, base, senado, PREV, , ELECTOS, PARL] = await Promise.all([fetch("data/map.json?v=df54521de9").then((r) => r.json()), fetch("data/base2023.json?v=df54521de9").then((r) => r.json()),
+  fetch("data/senado.json?v=df54521de9").then((r) => (r.ok ? r.json() : null)).catch(() => null), // the Senate's constituencies
   // 2023's Congress and Senate (tools/export_prev2023.py): what the live page shows before the first votes
   fetch("data/prev2023.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // the «espacios» that compare 2026 with 2023 (shared with the static pages): before any space() below
-  fetch("data/espacios.json?v=b758dec869").then((r) => r.json()).then(setSpaces),
+  fetch("data/espacios.json?v=df54521de9").then((r) => r.json()).then(setSpaces),
   // the provisional deputies by province (tools/electos.py: the Ministry's seats on the BOE's lists); only the real count
-  SIM ? null : fetch("data/electos.json?v=b758dec869").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  SIM ? null : fetch("data/electos.json?v=df54521de9").then((r) => (r.ok ? r.json() : null)).catch(() => null),
   // who has a profile (tools/parlamentarios.py): {congreso|senado: {constituency: {name: slug}}}; without it, no links.
   // Fetched with the rest, never after it: a slow or missing file does not hold the map back
-  SIM ? null : fetch("data/parlamentarios.json?v=b758dec869").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+  SIM ? null : fetch("data/parlamentarios.json?v=df54521de9").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
 /** A deputy's or senator's name, a link to their profile when there is one (only the real count of the 29-N). */
 function profile(cam, terr, name) {
   const s = state.snap, slug = PARL?.[cam]?.[terr]?.[name];
@@ -1189,7 +1189,7 @@ function discoverGo(kind, id) {
 }
 $("discover-sub").textContent = `${DISCOVER_COUNT} mapas, rankings y herramientas`;
 // «Análisis» in the site's menu once there is an article (tools/blog.py writes analisis/index.json)
-import("./analisis.js?v=b758dec869").then((m) => m.loadAnalysis())
+import("./analisis.js?v=df54521de9").then((m) => m.loadAnalysis())
   .then((d) => {
     if (d?.posts?.length) {
       $("nav-analisis").hidden = false;
@@ -1220,7 +1220,7 @@ $("mesa-close").onclick = () => togglePanel("mesa", false);
 // (they scroll inside when they do not fit: never cut). Phones: layoutNarrow.
 function placePanels() {
   const legend = $("legend"), card = $("card");
-  if (KIOSK || VERTICAL || NARROW.matches) { legend.style.top = legend.style.maxHeight = card.style.top = card.style.maxHeight = ""; return; }
+  if (KIOSK || VERTICAL || EMBED || NARROW.matches) { legend.style.top = legend.style.maxHeight = card.style.top = card.style.maxHeight = ""; return; }
   const limit = document.querySelector(".bottom").getBoundingClientRect().top - 12;
   // the «Ahora» strip, unfolded, scrolls inside before it reaches the seats panel
   const ah = $("ahora");
@@ -1809,11 +1809,11 @@ $("search-geo")?.addEventListener("click", async () => {
   let MSG = { none: "Este navegador no da la ubicación." }; // cerca.js is loaded here, not at the top: the map does not depend on it
   btn.disabled = true;
   try {
-    const cerca = await import("./cerca.js?v=b758dec869");
+    const cerca = await import("./cerca.js?v=df54521de9");
     MSG = cerca.MSG;
     if (!navigator.geolocation) return toast(MSG.none, 6000);
     const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 15000, maximumAge: 10 * 60e3 }));
-    const r = await fetch("data/portada.json?v=b758dec869"); // only now: the desktop does not need it otherwise
+    const r = await fetch("data/portada.json?v=df54521de9"); // only now: the desktop does not need it otherwise
     const D = await r.json();
     const hit = cerca.nearest(D.m, pos.coords.latitude, pos.coords.longitude, 1)[0];
     const i = hit ? byCode.get(hit.row[0]) : undefined;
@@ -2436,7 +2436,7 @@ $("thread-stale").onclick = () => renderThread();
 // view alternating between «Ganador» and «Cambios» (fixed with #v=…). ?vertical: a 9:16 layout for recording phones
 // or OBS (in a landscape window, a 9:16 column in the middle). Both sign with the public address when it is known.
 
-const KIOSK = params.has("kiosk"), VERTICAL = params.has("vertical");
+const KIOSK = params.has("kiosk"), VERTICAL = params.has("vertical"), EMBED = params.has("embed");
 const DWELL = clamp(+(params.get("dwell") || 9), 4, 60) * 1000; // seconds on each stop of the tour
 if (KIOSK) { document.body.classList.add("kiosk"); state.noHash = true; }
 if (VERTICAL) {
@@ -2461,6 +2461,16 @@ else if (KIOSK) {
   map.padding = () => (map.w < 900 ? null : { left: 215, right: state.selected >= 0 ? 370 : 30, top: 110,
     bottom: document.body.getBoundingClientRect().bottom - $("seats").getBoundingClientRect().top + 80 });
   map.fit();
+}
+// ?embed: the map inside another site (the code is given at /incrustar/): the map, its search, its legend or card, and
+// whose it is
+if (EMBED) {
+  const credit = document.createElement("a");
+  credit.id = "embed-credit"; credit.target = "_blank"; credit.rel = "noopener";
+  credit.innerHTML = '<img src="brand/symbol-negative.svg" alt="" width="14" height="18"><b>Qué vota mi pueblo</b><span>Abrir el mapa completo ↗</span>';
+  const aim = () => (credit.href = `https://quevotamipueblo.com/${location.hash || "#v=winner"}`);
+  aim(); addEventListener("hashchange", aim); credit.addEventListener("pointerdown", aim); credit.addEventListener("focus", aim);
+  document.body.append(credit);
 }
 if (KIOSK || VERTICAL) { $("site-mark").querySelector("span").textContent = SITE || BRAND_NAME; $("site-mark").hidden = false; }
 
@@ -2487,7 +2497,14 @@ function layoutNarrow() {
   // the folded legend sits right above the bottom panel
   document.documentElement.style.setProperty("--legend-b", `${innerHeight - document.querySelector(".bottom").getBoundingClientRect().top + 8}px`);
 }
-if (!VERTICAL && !KIOSK) {
+if (EMBED) {
+  map.padding = () => {
+    const box = [$("card"), $("legend")].map((e) => e.getBoundingClientRect()).find((r) => r.height > 0);
+    const top = document.querySelector(".search").getBoundingClientRect().bottom + 6, bottom = innerHeight - $("embed-credit").getBoundingClientRect().top + 6;
+    return NARROW.matches ? { left: 8, right: 8, top, bottom: box ? Math.max(bottom, innerHeight - box.top + 6) : bottom }
+      : { left: 16, right: box ? innerWidth - box.left + 12 : 16, top: 16, bottom };
+  };
+} else if (!VERTICAL && !KIOSK) {
   map.padding = () => {
     const bottomTop = document.querySelector(".bottom").getBoundingClientRect().top;
     if (!NARROW.matches) {

@@ -1226,3 +1226,23 @@ body.light .agenda .close:hover { background: #0b1420; color: #f3f6f9; }
   @keyframes agenda-in { from { transform: translateX(40px); opacity: 0; } }
   @media (max-width: 899px) { @keyframes agenda-in { from { transform: translateY(40px); opacity: 0; } } }
 }
+
+/* ?embed: the map inside another site (/incrustar/): the map, its search, its legend or card, and the credit */
+html.embed body::before { content: none; }
+.embed :is(.atlasMapHead, .geoNav, .views, .tabbar, .bottom, .alerts, .brand, .site-nav, .count, .count-tools, #ahora, .search-geo) { display: none !important; }
+.embed :is(#card .nl-card, #card .share) { display: none !important; }
+html.embed .hud.top { position: absolute !important; inset: 8px auto auto 8px !important; width: min(280px, calc(100% - 68px)) !important; height: auto !important;
+  padding: 0 !important; background: none !important; border: 0 !important; display: block !important; }
+html.embed .hud.top .search { width: 100% !important; margin: 0 !important; }
+html.embed .hud.top .search-results { left: 0; width: min(320px, calc(100vw - 16px)); }
+html.embed body .zoom-ctl.zoom-ctl { display: flex; top: 8px; right: 8px; bottom: auto; }
+html.embed #legend#legend { top: auto !important; left: auto; right: 8px; bottom: 44px !important; width: 220px; max-height: 50vh !important; overflow-y: auto; }
+#embed-credit { position: absolute; z-index: 30; left: 0; right: 0; bottom: 0; height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 8px;
+  background: #0b1821; border-top: 1px solid #24404d; color: #fff; text-decoration: none; font-size: 13px; white-space: nowrap; }
+#embed-credit span { margin-left: auto; color: #67f0d2; font-weight: 650; }
+@media (max-width: 899px) {
+  html.embed #legend#legend { left: 8px; right: 8px; width: auto; max-height: 26vh !important; }
+  html.embed #card#card { bottom: 36px; max-height: 52vh; }
+}
+@media (max-width: 420px) { #embed-credit { font-size: 12px; gap: 6px; } }
+@media (min-width: 900px) { html.embed #card#card { top: 8px !important; right: 62px; bottom: auto; max-height: calc(100vh - 56px) !important; } }

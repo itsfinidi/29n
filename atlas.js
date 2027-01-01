@@ -15,12 +15,12 @@ const link=(href,label,cl='')=>{
 const btn=(href,label)=>link(href,label+icon('arrow'),'atlasBtn');
 const more=(label='Menú',k='todo')=>`<button data-menu="${k}" aria-label="${label}">${k==='todo'?icon('menu'):''}<span>${label}</span>${k==='cortes'?' ⌄':''}</button>`;
 const groups=[
- ['Actualidad',[['Inicio','/'],['Análisis · Blog','/analisis/'],['Boletín semanal','/boletin/'],['Elecciones 2027','/elecciones-2027/'],['La noche en vídeo','/la-noche/'],['RSS de Análisis','/analisis/feed.xml']]],
+ ['Actualidad',[['Inicio','/'],['Análisis · Blog','/analisis/'],['Boletín semanal','/boletin/'],['Elecciones 2027','/elecciones-2027/'],['Municipales 2027, por pueblos','/municipales/'],['La noche en vídeo','/la-noche/'],['RSS de Análisis','/analisis/feed.xml']]],
  ['Resultados y mapas',[['Municipios y provincias','/resultados/'],['Buscar municipio o calle','/?pueblo'],['Mapa de ganadores',mapUrl],['Cambios desde 2023','/#v=change'],['Comparar 2023 y 2026','/#v=compare'],['Participación','/#v=turnout'],['Burbujas por votos','/#v=bubbles'],['Voto por partido','/#v=p:PP']]],
  ['Cortes y partidos',[['Congreso · Diputados','/cortes/'],['Senado · Senadores','/senadores/'],['Partidos','/partidos/'],['Escaños y votos en el mapa','/#panel=congreso'],['Mapa del Senado','/#v=senate'],['Calculadora de pactos','/#panel=pactos'],['Mesa del Congreso','/#panel=mesa']]],
  ['Herramientas',[['Descubre todo','/#panel=descubre'],['Rankings municipales','/#panel=destacados'],['Campo y ciudad','/#panel=campo'],['Edad y voto','/#panel=edad'],['Imágenes para redes','/#panel=imagenes'],['Pueblo espejo','/#v=mirror'],['Último escaño','/#v=seat']]],
  ['Más mapas',[['Margen de victoria','/#v=margin'],['Segundo partido','/#v=second'],['Abstención frente al ganador','/#v=abst'],['Fragmentación','/#v=frag'],['Blanco y nulo','/#v=blank'],['Feudos','/#v=strong:PP'],['Sorpasso','/#v=sorpasso:PSOE%7CPP'],['Subidas y bajadas','/#v=swing:PP'],['Giro del voto','/#v=giro:PSOE%7CPP'],['Cambio de participación','/#v=turnchg']]],
- ['El proyecto',[['Cómo funciona y fuentes','/como-funciona/'],['Quiénes somos','/quienes-somos/'],['Contacto','/contacto/'],['Privacidad','/privacidad/'],['Aviso legal','/aviso-legal/'],['Síguenos en X','https://x.com/quevotamipueblo'],['Apóyanos en Patreon','https://www.patreon.com/quevotamipueblo']]]
+ ['El proyecto',[['Cómo funciona y fuentes','/como-funciona/'],['Quiénes somos','/quienes-somos/'],['Mapa para tu web','/incrustar/'],['Contacto','/contacto/'],['Privacidad','/privacidad/'],['Aviso legal','/aviso-legal/'],['Síguenos en X','https://x.com/quevotamipueblo'],['Apóyanos en Patreon','https://www.patreon.com/quevotamipueblo']]]
 ];
 icons.cortes='M2 9 12 3 22 9ZM3 21H21M5 18V12M10 18V12M14 18V12M19 18V12';
 const path=location.pathname.replace(/index\.html$/,''),courts=/^\/(cortes|diputados|senadores|partidos)\//.test(path);
@@ -37,19 +37,18 @@ const menuHTML=`<div class="sections-in"><header><h2 id="sections-title">Todas l
  <p class="empty" hidden>Sin resultados. Prueba «pactos» o «participación».</p>${mail}</div>`;
 const posts=(data.posts||[]).map((s,i)=>({...s,i,summary:s.desc,path:`/analisis/${encodeURIComponent(s.slug)}/`,img:`/analisis/${encodeURIComponent(s.slug)}/portada-16x9.jpg`,date:s.date_text.replace(/ de (\w{3})\w* de /,' $1 ')}));
 const meta=s=>`<div class="atlasMeta"><b>${esc(s.tags[0]||'Análisis')}</b><span>${esc(s.date)}</span><span>${s.minutes} min</span></div>`;
-function excerpt(s){
- return `<a class="atlasRow" href="${s.path}"><img width="240" height="135" loading="lazy" src="${s.img}" alt=""><div>${meta(s)}<h3>${esc(s.title)}</h3></div></a>`
-}
+/** The home's cover comes in its HTML (tools/blog.py, cover()): here, its place and what goes around the articles. */
 function cover(){
- const top=posts[0];
  const map=`<a href="${mapUrl}" data-tab="mapa" class="blogMap"><b>Mapa electoral</b><span>Explorar los 8.132 municipios →</span></a>`;
- const headline=top?esc(top.title).replace(/^([^:]{1,42}): /,'<em>$1:</em> '):'Mapa electoral';
- return `<section class="atlasWrap"><div id="atlasLocal" hidden></div>
- ${top?`<a href="${top.path}" class="atlasHero"><div>${meta(top)}<h1>${headline}</h1>
- <p>${esc(top.summary)}</p><span class="readA">Leer el análisis ${icon('arrow')}</span></div>
- <figure class="atlasChart"><img src="${top.img}" width="960" height="540" fetchpriority="high" alt="${esc(top.alt||top.title)}"></figure></a>`:''}
- <div class="atlasColumns"><section class="latestA">${posts.length>1?`<div class="atlasTitle"><h2>Últimos análisis</h2>${link('/analisis/','Ver todos '+icon('arrow'))}</div>${posts.slice(1,6).map(excerpt).join('')}`:map}</section>
- <div class="atlasSide"><div id="weekSlot"></div>${posts.length>1?map:''}${mail}</div></div></section>`
+ const towns='<a href="/municipales/" class="blogMap townsA"><b>Municipales 2027</b><span>Tu ayuntamiento, antes del 23 de mayo →</span></a>';
+ let box=$('#atlasCover');
+ if(!box){ // no articles
+  box=document.createElement('section');box.id='atlasCover';box.className='atlasWrap';
+  box.innerHTML='<div class="atlasColumns"></div>';
+  main.querySelector('.atlasHead').after(box)
+ }
+ box.insertAdjacentHTML('afterbegin','<div id="atlasLocal" hidden></div>');
+ box.querySelector('.atlasColumns').insertAdjacentHTML('beforeend',`<div class="atlasSide"><div id="weekSlot"></div>${map}${towns}${mail}</div>`)
 }
 function feed(){
  return `<main class="atlasWrap atlasBlog"><div class="atlasTitle"><h1>Análisis</h1>${link('/analisis/feed.xml','RSS ↗')}</div>
@@ -79,8 +78,8 @@ function wireFeed(){
 if(main){
  main.removeAttribute('aria-labelledby');
  main.setAttribute('aria-label','Inicio');
- main.querySelector('.p-head').remove();main.querySelector('.p-nav').remove();
- main.insertAdjacentHTML('afterbegin',head+cover());
+ $('#homeHead').outerHTML=head;
+ cover();
  const local=$('#atlasLocal');
  for(const sel of ['.p-hero','#p-mine','#p-near'])local.append($(sel));
  $('#p-title').textContent='¿Qué votó tu pueblo?';

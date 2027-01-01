@@ -32,6 +32,9 @@ mapa: © OpenStreetMap.
 - [Diputados](https://quevotamipueblo.com/diputados/) y [senadores](https://quevotamipueblo.com/senadores/): una ficha por
   persona, con partido, provincia, votos y lo que cobra. [Por partido](https://quevotamipueblo.com/partidos/): una página
   por partido o candidatura (`/partidos/psoe/`).
+- [Elecciones municipales, pueblo a pueblo](https://quevotamipueblo.com/municipales/): votos y concejales de mayo de 2023,
+  mayorías y concejales que se eligen el 23 de mayo de 2027 en 5.272 municipios (`/municipales/madrid/alcala-de-henares/`).
+- [Mapa para otras webs](https://quevotamipueblo.com/incrustar/): el código para incrustar el mapa, gratis, citando la fuente.
 
 ## Datos clave del 29-N
 

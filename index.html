@@ -87,23 +87,27 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="brand/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="brand/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=b758dec869">
-  <link rel="stylesheet" href="atlas.css?v=f6224e4873">
-  <script defer src="atlas.js?v=3571a3dc9b"></script>
+  <link rel="stylesheet" href="style.css?v=df54521de9">
+  <link rel="stylesheet" href="atlas.css?v=9b1623de8f">
+  <script defer src="atlas.js?v=f84f4d672d"></script>
   <!-- / opens «Mi pueblo» (js/portada.js); a shared link (#m=, #v=, #z=, #panel=,
        #pacto=, #mesa=), ?sim, ?kiosk and ?vertical always open the map. Decided before the first paint. During a count
        (version.json: the night) the map too, as always: the page stays hidden (style.css) until version.json answers,
        asked from here so that it does not wait for any script -->
   <script>{
     const root = document.documentElement, h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
-    const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical"].some((k) => q.has(k));
+    const link = ["m", "v", "z", "panel", "pacto", "mesa"].some((k) => h.has(k)) || ["sim", "kiosk", "vertical", "embed"].some((k) => q.has(k));
     root.dataset.inicio = link ? "mapa" : "portada";
-    const MAIN = '<link rel="modulepreload" href="js/main.js?v=b758dec869">'; // literal URLs: tools/publish.py puts ?v= on each
+    if (q.has("embed")) { // the map inside another site (/incrustar/): its links open the site, outside the frame
+      root.classList.add("embed");
+      document.head.insertAdjacentHTML("beforeend", '<base target="_blank">');
+    }
+    const MAIN = '<link rel="modulepreload" href="js/main.js?v=df54521de9">'; // literal URLs: tools/publish.py puts ?v= on each
     if (root.dataset.inicio === "mapa") {
       document.head.insertAdjacentHTML("beforeend", MAIN); // the map's code at once, without waiting for portada.js
     } else {
-      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=b758dec869">' +
-        '<link rel="modulepreload" href="js/model.js?v=b758dec869"><link rel="modulepreload" href="js/ahora.js?v=b758dec869">'); // the home's code (portada.js imports it)
+      document.head.insertAdjacentHTML("beforeend", '<link rel="modulepreload" href="js/cerca.js?v=df54521de9">' +
+        '<link rel="modulepreload" href="js/model.js?v=df54521de9"><link rel="modulepreload" href="js/ahora.js?v=df54521de9">'); // the home's code (portada.js imports it)
       const answer = (night) => {
         if (night) { // the map's code at once too (the same URL it imports, ?v= included)
           root.dataset.inicio = "mapa";
@@ -118,7 +122,7 @@
     }
   }</script>
   <!-- visitas: GoatCounter (sin cookies); solo en el dominio público, nunca en local -->
-  <script>if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  <script>if (!/^(localhost|127\.|\[::1\])/.test(location.hostname) && !document.documentElement.classList.contains("embed")) {
     const s = document.createElement("script"); s.async = true;
     s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = "https://quevotamipueblo.goatcounter.com/count"; document.head.append(s);
     // Plausible (sin cookies): sus visitantes en tiempo real alimentan el contador de la esquina
@@ -130,23 +134,18 @@
 <body>
   <!-- «Mi pueblo» (js/portada.js, with data/portada.json) -->
   <section id="portada" class="portada" aria-labelledby="p-title">
-    <header class="p-head">
-      <button type="button" class="p-sections" data-menu="todo" aria-haspopup="dialog">☰ &nbsp;Secciones</button>
-      <a class="p-logo" href="./"><img src="brand/symbol.svg" alt="" width="32" height="42">Qué vota mi pueblo</a>
-      <a class="p-mail" href="boletin/" data-newsletter hidden>Boletín →</a>
-    </header>
-    <nav class="p-nav" aria-label="Secciones principales">
-      <a class="p-wide" href="./" data-tab="pueblo" aria-current="page">Mi pueblo</a>
-      <a class="p-wide" href="#v=winner" data-tab="mapa">Mapa</a>
-      <a href="resultados/">Resultados</a>
-      <button type="button" data-menu="cortes" aria-haspopup="dialog">Cortes <span aria-hidden="true">⌄</span></button>
-      <a class="p-wide" href="analisis/">Análisis</a>
-      <a href="#panel=descubre" data-tab="descubre">Descubre</a>
-      <a class="p-wide" href="elecciones-2027/">Elecciones 2027</a>
-    </nav>
+    <!-- the header before atlas.js, which puts the menus in it: the same height, so that nothing moves -->
+    <header class="atlasHead" id="homeHead"><div class="atlasWrap">
+      <a class="atlasLogo" href="/"><img width="28" height="37" src="/brand/symbol-negative.svg" alt="">Qué vota mi pueblo</a>
+      <nav><a href="/" class="sel">Inicio</a><a href="/analisis/">Análisis</a><a href="/resultados/">Resultados</a><a href="/cortes/">Cortes</a><a href="/elecciones-2027/">Elecciones 2027</a></nav>
+    </div></header>
+    <!-- atlas:cover -->
+<section class="atlasWrap" id="atlasCover"><a href="/analisis/investidura-feijoo-fecha-hora-votacion/" class="atlasHero"><div><div class="atlasMeta"><b>Investidura</b><span>1 ene 2027</span><span>4 min</span></div><h1><em>Investidura de Feijóo:</em> el debate, el 12 de enero; la votación, el 13</h1><p>El debate se espera a las 12:00 del martes 12 de enero y la votación, hacia el mediodía del 13. Cómo se vota, en qué orden y qué pasa si no sale.</p><span class="readA">Leer el análisis <svg viewBox="0 0 24 24" class="ai" aria-hidden="true"><path d="M3 12H21M14 5 21 12 14 19"/></svg></span></div><figure class="atlasChart"><img src="/analisis/investidura-feijoo-fecha-hora-votacion/portada-16x9.jpg" width="960" height="540" fetchpriority="high" alt="Barras con lo que duró la investidura de Feijóo en 2023: siete horas y media el primer día, casi cuatro el segundo y 26 minutos la votación"></figure></a>
+<div class="atlasColumns"><section class="latestA"><div class="atlasTitle"><h2>Últimos análisis</h2><a href="/analisis/">Ver todos <svg viewBox="0 0 24 24" class="ai" aria-hidden="true"><path d="M3 12H21M14 5 21 12 14 19"/></svg></a></div><a class="atlasRow" href="/analisis/don-benito-villanueva-votan-casi-igual/"><img width="240" height="135" loading="lazy" src="/analisis/don-benito-villanueva-votan-casi-igual/portada-16x9.jpg" alt=""><div><div class="atlasMeta"><b>Curiosidades</b><span>1 ene 2027</span><span>3 min</span></div><h3>Don Benito y Villanueva no se unieron, pero votan casi igual</h3></div></a><a class="atlasRow" href="/analisis/uvas-nochevieja-vinalopo-como-votaron/"><img width="240" height="135" loading="lazy" src="/analisis/uvas-nochevieja-vinalopo-como-votaron/portada-16x9.jpg" alt=""><div><div class="atlasMeta"><b>Municipios</b><span>31 dic 2026</span><span>3 min</span></div><h3>Los pueblos de las uvas de Nochevieja: cómo votaron el 29-N los siete municipios del Vinalopó</h3></div></a><a class="atlasRow" href="/analisis/dias-hasta-la-investidura-presidentes/"><img width="240" height="135" loading="lazy" src="/analisis/dias-hasta-la-investidura-presidentes/portada-16x9.jpg" alt=""><div><div class="atlasMeta"><b>Investidura</b><span>30 dic 2026</span><span>4 min</span></div><h3>De las urnas a la investidura: 29 días para Suárez, 125 para Rajoy</h3></div></a><a class="atlasRow" href="/analisis/feijoo-investidura-172-a-186/"><img width="240" height="135" loading="lazy" src="/analisis/feijoo-investidura-172-a-186/portada-16x9.jpg" alt=""><div><div class="atlasMeta"><b>Investidura</b><span>29 dic 2026</span><span>4 min</span></div><h3>Feijóo vuelve a la investidura: de 172 síes a 186 diputados a favor</h3></div></a><a class="atlasRow" href="/analisis/extranjeros-y-voto-municipios/"><img width="240" height="135" loading="lazy" src="/analisis/extranjeros-y-voto-municipios/portada-16x9.jpg" alt=""><div><div class="atlasMeta"><b>Población extranjera</b><span>29 dic 2026</span><span>21 min</span></div><h3>Población extranjera y voto: cómo votaron el 29-N los municipios con más y con menos extranjeros</h3></div></a></section></div></section>
+    <!-- /atlas:cover -->
     <div class="p-wrap">
     <!-- atlas:blog -->
-<script type="application/json" id="storiesA">{"boletin": true, "posts": [{"slug": "don-benito-villanueva-votan-casi-igual", "title": "Don Benito y Villanueva no se unieron, pero votan casi igual", "date_text": "1 de enero de 2027", "thumb": "analisis/don-benito-villanueva-votan-casi-igual/portada-4x3.jpg", "tags": ["Curiosidades", "Badajoz", "Extremadura"], "desc": "Iban a ser una sola ciudad en 2027. El 29-N el PP sacó el 39,7 % en Don Benito y el 39,6 % en Villanueva; el PSOE, el 36,1 % en las dos.", "minutes": 3, "alt": "Barras con el porcentaje del PP y del PSOE el 29-N en Don Benito y en Villanueva de la Serena, casi iguales"}, {"slug": "uvas-nochevieja-vinalopo-como-votaron", "title": "Los pueblos de las uvas de Nochevieja: cómo votaron el 29-N los siete municipios del Vinalopó", "date_text": "31 de diciembre de 2026", "thumb": "analisis/uvas-nochevieja-vinalopo-como-votaron/portada-4x3.jpg", "tags": ["Municipios", "Alicante", "Nochevieja"], "desc": "Novelda, Aspe, Monforte del Cid, Agost, La Romana y los dos Hondones producen la uva embolsada del Vinalopó. El PP fue el más votado en los siete el 29-N; Novelda es el único que cambia de ganador respecto a 2023.", "minutes": 3, "alt": "Novelda y los municipios del Vinalopó en el mapa de resultados del 29-N"}, {"slug": "dias-hasta-la-investidura-presidentes", "title": "De las urnas a la investidura: 29 días para Suárez, 125 para Rajoy", "date_text": "30 de diciembre de 2026", "thumb": "analisis/dias-hasta-la-investidura-presidentes/portada-4x3.jpg", "tags": ["Investidura", "Congreso"], "desc": "El debate de Feijóo será el 12 y 13 de enero. Si logra la investidura el día 13, habrán pasado 45 días desde las elecciones, como con Aznar en 2000.", "minutes": 4, "alt": "Trece barras, una por investidura desde 1979, con los días que pasaron desde las elecciones; las más largas, 2016 y 2023"}, {"slug": "feijoo-investidura-172-a-186", "title": "Feijóo vuelve a la investidura: de 172 síes a 186 diputados a favor", "date_text": "29 de diciembre de 2026", "thumb": "analisis/feijoo-investidura-172-a-186/portada-4x3.jpg", "tags": ["Investidura", "Congreso"], "desc": "El Congreso debatirá la investidura de Feijóo el 12 y 13 de enero. PP, Vox y UPN suman 186 diputados, diez más de los que necesita en primera votación.", "minutes": 4, "alt": "Dos barras con los apoyos a Feijóo, 172 en 2023 y 186 en 2026, y una línea en los 176 de la mayoría absoluta"}, {"slug": "extranjeros-y-voto-municipios", "title": "Población extranjera y voto: cómo votaron el 29-N los municipios con más y con menos extranjeros", "date_text": "29 de diciembre de 2026", "thumb": "analisis/extranjeros-y-voto-municipios/portada-4x3.jpg", "tags": ["Población extranjera", "Participación", "Campo y ciudad"], "desc": "Los extranjeros no votan en las generales. Lo que sí se puede comparar es cómo votaron sus municipios. En el 20 % de los votos de los municipios con más población extranjera, la participación fue del 76,7 %, frente a un 79,8 % en los de menos. Y la lista de los 225 municipios con más de un 30 % de extranjeros, con el partido más votado en cada uno.", "minutes": 21, "alt": "Mapa de España con la participación de cada municipio el 29-N"}, {"slug": "lo-que-cuesta-un-escano", "title": "Lo que costó un escaño el 29-N: de 59.270 votos para UPN-PP a 150.959 para el Frente Amplio", "date_text": "28 de diciembre de 2026", "thumb": "analisis/lo-que-cuesta-un-escano/portada-4x3.jpg", "tags": ["Escaños", "Congreso", "Ley D'Hondt"], "desc": "Cuántos votos hay detrás de cada diputado, partido a partido. UPN-PP y Coalición Canaria necesitaron unos 60.000 por escaño; el Frente Amplio, más del doble. SALF se quedó fuera con 462.618. La diferencia no está en el total de votos, sino en dónde se consiguen.", "minutes": 3, "alt": "Mapa de España con el voto al Frente Amplio en cada municipio"}]}</script><section class="nl" id="boletin">
+<script type="application/json" id="storiesA">{"boletin": true, "posts": []}</script><section class="nl" id="boletin">
   <div class="nl-t"><small>Boletín semanal</small><b>Lo que dicen los datos, cada viernes en tu correo</b>
     <span>Los análisis de la semana, un dato del mapa y lo que viene. Gratis, sin publicidad; te das de baja con un clic.</span></div>
   <form class="nl-f" action="https://5d4b817a.sibforms.com/serve/MUIFAFsTzfLCKOFnlGBnAcHG7UBiqpAARkJeOe6-isMCVkaOaGkpqVetGODIcM4tQeCvSYIKOIAZdcqkqrM0jZnIZYuS77fntnQwykHDzClANCJyZ-B5sNbPdeWafPmSIJa6boaPRGrtzrM1pGj-ZlnEU5N_ehHSEH9CKUitl5SflcREAG7ztxaC1LSbRRASC8hBXCe-Fvev2aaYEA==" method="post" data-ok="boletin/revisa-tu-correo/">
@@ -488,6 +487,6 @@ document.querySelectorAll(".nl-f").forEach((f) => f.addEventListener("submit", a
     <span>Los colegios cierran a las 20:00 (21:00 en Canarias, hora peninsular). El mapa se actualiza solo.</span>
   </div>
   <!-- it loads the map, js/main.js: at once, or after «Mi pueblo» on a phone; if it fails, the onerror loads the map alone (data-noche=si: no home, no tab bar, whose buttons are portada.js) -->
-  <script type="module" src="js/portada.js?v=b758dec869" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=b758dec869"; document.body.append(s); }'></script>
+  <script type="module" src="js/portada.js?v=df54521de9" onerror='{ const r = document.documentElement, s = document.createElement("script"); r.dataset.inicio = "mapa"; r.dataset.noche = "si"; s.type = "module"; s.src="js/main.js?v=df54521de9"; document.body.append(s); }'></script>
 </body>
 </html>
